@@ -2126,16 +2126,16 @@ TUR_counter_terrorism_mil = {
 				limit = {
 					if = {
 						limit = { has_country_flag = dean_winchester }
-						check_variable = { var = internal_security_if value = 0.6 compare = greater_than_or_equals } # %40 chance of success
+						check_variable = { var = external_security_if value = 0.6 compare = greater_than_or_equals } # %40 chance of success
 					}
 					else = {
 						if = {
 							limit = { has_country_flag = sam_winchester }
-							check_variable = { var = internal_security_if value = 0.5 compare = greater_than_or_equals } # %50 chance of success
+							check_variable = { var = external_security_if value = 0.5 compare = greater_than_or_equals } # %50 chance of success
 						}
 						else_if = {
 							limit = { has_country_flag = castiel }
-							check_variable = { var = internal_security_if value = 0.4 compare = greater_than_or_equals } # %60 chance of success
+							check_variable = { var = external_security_if value = 0.4 compare = greater_than_or_equals } # %60 chance of success
 						}
 					}
 				}
@@ -2172,7 +2172,7 @@ TUR_counter_terrorism_mil = {
 			clr_country_flag = castiel			# *sad turkish noises*
 			if = {
 				limit = {
-					check_variable = { var = internal_security_protest_odds value = 0.8 compare = greater_than_or_equals } # %20 chance of a western or kurdish country protest our operation and claim we are committing a massacre
+					check_variable = { var = external_security_protest_odds value = 0.8 compare = greater_than_or_equals } # %20 chance of a western or kurdish country protest our operation and claim we are committing a massacre
 				}
 				set_country_flag = they_hatin
 				random_country = {

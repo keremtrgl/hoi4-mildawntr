@@ -27422,6 +27422,8 @@ country_event = {
 		ai_chance = { factor = 1 }
 
 		add_timed_idea = { idea = TUR_russian_sanctions days = 270 }
+		subtract_from_variable = { TUR_tourism_quantity = 4 }
+		custom_effect_tooltip = TUR_tourism_quantity_down_4_tt
 	}
 }
 
@@ -27457,6 +27459,8 @@ country_event = {
 		ai_chance = { factor = 1 }
 
 		remove_ideas = TUR_russian_sanctions
+		subtract_from_variable = { TUR_tourism_quantity = -4 }
+		custom_effect_tooltip = TUR_tourism_promotion_campaign_tt
 		add_political_power = -25
 		add_stability = 0.02
 	}

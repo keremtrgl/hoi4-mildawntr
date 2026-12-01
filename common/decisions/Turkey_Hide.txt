@@ -587,7 +587,7 @@ TUR_mafia_category = {
 		available = { has_global_flag = Inevitable hidden_trigger = { has_country_flag = heeeeeeeeeeeelll_nah } }
 
 		days_mission_timeout = 70
-		is_good = yes
+		is_good = no
 		complete_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision TUR_mafia_fighting_back"
 		}
@@ -641,8 +641,9 @@ TUR_mafia_category = {
 
 		remove_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision remove TUR_conduct_anti_mafia_raid"
-			add_to_variable = { TUR_mafia_influence = -2 }
-			custom_effect_tooltip = TUR_mafia_decrease_2
+			add_to_variable = { TUR_mafia_influence = -3 }
+			clamp_variable = { var = TUR_mafia_influence min = 0 max = 100 }
+			custom_effect_tooltip = TUR_mafia_decrease_3
 		}
 
 		complete_effect = {
@@ -693,6 +694,9 @@ TUR_mafia_category = {
 		remove_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision remove TUR_arrest_mafia_west"
 			set_country_flag = TUR_mafia_west_arrest
+			add_to_variable = { TUR_mafia_influence = -3 }
+			clamp_variable = { var = TUR_mafia_influence min = 0 max = 100 }
+			custom_effect_tooltip = TUR_mafia_decrease_3
 		}
 
 		ai_will_do = {
@@ -735,6 +739,9 @@ TUR_mafia_category = {
 		remove_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision remove TUR_arrest_mafia_central"
 			set_country_flag = TUR_mafia_central_arrest
+			add_to_variable = { TUR_mafia_influence = -3 }
+			clamp_variable = { var = TUR_mafia_influence min = 0 max = 100 }
+			custom_effect_tooltip = TUR_mafia_decrease_3
 		}
 
 		ai_will_do = {
@@ -777,6 +784,9 @@ TUR_mafia_category = {
 		remove_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision remove TUR_arrest_mafia_south"
 			set_country_flag = TUR_mafia_south_arrest
+			add_to_variable = { TUR_mafia_influence = -3 }
+			clamp_variable = { var = TUR_mafia_influence min = 0 max = 100 }
+			custom_effect_tooltip = TUR_mafia_decrease_3
 		}
 
 		ai_will_do = {
@@ -820,6 +830,9 @@ TUR_mafia_category = {
 		remove_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision remove TUR_arrest_mafia_east"
 			set_country_flag = TUR_mafia_east_arrest
+			add_to_variable = { TUR_mafia_influence = -3 }
+			clamp_variable = { var = TUR_mafia_influence min = 0 max = 100 }
+			custom_effect_tooltip = TUR_mafia_decrease_3
 		}
 
 		ai_will_do = {
