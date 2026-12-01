@@ -1136,7 +1136,7 @@ custom_modifier_tooltip = AD_025
           icon = GFX_decision_generic_political_rally  
           allowed = { tag = TUR }                 
           available = {   
-                has_global_flag = Inevitable  
+                custom_trigger_tooltip = { tooltip = TUR_union_calmed_tt check_variable = { TUR_union_acceptance > 45 } }  
           }
           activation = {   
   check_variable = { var = TUR_union_acceptance value = 35 compare = less_than }    

@@ -55,7 +55,7 @@ custom_effect_tooltip = DISABLE_WAR_SYSTEM_PAR_CU
 	focus = {
 		id = TAK_gather_people
 		icon = GFX_focus_TURNEW_976
-		cost = 7.15
+		cost = 5.00
 		prerequisite = {
 			focus = TAK_declare_dictatorship
 		}
@@ -518,7 +518,7 @@ remove_ideas = media_opinion_towards_bad_3_right_left_neutral_wing_sad
 	focus = {
 		id = TAK_social_reforms
 		icon = MEX_Defend_the_constitution
-		cost = 7.2
+		cost = 5.00
 		prerequisite = {
 			focus = TAK_workers_law
 		}
@@ -1221,7 +1221,7 @@ remove_ideas = media_opinion_towards_bad_3_right_left_neutral_wing_sad
 	focus = {
 		id = TAK_put_pressure_on_kurdish_parties
 		icon = political_pressure
-		cost = 7.2
+		cost = 5.00
 		prerequisite = {
 			focus = TAK_banner_of_nationalism
 		}
@@ -1364,7 +1364,7 @@ remove_ideas = media_opinion_towards_bad_3_right_left_neutral_wing_sad
 	focus = {
 		id = TAK_war_propaganda
 		icon = war2
-		cost = 7.2
+		cost = 5.00
 		prerequisite = {
 			focus = TAK_national_propagandas
 		}
@@ -1848,7 +1848,7 @@ subtract_from_variable = { var = pkk_presence value = 5 }
 	focus = {
 		id = TAK_money_diplomacy
 		icon = money
-		cost = 7.15
+		cost = 5.00
 		prerequisite = {
 			focus = TAK_demands_to_usa
 		}
@@ -1899,7 +1899,7 @@ subtract_from_variable = { var = pkk_presence value = 5 }
 	focus = {
 		id = TAK_restoring_the_hope
 		icon = american_political_reform
-		cost = 30.00
+		cost = 10.00
 		prerequisite = {
 			focus = TAK_save_the_south
 		}
@@ -1923,7 +1923,7 @@ subtract_from_variable = { var = pkk_presence value = 5 }
 		USA = { 
 		give_guarantee = TUR
 		}
-		add_political_power = -250
+		add_political_power = -100
 		 add_ideas = restoring_the_hope
 reverse_add_opinion_modifier = { target = USA modifier = leader_of_our_hopes }
 			TUR = {
@@ -2919,7 +2919,7 @@ add_named_threat = { threat = -1 name = peace_whatever_costs }
 	focus = {
 		id = TUR_expansion_on_the_borders5-
 		icon = entente
-		cost = 7.15
+		cost = 5.00
 		prerequisite = {
 			focus = TUR_hedef_20235-
 		}
@@ -3122,7 +3122,7 @@ add_political_power = -75
 	focus = {
 		id = TUR_strong_state5-
 		icon = military_mission2
-		cost = 7.15
+		cost = 5.00
 		prerequisite = {
 			focus = TUR_integrate_batumi5-
 		}
