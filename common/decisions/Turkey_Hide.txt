@@ -125,6 +125,86 @@ TUR_get_rid_of_pkk = {
 		consumer_goods_factor = 0.05
 		}
 }
+# Repeatable ways to wear the PKK down in both phases (ceasefire and active insurgency), so "End of the PKK"
+# (strength at most 15 or its foreign-cell minimum, aggressiveness at most 45) can actually be reached.
+TUR_pkk_rural_operation = {
+	icon = GFX_decision_generic_military
+
+	visible = {
+		original_tag = TUR
+		NOT = { has_country_flag = TUR_PKK_tamed }
+	}
+
+	available = {
+		OR = {
+			has_idea = TUR_PKK_insurgency_ceasefire
+			has_idea = TUR_PKK_insurgency_active
+		}
+		custom_trigger_tooltip = {
+			tooltip = TUR_pkk_above_floor_tt
+			check_variable = { TUR_PKK_strength > TUR_PKK_min_strength }
+		}
+		NOT = { has_decision = TUR_pkk_peace_talks }
+	}
+
+	cost = 50
+	days_remove = 30
+	days_re_enable = 60
+
+	modifier = {
+		weekly_manpower = -250
+	}
+
+	remove_effect = {
+		log = "[GetDateText]: [Root.GetName]: Decision TUR_pkk_rural_operation"
+		custom_effect_tooltip = TUR_pkk_rural_operation_tt
+		add_to_variable = { TUR_PKK_strength = -3 }
+		add_to_variable = { TUR_PKK_aggro = 2 }
+		TUR_pkk_clamp_strength = yes
+	}
+
+	ai_will_do = {
+		base = 10
+		modifier = { factor = 2 has_idea = TUR_PKK_insurgency_active }
+	}
+}
+
+TUR_pkk_peace_talks = {
+	icon = GFX_decision_generic_civil_support
+
+	visible = {
+		original_tag = TUR
+		NOT = { has_country_flag = TUR_PKK_tamed }
+	}
+
+	available = {
+		OR = {
+			has_idea = TUR_PKK_insurgency_ceasefire
+			has_idea = TUR_PKK_insurgency_active
+		}
+		has_stability > 0.3
+		NOT = { has_decision = TUR_pkk_rural_operation }
+	}
+
+	cost = 75
+	days_remove = 60
+	days_re_enable = 90
+
+	remove_effect = {
+		log = "[GetDateText]: [Root.GetName]: Decision TUR_pkk_peace_talks"
+		custom_effect_tooltip = TUR_pkk_peace_talks_tt
+		add_to_variable = { TUR_PKK_aggro = -8 }
+		add_to_variable = { TUR_PKK_strength = -1 }
+		TUR_pkk_clamp_strength = yes
+		add_stability = 0.01
+	}
+
+	ai_will_do = {
+		base = 10
+		modifier = { factor = 2 check_variable = { TUR_PKK_aggro > 45 } }
+	}
+}
+
 TUR_reintegrate_kurdistan = {
 	icon = GFX_decision_generic_civil_support
 

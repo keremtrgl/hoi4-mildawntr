@@ -742,18 +742,77 @@ TUR_tourism_sector_management = {
 	}
 
 
+	# Repeatable ways to lift the tourism score; the tier spirits follow TUR_tourism_score.
+	TUR_tourism_promotion_campaign = {
+		icon = GFX_decision_generic_operation
+
+		visible = {
+			original_tag = TUR
+		}
+
+		available = {
+			has_war = no
+		}
+
+		cost = 50
+		days_remove = 30
+		days_re_enable = 90
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision TUR_tourism_promotion_campaign"
+			custom_effect_tooltip = TUR_tourism_promotion_campaign_tt
+			subtract_from_variable = { TUR_tourism_quantity = -4 }
+			subtract_from_variable = { treasury = 5.0 }
+			custom_effect_tooltip = 5_billion_expense_tt
+		}
+
+		ai_will_do = {
+			base = 8
+			modifier = { factor = 2 check_variable = { TUR_tourism_score < 65 } }
+		}
+	}
+
+	TUR_tourism_quality_standards = {
+		icon = GFX_decision_generic_operation
+
+		visible = {
+			original_tag = TUR
+		}
+
+		available = {
+			has_war = no
+		}
+
+		cost = 50
+		days_remove = 30
+		days_re_enable = 90
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision TUR_tourism_quality_standards"
+			custom_effect_tooltip = TUR_tourism_quality_standards_tt
+			subtract_from_variable = { TUR_tourism_quality = -4 }
+			subtract_from_variable = { treasury = 5.0 }
+			custom_effect_tooltip = 5_billion_expense_tt
+		}
+
+		ai_will_do = {
+			base = 8
+			modifier = { factor = 2 check_variable = { TUR_tourism_score < 65 } }
+		}
+	}
+
      TUR_tourism_adjust_1 = {    
           icon = GFX_decision_fixes_button
           allowed = { tag = TUR }                 
           available = {   
                 has_global_flag = Inevitable   
           }
-          activation = {   
-               check_variable = { var = TUR_tourism_quality value = 85 compare = less_than }  
-               check_variable = { var = TUR_tourism_quality value = 65 compare = greater_than }  
-
-               check_variable = { var = TUR_tourism_quantity value = 85 compare = less_than }  
-               check_variable = { var = TUR_tourism_quantity value = 65 compare = greater_than }            
+          activation = {
+				# tier = average of TUR_tourism_quality and TUR_tourism_quantity (TUR_tourism_score, set daily in on_daily_TUR)
+				has_variable = TUR_tourism_score
+				check_variable = { var = TUR_tourism_score value = 65 compare = greater_than }
+				check_variable = { var = TUR_tourism_score value = 85 compare = less_than_or_equals }
+				NOT = { has_idea = turkish_tourism_sector_medium }
           }
           is_good = no     
 		fire_only_once = no		  
@@ -779,9 +838,11 @@ TUR_tourism_sector_management = {
           available = {   
                 has_global_flag = Inevitable   
           }
-          activation = {   
-               check_variable = { var = TUR_tourism_quality value = 85 compare = greater_than }  
-               check_variable = { var = TUR_tourism_quantity value = 85 compare = greater_than }  
+          activation = {
+				# tier = average of TUR_tourism_quality and TUR_tourism_quantity (TUR_tourism_score, set daily in on_daily_TUR)
+				has_variable = TUR_tourism_score
+				check_variable = { var = TUR_tourism_score value = 85 compare = greater_than }
+				NOT = { has_idea = turkish_tourism_sector_maxed }
           }
           is_good = no     
 		fire_only_once = no		  
@@ -808,12 +869,12 @@ TUR_tourism_sector_management = {
           available = {   
                 has_global_flag = Inevitable   
           }
-          activation = {   
-               check_variable = { var = TUR_tourism_quantity value = 40 compare = greater_than }        
-               check_variable = { var = TUR_tourism_quality value = 65 compare = less_than }  
-
-               check_variable = { var = TUR_tourism_quality value = 40 compare = greater_than }        
-               check_variable = { var = TUR_tourism_quantity value = 65 compare = less_than }  
+          activation = {
+				# tier = average of TUR_tourism_quality and TUR_tourism_quantity (TUR_tourism_score, set daily in on_daily_TUR)
+				has_variable = TUR_tourism_score
+				check_variable = { var = TUR_tourism_score value = 40 compare = greater_than }
+				check_variable = { var = TUR_tourism_score value = 65 compare = less_than_or_equals }
+				NOT = { has_idea = turkish_tourism_sector_low }
           }
           is_good = no     
 		fire_only_once = no		  
@@ -839,9 +900,11 @@ TUR_tourism_sector_management = {
           available = {   
                 has_global_flag = Inevitable   
           }
-          activation = { 
-               check_variable = { var = TUR_tourism_quality value = 40 compare = less_than }     
-               check_variable = { var = TUR_tourism_quantity value = 40 compare = less_than }  
+          activation = {
+				# tier = average of TUR_tourism_quality and TUR_tourism_quantity (TUR_tourism_score, set daily in on_daily_TUR)
+				has_variable = TUR_tourism_score
+				check_variable = { var = TUR_tourism_score value = 40 compare = less_than_or_equals }
+				NOT = { has_idea = turkish_tourism_sector_very_low }
           }
           is_good = no     
 		fire_only_once = no		  
@@ -890,9 +953,12 @@ TUR_tourism_sector_management = {
         clr_country_flag = TUR_touristic_facilities_anatolia_3
         clr_country_flag = TUR_touristic_facilities_antinoch
 
-        clr_country_flag = TUR_touristic_facilities_istanbul_1     
-        clr_country_flag = TUR_touristic_facilities_istanbul_2
-        clr_country_flag = TUR_touristic_facilities_istanbul_3
+        clr_country_flag = TUR_touristic_facilities_izmir_1
+        clr_country_flag = TUR_touristic_facilities_izmir_2
+        clr_country_flag = TUR_touristic_facilities_izmir_3
+        clr_country_flag = TUR_touristic_facilities_adana_1
+        clr_country_flag = TUR_touristic_facilities_adana_2
+        clr_country_flag = TUR_touristic_facilities_adana_3
          hidden_effect = {
         934 = {
 		remove_dynamic_modifier = { modifier = TUR_touristic_facilities }
@@ -920,13 +986,13 @@ TUR_tourism_sector_management = {
 		remove_dynamic_modifier = { modifier = TUR_touristic_facilities_3 }
         }
 		 }
-        add_ideas = turkish_tourism_sector_low                    
          hidden_effect = {
         remove_ideas = turkish_tourism_sector_maxed
         remove_ideas = turkish_tourism_sector_medium
         remove_ideas = turkish_tourism_sector_low
         remove_ideas = turkish_tourism_sector_very_low
          }
+        add_ideas = turkish_tourism_sector_low
           }
         }
 
@@ -1086,7 +1152,7 @@ TUR_tourism_sector_management = {
                 has_global_flag = Inevitable  
           }
           activation = {   
-          has_stability < 0.5
+          has_stability < 0.4
           }
           is_good = no     
 		fire_only_once = no		  

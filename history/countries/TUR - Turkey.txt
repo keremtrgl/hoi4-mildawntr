@@ -916,6 +916,7 @@ set_global_flag = TUR_submod_history_loaded
 	set_variable = { var = TUR_the_power_of_covid value = 55 }
 	set_variable = { var = TUR_tourism_quality value = 46 }
 	set_variable = { var = TUR_tourism_quantity value = 46 }
+	set_variable = { var = TUR_tourism_score value = 46 }
 	set_variable = { var = TUR_rel_green value = 12 }
 	set_variable = { var = TUR_rel_chp value = 67 }
 	set_variable = { var = TUR_rel_hdp value = -42 }
@@ -968,7 +969,7 @@ set_global_flag = TUR_submod_history_loaded
 	create_country_leader = {
 		name = "Bülent Ecevit"
 		picture = "Bulent_Ecevit.dds"
-		ideology = socialism
+		ideology = conservatism # DSP is the conservatism party slot (ruling_party = 1); socialism is the CHP
 		traits = {
 			western_socialism
 			writer
@@ -1073,7 +1074,7 @@ set_global_flag = TUR_submod_history_loaded
 	create_country_leader = {
 		name = "Bülent Ecevit"
 		picture = "Bulent_Ecevit.dds"
-		ideology = socialism
+		ideology = conservatism # DSP is the conservatism party slot (ruling_party = 1); socialism is the CHP
 		traits = {
 			western_socialism
 			writer

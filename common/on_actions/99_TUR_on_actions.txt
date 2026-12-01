@@ -16,6 +16,11 @@ on_actions = {
 			# Turkey events that used to be polled for every country (see TUR_polled_event_dispatcher.txt)
 			TUR_dispatch_polled_events = yes
 
+			# Tourism tier (common/decisions/Turkish_tourism.txt) follows the average of quality and quantity
+			set_variable = { TUR_tourism_score = TUR_tourism_quality }
+			add_to_variable = { TUR_tourism_score = TUR_tourism_quantity }
+			divide_variable = { TUR_tourism_score = 2 }
+
 			set_variable = { TUR_PKK_min_strength = 0 }
 			if = {
 				limit = { SYR = { has_idea = TUR_PKK_active_foreign } }
@@ -95,7 +100,7 @@ on_actions = {
 			################################################################################################
 			#
 			if = { #Low Frequency Attacks. Aggro must be below 45
-				limit = { date > 2004.6.1 check_variable = { TUR_PKK_aggro < 45 } }
+				limit = { date > 2004.6.1 check_variable = { TUR_PKK_aggro < 45 } NOT = { has_country_flag = TUR_PKK_tamed } }
 				TUR_pkk_low_event = yes
 			}
 			#
