@@ -11,7 +11,7 @@ guiTypes = {
 			name ="TUR_lira_amount_against_dollar"
 			position = { x = 15 y = 25 }
 			font = "hoi_16mbs"
-			text = "Dollar: [?TUR_amount_lira_dollar] Liras"
+			text = "TUR_bank_usd"
 			format = left
 			maxWidth = 497
 		}
@@ -20,7 +20,7 @@ guiTypes = {
 			name ="TUR_lira_amount_against_euro"
 			position = { x = 15 y = 45 }
 			font = "hoi_16mbs"
-			text = "Euro: [?TUR_lira_amount_against_euro] Liras"
+			text = "TUR_bank_eur"
 			format = left
 			maxWidth = 497
 		}	
@@ -29,7 +29,7 @@ guiTypes = {
 			name ="TUR_lira_amount_against_bitcoin"
 			position = { x = 15 y = 65 }
 			font = "hoi_16mbs"
-			text = "Bitcoin: [?TUR_lira_amount_against_bitcoin] Liras"
+			text = "TUR_bank_btc"
 			format = left
 			maxWidth = 497
 		}			
@@ -38,7 +38,7 @@ guiTypes = {
 			name ="TUR_lira_amount_against_sterlin"
 			position = { x = 15 y = 85 }
 			font = "hoi_16mbs"
-			text = "Sterlin: [?TUR_lira_amount_against_sterlin] Liras"
+			text = "TUR_bank_gbp"
 			format = left
 			maxWidth = 497
 		}	
@@ -47,7 +47,17 @@ guiTypes = {
 			name ="TUR_interest_rate"
 			position = { x = 15 y = 105 }
 			font = "hoi_16mbs"
-			text = "Interest Rate: %[?TUR_interest_rate]"
+			text = "TUR_bank_policy_rate"
+			format = left
+			maxWidth = 497
+		}
+
+		# Millennium Dawn's own currency strength; the policy rate is set on its Economy screen
+		instantTextBoxType = {
+			name ="TUR_lira_strength"
+			position = { x = 15 y = 125 }
+			font = "hoi_16mbs"
+			text = "TUR_bank_lira_strength"
 			format = left
 			maxWidth = 497
 		}
@@ -55,14 +65,14 @@ guiTypes = {
 		background = {
 			name = "tcbm_gfx"
 			quadTextureSprite = "GFX_state_bank"
-			position = { x = 100 y = 140 }
+			position = { x = 100 y = 150 }
 		}
 
 		instantTextBoxType = {
 			name ="TUR_bank"
-			position = { x = 150 y = 300 }
+			position = { x = 150 y = 310 }
 			font = "hoi_16mbs"
-			text = "Photo Of The Turkish Central Bank"
+			text = "TUR_bank_photo"
 			format = left
 			maxWidth = 497
 		}
