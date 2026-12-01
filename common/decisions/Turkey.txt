@@ -301,7 +301,7 @@ subtract_from_variable = { var = pkk_presence value = 2 }
 			add_to_variable = { TUR_PKK_aggro = -2 }
 			add_to_variable = { TUR_PKK_strength = -2 }			
 			swap_ideas = {
-				remove_idea = TUR_kurdish_trouble2
+				remove_idea = TUR_kurdish_trouble
 				add_idea = TUR_kurdish_trouble5
 			}
 		}
@@ -4067,7 +4067,7 @@ TUR_anti_chinese_reaction = {
 
 		complete_effect = {
 		add_political_power = -50
-       USA = { reverse_add_opinion_modifier = { target = USA modifier = anti_chinese_ally }
+       USA = { add_opinion_modifier = { target = TUR modifier = anti_chinese_ally }
 		} 
 	  }
 	}
@@ -4584,9 +4584,7 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		ai_will_do = {
 			factor = 15
 		}
-        complete_effect = {
-		}
-		remove_effect = {
+		complete_effect = {
 			set_country_flag = MHP_PUSH_1
 			add_days_mission_timeout = {
 				mission = TUR_mhp_pushes
@@ -4625,9 +4623,7 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		ai_will_do = {
 			factor = 15
 		}
-        complete_effect = {	
-		}
-		remove_effect = {
+		complete_effect = {
 				set_country_flag = MHP_PUSH_2
 			add_days_mission_timeout = {
 				mission = TUR_mhp_pushes
@@ -4665,9 +4661,7 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		ai_will_do = {
 			factor = 15
 		}
-        complete_effect = {
-		}
-		remove_effect = {
+		complete_effect = {
 				set_country_flag = MHP_PUSH_3
 			add_days_mission_timeout = {
 				mission = TUR_mhp_pushes
@@ -4705,9 +4699,7 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		ai_will_do = {
 			factor = 15
 		}
-        complete_effect = {
-		}
-		remove_effect = {
+		complete_effect = {
 			add_days_mission_timeout = {
 				mission = TUR_mhp_pushes
 				days = 15
@@ -5464,7 +5456,7 @@ TUR_space_program = {
 			factor = 15
 		}
 
-	  remove_effect = {
+	  complete_effect = {
       country_event = Turkey.274
 	   set_global_flag = TUR_TESTS_2
 	} } 
@@ -5483,7 +5475,7 @@ TUR_space_program = {
 			factor = 15
 		}
 
-	  remove_effect = {
+	  complete_effect = {
        set_global_flag = TUR_GO_SPACE_1
       country_event = Turkey.278    
 	}  }
@@ -5502,7 +5494,7 @@ TUR_space_program = {
 			factor = 15
 		}
 
-	  remove_effect = {
+	  complete_effect = {
        set_global_flag = TUR_GO_SPACE_2
       country_event = Turkey.275       
 	}  }
@@ -5521,7 +5513,7 @@ TUR_space_program = {
 			factor = 15
 		}
 
-	  remove_effect = {
+	  complete_effect = {
        set_global_flag = TUR_GO_SPACE_3
       country_event = Turkey.276        
 	}  }
