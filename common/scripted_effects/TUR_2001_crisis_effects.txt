@@ -1,0 +1,44 @@
+# The 2001 crisis spirits run turkish_2001_crisis -> reformed_2001_crisis -> reforms_for_2001_crisis
+# -> reformss_for_2001_crisis -> gone, and each focus tree walks that chain with its own focuses.
+# A tree can be reached at any stage (loaded by an event or a coup, or the crisis never fired), so
+# each step below moves on from whichever earlier stage the country is in and adds nothing when the
+# crisis is already over. A plain swap_ideas left the crisis itself stuck in most trees.
+TUR_2001_crisis_to_reformed = {
+	if = {
+		limit = { has_idea = turkish_2001_crisis }
+		swap_ideas = { remove_idea = turkish_2001_crisis add_idea = reformed_2001_crisis }
+	}
+}
+
+TUR_2001_crisis_to_reforms = {
+	if = {
+		limit = { has_idea = turkish_2001_crisis }
+		swap_ideas = { remove_idea = turkish_2001_crisis add_idea = reforms_for_2001_crisis }
+	}
+	else_if = {
+		limit = { has_idea = reformed_2001_crisis }
+		swap_ideas = { remove_idea = reformed_2001_crisis add_idea = reforms_for_2001_crisis }
+	}
+}
+
+TUR_2001_crisis_to_reformss = {
+	if = {
+		limit = { has_idea = turkish_2001_crisis }
+		swap_ideas = { remove_idea = turkish_2001_crisis add_idea = reformss_for_2001_crisis }
+	}
+	else_if = {
+		limit = { has_idea = reformed_2001_crisis }
+		swap_ideas = { remove_idea = reformed_2001_crisis add_idea = reformss_for_2001_crisis }
+	}
+	else_if = {
+		limit = { has_idea = reforms_for_2001_crisis }
+		swap_ideas = { remove_idea = reforms_for_2001_crisis add_idea = reformss_for_2001_crisis }
+	}
+}
+
+TUR_2001_crisis_clear = {
+	if = { limit = { has_idea = turkish_2001_crisis } remove_ideas = turkish_2001_crisis }
+	if = { limit = { has_idea = reformed_2001_crisis } remove_ideas = reformed_2001_crisis }
+	if = { limit = { has_idea = reforms_for_2001_crisis } remove_ideas = reforms_for_2001_crisis }
+	if = { limit = { has_idea = reformss_for_2001_crisis } remove_ideas = reformss_for_2001_crisis }
+}

@@ -184,10 +184,7 @@ focus_tree = {
 		search_filters = {FOCUS_FILTER_STABILITY}
 		
 	completion_reward = {
-swap_ideas = { 
-  remove_idea = reformed_2001_crisis
-  add_idea = reforms_for_2001_crisis
-}
+TUR_2001_crisis_to_reforms = yes
 swap_ideas = { 
   remove_idea = lira_1
   add_idea = lira_3
@@ -308,10 +305,7 @@ add_ideas =	media_opinion_towards_bad_1_left_wing_sad
 		search_filters = {FOCUS_FILTER_TURKISH_ECONOMY}	
 		
 		completion_reward = {
-swap_ideas = { 
-  remove_idea = reforms_for_2001_crisis
-  add_idea = reformss_for_2001_crisis
-}
+TUR_2001_crisis_to_reformss = yes
 	  
 		add_stability = 0.02
 			subtract_from_variable = { treasury = 1.0 }
@@ -1401,7 +1395,7 @@ swap_ideas = {
 		search_filters = {FOCUS_FILTER_TURKISH_ECONOMY}	
 		
 		completion_reward = {
-		remove_ideas = reformss_for_2001_crisis
+		TUR_2001_crisis_clear = yes
         add_political_power = -50
 		add_war_support = 0.03
 hidden_effect = {

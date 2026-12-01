@@ -202,10 +202,7 @@ add_ideas =	media_opinion_towards_good_happy_everyone
 		search_filters = {FOCUS_FILTER_TURKISH_ECONOMY}
 		
 		completion_reward = {
-	swap_ideas = {
-	add_idea = reforms_for_2001_crisis
-	remove_idea = reformed_2001_crisis
-	 } 
+	TUR_2001_crisis_to_reforms = yes 
 swap_ideas = { 
   remove_idea = lira_1
   add_idea = lira_2
@@ -578,10 +575,7 @@ reverse_add_opinion_modifier = { target = USA modifier = has_expressed_loyalty }
 		search_filters = {FOCUS_FILTER_TURKISH_ECONOMY}
 
 		completion_reward = {
-	swap_ideas = {
-	add_idea = reformss_for_2001_crisis
-	remove_idea = reforms_for_2001_crisis
-	 } 
+	TUR_2001_crisis_to_reformss = yes 
 		custom_effect_tooltip = LOW_TAX_ACTION
 			subtract_from_variable = { corporate_tax_rate = 2 }
 			subtract_from_variable = { population_tax_rate = 2 }	 
@@ -609,7 +603,7 @@ reverse_add_opinion_modifier = { target = USA modifier = has_expressed_loyalty }
 
 
 		completion_reward = {
-	remove_ideas = reformss_for_2001_crisis
+	TUR_2001_crisis_clear = yes
 	 }  ai_will_do = { base = 14 } }
 	
 	focus = {

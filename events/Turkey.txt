@@ -2945,8 +2945,8 @@ country_event = {
 		name = Turkey.89.a
 		ai_chance = { factor = 1}
 
-	add_political_power = -100
-	add_stability = -0.1
+	add_political_power = -50
+	add_stability = -0.05
 	add_war_support = -0.05
 	set_global_flag = gezi_movements
 	custom_effect_tooltip = TUR_MIL_relations_1
@@ -4035,7 +4035,7 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		ai_chance = { factor = 1}
 
 	add_political_power = -75
-	add_stability = -0.1
+	add_stability = -0.05
 	set_global_flag = TUR_coup_attempt_success
 		hidden_effect = {
 	remove_ideas = turkish_military_infulence
@@ -12559,7 +12559,7 @@ country_event = {
 		ai_chance = { factor = 1}
 
         add_stability = -0.05
-		add_political_power = -175			
+		add_political_power = -75			
 		hidden_effect = {
 				add_to_variable = { party_pop_array^1 = -0.05 }
 				recalculate_party = yes
@@ -12709,7 +12709,7 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		name = Turkey.382.a
 		ai_chance = { factor = 1}
 
-    add_stability = -0.1
+    add_stability = -0.05
  	set_variable = { TUR_interest_rate = 16 }
 	set_variable = { TUR_amount_lira_dollar = 9.6 }
 	set_variable = { TUR_lira_amount_against_euro = 11.18}
@@ -15993,12 +15993,12 @@ country_event = {
 		name = Turkey.464.a
 		ai_chance = { factor = 1}
 
-        add_stability = -0.1
+        add_stability = -0.05
 
 	hidden_effect = { news_event = Turkey_news.36 } 
 
-			subtract_from_variable = { treasury = 75.0 }
-			custom_effect_tooltip = 75_billion_expense_tt
+			subtract_from_variable = { treasury = 40.0 }
+			custom_effect_tooltip = 40_billion_expense_tt
 		add_timed_idea = { idea = extensive_earthquake_repair days = 365 }
 161 = {
 add_dynamic_modifier = { modifier = earthquake_large_destroy }
@@ -16660,9 +16660,9 @@ country_event = {
 		name = Turkey.467.a
 		ai_chance = { factor = 1}
 
-        add_stability = -0.15
-			subtract_from_variable = { treasury = 100.0 }
-			custom_effect_tooltip = 100_billion_expense_tt
+        add_stability = -0.08
+			subtract_from_variable = { treasury = 50.0 }
+			custom_effect_tooltip = 50_billion_expense_tt
 		add_timed_idea = { idea = extensive_earthquake_repair days = 720 }
 
 			hidden_effect = { news_event = Turkey_news.36 } 
@@ -19096,8 +19096,8 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 
      add_stability = -0.05
      add_political_power = -50
-			subtract_from_variable = { treasury = 50.0 }
-			custom_effect_tooltip = 50_billion_expense_tt
+			subtract_from_variable = { treasury = 25.0 }
+			custom_effect_tooltip = 25_billion_expense_tt
     custom_effect_tooltip = TUR_AKP_fall_small
 			hidden_effect = {
 				add_to_variable = { party_pop_array^12 = -0.02 }
@@ -24894,8 +24894,8 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		ai_chance = { factor = 100}
 
 			hidden_effect = { news_event = Turkey_news.51 } 
-add_stability = -0.1
-add_political_power = -100
+add_stability = -0.05
+add_political_power = -50
     custom_effect_tooltip = TUR_AKP_fall_small
 			hidden_effect = {
 				add_to_variable = { party_pop_array^12 = -0.02 }

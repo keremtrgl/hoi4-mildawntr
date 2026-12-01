@@ -1500,10 +1500,7 @@ search_filters = {FOCUS_FILTER_MANPOWER}
 		
 	completion_reward = {
             add_stability = 0.02	
-swap_ideas = { 
-  remove_idea = reformed_2001_crisis
-  add_idea = reforms_for_2001_crisis
-}
+TUR_2001_crisis_to_reforms = yes
       }
 	
 		ai_will_do = { base = 10 }
@@ -1570,10 +1567,7 @@ swap_ideas = {
 		
 	completion_reward = {
 	   add_ideas = policy_of_rework
-swap_ideas = { 
-  remove_idea = reforms_for_2001_crisis
-  add_idea = reformss_for_2001_crisis
-}
+TUR_2001_crisis_to_reformss = yes
       }
 		ai_will_do = { base = 14 }
 	}
@@ -1883,7 +1877,7 @@ swap_ideas = {
 		search_filters = {FOCUS_FILTER_INDUSTRY}
 		
 		completion_reward = {
-			remove_ideas = reformss_for_2001_crisis
+			TUR_2001_crisis_clear = yes
 		} ai_will_do = { base = 14 } } 
 	focus = {
 		id = MSNL_adopt_intervention_policy

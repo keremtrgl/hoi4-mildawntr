@@ -32,10 +32,7 @@ focus_tree = {
 		}
 
 		completion_reward = {
-swap_ideas = { 
-  remove_idea = reforms_for_2001_crisis
-  add_idea = reformss_for_2001_crisis
-} } ai_will_do = { base = 14 } }
+TUR_2001_crisis_to_reformss = yes } ai_will_do = { base = 14 } }
 	focus = {
 		id = MIT_government_policies
 		icon = GFX_focus_TURNEW_461
@@ -1044,10 +1041,7 @@ swap_ideas = {
           search_filters = {FOCUS_FILTER_TURKISH_ECONOMY}
      
                completion_reward = {
-     swap_ideas = { 
-       remove_idea = reformed_2001_crisis
-       add_idea = reformss_for_2001_crisis
-     }
+     TUR_2001_crisis_to_reformss = yes
      swap_ideas = { 
        remove_idea = lira_2
        add_idea = lira_3
@@ -1066,7 +1060,7 @@ swap_ideas = {
 	search_filters = {FOCUS_FILTER_TURKISH_ECONOMY}
 
 		completion_reward = {
-    remove_ideas = reformss_for_2001_crisis
+    TUR_2001_crisis_clear = yes
 swap_ideas = { 
   remove_idea = lira_3
   add_idea = lira_4

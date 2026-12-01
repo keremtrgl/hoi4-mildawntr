@@ -40,7 +40,7 @@ focus_tree = {
 
 		completion_reward = {
 			add_political_power = 125
-remove_ideas = reformss_for_2001_crisis
+TUR_2001_crisis_clear = yes
 		}
 		ai_will_do = { base = 8 }
 	}
@@ -1278,10 +1278,7 @@ neutrality_neutral_social_are_in_power = yes
 
 		completion_reward = {
 		    add_ideas = anarchist_working_engine
-swap_ideas = { 
-  remove_idea = turkish_2001_crisis
-  add_idea = reforms_for_2001_crisis
-}
+TUR_2001_crisis_to_reforms = yes
 		}
 		ai_will_do = { base = 14 }
 	}
@@ -1383,10 +1380,7 @@ swap_ideas = {
 		add_idea = TUR_legacy_of_ataturk_defiled
 		remove_idea = TUR_legacy_of_ataturk_preserved
 		}
-swap_ideas = { 
-  remove_idea = reforms_for_2001_crisis
-  add_idea = reformss_for_2001_crisis
-}
+TUR_2001_crisis_to_reformss = yes
 		}
 		ai_will_do = { base = 10 }
 	}

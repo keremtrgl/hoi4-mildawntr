@@ -14,10 +14,7 @@ focus_tree = {
 
             completion_reward = {
 			add_stability = 0.15
-swap_ideas = { 
-  remove_idea = turkish_2001_crisis
-  add_idea = reformed_2001_crisis
-}
+TUR_2001_crisis_to_reformed = yes
 			remove_ideas = TUR_legacy_of_ataturk_preserved
 					        				subtract_from_variable = { TUR_pop_KEM = -12 }
 								        				subtract_from_variable = { TUR_pop_KUR = 7 }
@@ -298,10 +295,7 @@ swap_ideas = {
 
             completion_reward = {
 			add_ideas = new_turkish_economics
-swap_ideas = { 
-  remove_idea = reformed_2001_crisis
-  add_idea = reforms_for_2001_crisis
-} 
+TUR_2001_crisis_to_reforms = yes 
 swap_ideas = { 
   remove_idea = lira_1
   add_idea = lira_2
@@ -356,10 +350,7 @@ swap_ideas = {
 		search_filters = {FOCUS_FILTER_STABILITY}
 
             completion_reward = {
-swap_ideas = { 
-  remove_idea = reforms_for_2001_crisis
-  add_idea = reformss_for_2001_crisis
-} } ai_will_do = { base = 14 } }
+TUR_2001_crisis_to_reformss = yes } ai_will_do = { base = 14 } }
 	focus = {
 		id = ATA_manage_to_have_investors
 		icon = business_man
@@ -2682,7 +2673,9 @@ add_offsite_building = { type = arms_factory level = 2 }
 
 		
 		completion_reward = {
-		custom_effect_tooltip = UNLOCK_3166_PRINCIPLE
+		# its tooltip promised Law 3166 decisions that were never written; a real reward instead
+		add_stability = 0.05
+		add_political_power = 75
 }   ai_will_do = { base = 8 } }
 	focus = {
 		id = ATA_nationalist_vision
@@ -4198,7 +4191,7 @@ swap_ideas = {
 		search_filters = {FOCUS_FILTER_TURKISH_ECONOMY}
 
             completion_reward = {
-remove_ideas = reformss_for_2001_crisis
+TUR_2001_crisis_clear = yes
 } ai_will_do = { base = 14 } } 
 	focus = {
 		id = ATA_cheap_investment

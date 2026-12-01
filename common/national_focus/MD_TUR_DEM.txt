@@ -2892,17 +2892,14 @@ swap_ideas = {
 		y = 9
 
         available = {
-        has_idea = turkish_2001_crisis
+        OR = { has_idea = turkish_2001_crisis has_country_flag = TUR_crisis_recovery_used }
         }
 
 		search_filters = {FOCUS_FILTER_POLITICAL}
 		search_filters = {FOCUS_FILTER_TURKISH_ECONOMY}
 		
 		completion_reward = {
-swap_ideas = { 
-  remove_idea = turkish_2001_crisis
-  add_idea = reformed_2001_crisis
-}
+TUR_2001_crisis_to_reformed = yes
  hidden_effect = {
 remove_ideas = media_opinion_towards_good_happy_everyone
 remove_ideas = media_opinion_towards_bad_1_left_wing_sad
@@ -2999,7 +2996,7 @@ TUR_kemalist_turn_hostile_effect = yes
 
         available = {
         has_stability < 0.45
-		has_idea = reformed_2001_crisis
+		OR = { has_idea = reformed_2001_crisis has_country_flag = TUR_crisis_recovery_used }
         is_puppet = no
          western_social_democrats_are_in_power = yes
         }
@@ -3054,7 +3051,7 @@ TUR_traditionalists_turn_enemy_effect = yes
 
         available = {
         has_stability < 0.45
-		has_idea = reformed_2001_crisis
+		OR = { has_idea = reformed_2001_crisis has_country_flag = TUR_crisis_recovery_used }
         is_puppet = no
         }
 
@@ -3118,7 +3115,7 @@ TUR_traditionalists_turn_enemy_effect = yes
 
         available = {
         has_stability < 0.45
-		has_idea = reformed_2001_crisis
+		OR = { has_idea = reformed_2001_crisis has_country_flag = TUR_crisis_recovery_used }
         is_puppet = no
 		western_liberals_are_in_power = yes
         }
@@ -3175,7 +3172,7 @@ TUR_traditionalists_turn_enemy_effect = yes
 
         available = {
         has_stability < 0.45
-		has_idea = reformed_2001_crisis
+		OR = { has_idea = reformed_2001_crisis has_country_flag = TUR_crisis_recovery_used }
         is_puppet = no
 		has_global_flag = TECHNOCRATIC_APPROACH
         }
@@ -3216,7 +3213,7 @@ TUR_traditionalists_turn_enemy_effect = yes
 
         available = {
         has_stability < 0.45
-		has_idea = reformed_2001_crisis
+		OR = { has_idea = reformed_2001_crisis has_country_flag = TUR_crisis_recovery_used }
         is_puppet = no
         }
 		
@@ -3272,7 +3269,7 @@ TUR_traditionalists_turn_enemy_effect = yes
 
         available = {
         has_stability < 0.45
-		has_idea = reformed_2001_crisis
+		OR = { has_idea = reformed_2001_crisis has_country_flag = TUR_crisis_recovery_used }
         is_puppet = no
         }
 		
@@ -3326,7 +3323,7 @@ TUR_traditionalists_turn_enemy_effect = yes
 
         available = {
         has_stability < 0.45
-		has_idea = reformed_2001_crisis
+		OR = { has_idea = reformed_2001_crisis has_country_flag = TUR_crisis_recovery_used }
         is_puppet = no
         }
 		
@@ -3366,7 +3363,7 @@ TUR_kemalist_turn_hostile_effect = yes
 		y = 10
 
         available = {
-		has_idea = reformed_2001_crisis
+		OR = { has_idea = reformed_2001_crisis has_country_flag = TUR_crisis_recovery_used }
         is_puppet = no
         }
 		
@@ -3406,7 +3403,7 @@ TUR_traditionalists_turn_enemy_effect = yes
 
         available = {
         has_stability < 0.45
-		has_idea = reformed_2001_crisis
+		OR = { has_idea = reformed_2001_crisis has_country_flag = TUR_crisis_recovery_used }
         is_puppet = no
 		neutrality_neutral_autocracy_are_in_power = yes
 		NOT = {
@@ -3450,7 +3447,7 @@ TUR_traditionalists_turn_enemy_effect = yes
 
         available = {
         has_stability < 0.45
-		has_idea = reformed_2001_crisis
+		OR = { has_idea = reformed_2001_crisis has_country_flag = TUR_crisis_recovery_used }
         is_puppet = no	
 			neutrality_neutral_libertarians_are_in_power = yes
         }
@@ -3916,10 +3913,7 @@ completion_reward = {
 		y = 19
 
 	completion_reward = {
-swap_ideas = { 
-  remove_idea = reformed_2001_crisis
-  add_idea = reforms_for_2001_crisis
-}
+TUR_2001_crisis_to_reforms = yes
       }
 		ai_will_do = { base = 8 }
 	}
@@ -4612,10 +4606,7 @@ swap_ideas = {
 		search_filters = {FOCUS_FILTER_TURKISH_ECONOMY}
 		
 		completion_reward = {
-swap_ideas = { 
-  remove_idea = reforms_for_2001_crisis
-  add_idea = reformss_for_2001_crisis
-}
+TUR_2001_crisis_to_reformss = yes
              }				
 		ai_will_do = { base = 14 }
 		}
@@ -5500,7 +5491,7 @@ increase_social_spending = yes
 		search_filters = {FOCUS_FILTER_TURKISH_ECONOMY}
 		
 		completion_reward = {
-        remove_ideas = reformss_for_2001_crisis
+        TUR_2001_crisis_clear = yes
 				}
 		ai_will_do = { base = 14 }
 			}
@@ -6553,10 +6544,8 @@ has_idea = pr_erdogan
 		search_filters = {FOCUS_FILTER_TURKISH_ECONOMY}
 		
 	completion_reward = {
-swap_ideas = { 
-  remove_idea = reformss_for_2001_crisis
-  add_idea = economic_failing
-} 
+TUR_2001_crisis_clear = yes
+add_ideas = economic_failing 
 hidden_effect = {
 remove_ideas = media_opinion_towards_good_happy_everyone
 remove_ideas = media_opinion_towards_bad_1_left_wing_sad
@@ -9270,6 +9259,9 @@ search_filters = {FOCUS_FILTER_POLITICAL}
 
 	completion_reward = {
     add_political_power = 100
+		# the end of the slump TUR_losing_the_economic_motivation started; nothing else ever removed it
+		if = { limit = { has_idea = economic_failing_2 } remove_ideas = economic_failing_2 }
+		if = { limit = { has_idea = economic_failing } remove_ideas = economic_failing }
 			}
 		ai_will_do = { base = 8 }
 	}

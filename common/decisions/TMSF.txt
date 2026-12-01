@@ -334,4 +334,52 @@ TUR_redoubt_2010_hit_normal = {
 add_timed_idea = { idea = TMSF_normal days = 600 }
      }
    }
+	# The way out of the 2001 crisis for every tree. Most focus trees walk the crisis spirits down with their
+	# own focuses, but a tree loaded by an event, a coup or a civil war has none, and the crisis stayed forever.
+	TUR_crisis_recovery_programme = {
+		icon = GFX_decision_gre_paying_ifc_debt
+
+		visible = {
+			original_tag = TUR
+			date > 2002.6.1
+			OR = {
+				has_idea = turkish_2001_crisis
+				has_idea = reformed_2001_crisis
+				has_idea = reforms_for_2001_crisis
+				has_idea = reformss_for_2001_crisis
+				has_idea = economic_failing
+				has_idea = economic_failing_2
+			}
+		}
+
+		cost = 75
+		days_remove = 90
+		days_re_enable = 60
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision TUR_crisis_recovery_programme"
+			set_country_flag = TUR_crisis_recovery_used
+			if = {
+				limit = {
+					OR = {
+						has_idea = turkish_2001_crisis
+						has_idea = reformed_2001_crisis
+					}
+				}
+				TUR_2001_crisis_to_reformss = yes
+			}
+			else = {
+				TUR_2001_crisis_clear = yes
+				if = { limit = { has_idea = economic_failing_2 } remove_ideas = economic_failing_2 }
+				if = { limit = { has_idea = economic_failing } remove_ideas = economic_failing }
+				add_stability = 0.03
+			}
+			subtract_from_variable = { treasury = 5.0 }
+			custom_effect_tooltip = 5_billion_expense_tt
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
 }

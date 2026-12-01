@@ -275,12 +275,7 @@ reverse_add_opinion_modifier = { target = USA modifier = free_trade_agreement }
 	
 	completion_reward = {
 reverse_add_opinion_modifier = { target = USA modifier = economic_union }
-    swap_ideas = {
-	add_idea = reforms_for_2001_crisis
-	remove_idea = reformed_2001_crisis
-						
-	   
-	 }
+    TUR_2001_crisis_to_reforms = yes
 
 			set_temp_variable = { target_nation = USA.id }
 			set_temp_variable = { adding_nation = TUR.id }
@@ -455,10 +450,7 @@ search_filters = {FOCUS_FILTER_POLITICAL}
 		search_filters = {FOCUS_FILTER_STABILITY}
 
 	completion_reward = {
-    swap_ideas = {
-	add_idea = reformss_for_2001_crisis
-	remove_idea = reforms_for_2001_crisis
-				} 			
+    TUR_2001_crisis_to_reformss = yes 			
 	   }
 		ai_will_do = { base = 10 }
 	 }
@@ -2075,7 +2067,7 @@ search_filters = {FOCUS_FILTER_POLITICAL}
 					search_filters = {FOCUS_FILTER_POLITICAL}	
 	completion_reward = {
     add_political_power = 100
-	remove_ideas = reformss_for_2001_crisis	
+	TUR_2001_crisis_clear = yes
 
 
 	set_temp_variable = { modify_europeanism = 0.02 }
@@ -2209,7 +2201,7 @@ search_filters = {FOCUS_FILTER_POLITICAL}
 					search_filters = {FOCUS_FILTER_POLITICAL}	
 	completion_reward = {
     add_political_power = 100
-	remove_ideas = reformss_for_2001_crisis		
+	TUR_2001_crisis_clear = yes
 	set_temp_variable = { modify_europeanism = 0.05 }
 	europeanism_change = yes	
 	 }
