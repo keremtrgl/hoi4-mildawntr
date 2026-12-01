@@ -9015,37 +9015,31 @@ production_speed_industrial_complex_factor = 0.1
 			   }
 		}
 
+# Housing spirits follow earthquake safety (TUR_update_housing_level): weak buildings cost stability,
+# safe ones calm the country. The old level 3 penalised the player for being prepared.
  		the_turkish_housing = {
 			allowed_civil_war = { always = yes }
 			modifier = {
-					custom_modifier_tooltip = STATUS_OF_HOUSING_1	
-				consumer_goods_factor = -0.04	
-				production_speed_buildings_factor = 0.1
-				monthly_population = 0.25
-				stability_factor = -0.05
-				energy_gain = 0.05
-	            country_resource_cost_steel = -3		
-			   }
+				custom_modifier_tooltip = STATUS_OF_HOUSING_1
+				stability_factor = -0.03
+				production_speed_buildings_factor = 0.05
+			}
 		}
 
  		the_turkish_housing_2 = {
 			allowed_civil_war = { always = yes }
-			modifier = {	
-						custom_modifier_tooltip = STATUS_OF_HOUSING_2			
-			   }
+			modifier = {
+				custom_modifier_tooltip = STATUS_OF_HOUSING_2
+			}
 		}
 
  		the_turkish_housing_3 = {
 			allowed_civil_war = { always = yes }
 			modifier = {
-						custom_modifier_tooltip = STATUS_OF_HOUSING_3		
-				consumer_goods_factor = 0.04
-				production_speed_buildings_factor = -0.1
-				monthly_population = -0.25
-				energy_gain = -0.05
-				stability_factor = 0.05
-	            country_resource_cost_steel = 3			
-			   }
+				custom_modifier_tooltip = STATUS_OF_HOUSING_3
+				stability_factor = 0.03
+				consumer_goods_factor = -0.02
+			}
 		}
 	
 

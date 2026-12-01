@@ -1,0 +1,33 @@
+# Turns earthquake safety (TUR_building_resistancy, 0-100) into the housing spirit the earthquake events read:
+# the_turkish_housing up to 50, the_turkish_housing_2 above 50, the_turkish_housing_3 above 80.
+# Runs every month (on_monthly_TUR) and right after every decision of TUR_earthquake_cautions.
+TUR_update_housing_level = {
+	clamp_variable = { var = TUR_building_resistancy min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { TUR_building_resistancy > 80 } }
+		if = {
+			limit = { NOT = { has_idea = the_turkish_housing_3 } }
+			if = { limit = { has_idea = the_turkish_housing } remove_ideas = the_turkish_housing }
+			if = { limit = { has_idea = the_turkish_housing_2 } remove_ideas = the_turkish_housing_2 }
+			add_ideas = the_turkish_housing_3
+		}
+		set_global_flag = EARTHQ_FINISH
+	}
+	else_if = {
+		limit = { check_variable = { TUR_building_resistancy > 50 } }
+		if = {
+			limit = { NOT = { has_idea = the_turkish_housing_2 } }
+			if = { limit = { has_idea = the_turkish_housing } remove_ideas = the_turkish_housing }
+			if = { limit = { has_idea = the_turkish_housing_3 } remove_ideas = the_turkish_housing_3 }
+			add_ideas = the_turkish_housing_2
+		}
+	}
+	else = {
+		if = {
+			limit = { NOT = { has_idea = the_turkish_housing } }
+			if = { limit = { has_idea = the_turkish_housing_2 } remove_ideas = the_turkish_housing_2 }
+			if = { limit = { has_idea = the_turkish_housing_3 } remove_ideas = the_turkish_housing_3 }
+			add_ideas = the_turkish_housing
+		}
+	}
+}

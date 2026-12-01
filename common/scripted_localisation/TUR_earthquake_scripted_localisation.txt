@@ -1,0 +1,6 @@
+# Earthquake insurance shown on the earthquake safety panel (TUR_earthquake_map_desc).
+defined_text = {
+	name = TUR_GetDaskStatus
+	text = { trigger = { has_country_flag = TUR_dask_active } localization_key = TUR_dask_status_on }
+	text = { localization_key = TUR_dask_status_off }
+}

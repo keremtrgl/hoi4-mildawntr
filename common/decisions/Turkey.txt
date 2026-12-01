@@ -3297,655 +3297,301 @@ TUR_turkic_council = {
 
 ########## Third Level Cautions ###########
 
+# Earthquake safety is one number, TUR_building_resistancy (0-100), shown on the category panel.
+# Decisions raise it, a zoning amnesty lowers it, and TUR_update_housing_level turns it into the housing
+# spirit every month: Not Resistant up to 50, Semi-Resistant above 50, Resistant above 80. The big
+# earthquakes in events/Turkey.txt hit by that spirit, and DASK insurance halves their repair bill.
 TUR_earthquake_cautions = {
 
-	TUR_defence_of_the_home = {
-		icon = GFX_decision_eng_puppet_usa
-
-		available = {
-		} 
-
-		visible = {
-			original_tag = TUR
-			has_global_flag = EARTHQ_FINISH
-		}
-
-		ai_will_do = {
-			factor = 15
-		}
-
-		fire_only_once = yes
-		cost = 75
-		
-		complete_effect = {
-		add_stability = 0.05
-	}   }
-
-########## Second Level Cautions ###########
-
-	TUR_jump_to_the_third_level = {
-		icon = GFX_decision_generic_building
-
-		available = {
-			check_variable = { var = TUR_building_resistancy value = 80 compare = greater_than }
-		} 
-
-		visible = {
-			original_tag = TUR
-						has_idea = the_turkish_housing_2
-		}
-
-		ai_will_do = {
-			factor = 15
-		}
-
-		days_remove = 120
-		cost = 100
-		fire_only_once = yes
-		
-		complete_effect = {
-		custom_effect_tooltip = PREREQUISITE_RES_4
-		}
-		remove_effect = {
-			set_global_flag = EARTHQ_FINISH
-swap_ideas = { 
-  remove_idea = the_turkish_housing_2
-  add_idea = the_turkish_housing_3
-}
-	}   }
-	TUR_embrace_modern_buildings = {
-		icon = GFX_decision_generic_european_union
-
-		available = {
-			NOT = {
-			has_global_flag = EA_BLOCK_MOD_2
-			has_global_flag = EA_BLOCK_MOD_3			
-			}
-		} 
-
-		visible = {
-			original_tag = TUR
-			has_idea = the_turkish_housing_2
-		}
-
-		ai_will_do = {
-			factor = 15
-		}
-
-		days_remove = 160
-		cost = 75
-		days_re_enable = 240
-	
-		modifier = {
-				production_speed_buildings_factor = 0.05
-		}
-		complete_effect = {
-		set_global_flag = EA_BLOCK_MOD_1
-		}
-		remove_effect = {
-		clr_global_flag = EA_BLOCK_MOD_1		
-			custom_effect_tooltip = HOUSING_INCREASE_5
-		subtract_from_variable = { TUR_building_resistancy = -5 }
-			subtract_from_variable = { treasury = 50.0 }
-			custom_effect_tooltip = 50_billion_expense_tt
-	}   }
-	TUR_new_european_functionality = {
-		icon = GFX_decision_hol_exchange_intelligence_data
-
-		available = {
-			NOT = {
-			has_global_flag = EA_BLOCK_MOD_1
-			has_global_flag = EA_BLOCK_MOD_3			
-			}
-		} 
-
-		visible = {
-			original_tag = TUR
-			has_idea = the_turkish_housing_2
-		}
-
-		ai_will_do = {
-			factor = 15
-		}
-
-		days_remove = 120
-		cost = 75
-		days_re_enable = 180
-
-		fire_only_once = no
-		
-		modifier = {
-		research_speed_factor = 0.03
-		}
-		complete_effect = {
-		set_global_flag = EA_BLOCK_MOD_2
-		}
-		remove_effect = {
-		clr_global_flag = EA_BLOCK_MOD_2	
-			custom_effect_tooltip = HOUSING_INCREASE_3
-	subtract_from_variable = { TUR_building_resistancy = -3 }
-			JAP= {
-			add_political_power = 25
-			}
-	}   }
-	TUR_search_ottoman_art = {
-		icon = GFX_decision_eng_ally_imperialist_coup
-
-		available = {
-			NOT = {
-			has_global_flag = EA_BLOCK_MOD_2
-			has_global_flag = EA_BLOCK_MOD_1			
-			}
-		} 
-
-		visible = {
-			original_tag = TUR
-			has_idea = the_turkish_housing_2
-		}
-
-		ai_will_do = {
-			factor = 15
-		}
-
-		days_remove = 120
-		cost = 75
-		days_re_enable = 180
-
-		fire_only_once = no
-
-		modifier = {
-		research_speed_factor = 0.03
-		}
-		complete_effect = {
-		set_global_flag = EA_BLOCK_MOD_3
-		}
-		remove_effect = {
-		clr_global_flag = EA_BLOCK_MOD_3	
-			custom_effect_tooltip = HOUSING_INCREASE_3
-	subtract_from_variable = { TUR_building_resistancy = -3 }
-			add_political_power = -50
-	}   }
-	TUR_better_laws_for_earthquake = {
-		icon = GFX_decision_eng_trade_unions_demand
-
-		available = {
-		} 
-
-		visible = {
-			original_tag = TUR
-			has_idea = the_turkish_housing_2
-		}
-
-		ai_will_do = {
-			factor = 15
-		}
-
-		cost = 125
-
-		fire_only_once = yes
-
-		complete_effect = {
-				set_global_flag = THE_NEW_EARTHQUAKE_DIRECTORY
-			custom_effect_tooltip = HOUSING_INCREASE_10
-	subtract_from_variable = { TUR_building_resistancy = -10 }
-			add_stability = -0.05
-					set_temp_variable = { temp_opinion = -5 }	
-            change_industrial_conglomerates_opinion = yes
-	}   }
-
-########## First Level Cautions ###########
-
-	TUR_jump_to_the_second_level = {
-		icon = GFX_decision_generic_building_2
-
-		available = {
-			check_variable = { var = TUR_building_resistancy value = 50 compare = greater_than }
-		} 
-
-		visible = {
-			original_tag = TUR
-			NOT = {
-			has_idea = the_turkish_housing_2
-			has_idea = the_turkish_housing_3
-			}
-		}
-
-		ai_will_do = {
-			factor = 15
-		}
-
-		days_remove = 120
-		cost = 100
-		fire_only_once = yes
-		
-		complete_effect = {
-		custom_effect_tooltip = PREREQUISITE_RES_1
-		}
-		remove_effect = {
-swap_ideas = { 
-  remove_idea = the_turkish_housing
-  add_idea = the_turkish_housing_2
-}
-	}   }
 	TUR_clear_the_slums = {
 		icon = GFX_decision_eng_trade_unions_support
 
-		available = {
-		} 
-
 		visible = {
 			original_tag = TUR
-		check_variable = { var = TUR_building_resistancy value = 50 compare = less_than_or_equals }
 		}
 
-		ai_will_do = {
-			factor = 15
-		}
-
+		cost = 50
 		fire_only_once = yes
-		cost = 75
 
-			complete_effect = {
-		custom_effect_tooltip = PREREQUISITE_RES_2
-		
-			custom_effect_tooltip = HOUSING_INCREASE_3
-	subtract_from_variable = { TUR_building_resistancy = -3 }
-			add_stability = -0.03
-			add_manpower = 27850
-	custom_effect_tooltip = GOV_LOSS_POP_2
-			set_party_index_to_ruling_party = yes
-			set_temp_variable = { party_popularity_increase = 0.03 }
-			set_temp_variable = { temp_outlook_increase = 0.01 }
-			change_relative_party_popularity = yes
-			set_temp_variable = { drift_switch_change = 0.01 }	
-	
-			}	
-   }
-	TUR_new_restorations = {
-		icon = GFX_decision_generic_construction
-
-		available = {
-			NOT = {
-			has_global_flag = EA_BLOCK_MOD_5
-			has_global_flag = EA_BLOCK_MOD_6			
-			}
-		} 
-
-		visible = {
-			original_tag = TUR
-		check_variable = { var = TUR_building_resistancy value = 50 compare = less_than_or_equals }
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision TUR_clear_the_slums"
+			custom_effect_tooltip = HOUSING_INCREASE_5
+			subtract_from_variable = { TUR_building_resistancy = -5 }
+			add_stability = -0.02
+			hidden_effect = { TUR_update_housing_level = yes }
 		}
 
 		ai_will_do = {
-			factor = 15
+			base = 15
 		}
+	}
 
-		days_remove = 720
-		cost = 125
-		days_re_enable = 720
-		
-		modifier = {
-		consumer_goods_factor = 0.03
-				production_speed_buildings_factor = -0.15
-		}
-			complete_effect = {
-		custom_effect_tooltip = PREREQUISITE_RES_2
-		set_global_flag = EA_BLOCK_MOD_4
-		}
-		remove_effect = {
-		clr_global_flag = EA_BLOCK_MOD_4	
-			custom_effect_tooltip = HOUSING_INCREASE_10
-		subtract_from_variable = { TUR_building_resistancy = -10 }
-					set_temp_variable = { temp_opinion = -3 }	
-            change_industrial_conglomerates_opinion = yes
-			add_stability = -0.05
-			add_political_power = 100
-	}   }
-
-	TUR_talks_with_jeologists = {
+	TUR_better_laws_for_earthquake = {
 		icon = GFX_decision_generic_political_discourse
 
-		available = {
-			NOT = {
-			has_global_flag = EA_BLOCK_MOD_4
-			has_global_flag = EA_BLOCK_MOD_6			
-			}
-		} 
-
 		visible = {
 			original_tag = TUR
-		check_variable = { var = TUR_building_resistancy value = 50 compare = less_than_or_equals }
 		}
 
-		ai_will_do = {
-			factor = 15
-		}
-
-		days_remove = 120
-		cost = 50
-		days_re_enable = 180
-
-		fire_only_once = no
-		
-			complete_effect = {
-		custom_effect_tooltip = PREREQUISITE_RES_2
-		set_global_flag = EA_BLOCK_MOD_5
-		}
-        modifier = {
-		political_power_cost = 0.1
-		}
-		remove_effect = {
-		clr_global_flag = EA_BLOCK_MOD_5	
-			custom_effect_tooltip = HOUSING_INCREASE_5
-	subtract_from_variable = { TUR_building_resistancy = -5 }
-			add_political_power = -50
-	}   }
-	TUR_activate_the_TOKI = {
-		icon = GFX_decision_attract_foreign_investor
-
-		available = {
-			NOT = {
-			has_global_flag = EA_BLOCK_MOD_5
-			has_global_flag = EA_BLOCK_MOD_4			
-			}
-		} 
-
-		visible = {
-			original_tag = TUR
-check_variable = { var = TUR_building_resistancy value = 50 compare = less_than_or_equals }
-		}
-
-		ai_will_do = {
-			factor = 15
-		}
-
-		days_remove = 60
 		cost = 100
-		days_re_enable = 180
+		fire_only_once = yes
 
-		fire_only_once = no
-
-			complete_effect = {
-		custom_effect_tooltip = PREREQUISITE_RES_2
-		set_global_flag = EA_BLOCK_MOD_6
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision TUR_better_laws_for_earthquake"
+			set_global_flag = THE_NEW_EARTHQUAKE_DIRECTORY
+			custom_effect_tooltip = HOUSING_INCREASE_10
+			subtract_from_variable = { TUR_building_resistancy = -10 }
+			custom_effect_tooltip = TUR_earthquake_law_ends_amnesty_tt
+			set_temp_variable = { temp_opinion = -5 }
+			change_industrial_conglomerates_opinion = yes
+			hidden_effect = { TUR_update_housing_level = yes }
 		}
-		remove_effect = {
-		clr_global_flag = EA_BLOCK_MOD_6	
-		custom_effect_tooltip = HOUSING_INCREASE_3
-				subtract_from_variable = { TUR_building_resistancy = -3 }
-		add_stability = -0.01
-	}   }
+
+		ai_will_do = {
+			base = 15
+		}
+	}
+
 	TUR_real_toki = {
 		icon = GFX_decision_hol_inundate_water_lines
-
-		available = {
-		} 
 
 		visible = {
 			original_tag = TUR
 			date > 2004.1.1
 		}
 
-		ai_will_do = {
-			factor = 15
+		cost = 75
+		days_remove = 20
+		fire_only_once = yes
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision TUR_real_toki"
+			custom_effect_tooltip = HOUSING_INCREASE_5
+			custom_effect_tooltip = pushed_toki_projects
+			set_global_flag = ACTIVATE_THE_TOKIS
+			subtract_from_variable = { TUR_building_resistancy = -5 }
+			add_stability = 0.03
+			hidden_effect = { TUR_update_housing_level = yes }
 		}
 
-		days_remove = 20
-		cost = 100
+		ai_will_do = {
+			base = 15
+		}
+	}
 
-		fire_only_once = yes
-		
+	TUR_new_restorations = {
+		icon = GFX_decision_generic_construction
+
+		visible = {
+			original_tag = TUR
+			check_variable = { TUR_building_resistancy < 100 }
+		}
+
+		cost = 100
+		days_remove = 360
+		days_re_enable = 180
+
+		modifier = {
+			consumer_goods_factor = 0.03
+			production_speed_buildings_factor = -0.10
+		}
+
 		remove_effect = {
-		custom_effect_tooltip = HOUSING_INCREASE_3
-		custom_effect_tooltip = pushed_toki_projects
-		set_global_flag = ACTIVATE_THE_TOKIS
-				subtract_from_variable = { TUR_building_resistancy = -3 }
-		add_stability = 0.03
-	}   }
+			log = "[GetDateText]: [Root.GetName]: Decision TUR_new_restorations"
+			custom_effect_tooltip = HOUSING_INCREASE_10
+			subtract_from_variable = { TUR_building_resistancy = -10 }
+			add_political_power = 50
+			hidden_effect = { TUR_update_housing_level = yes }
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	TUR_talks_with_jeologists = {
+		icon = GFX_decision_generic_research
+
+		visible = {
+			original_tag = TUR
+			check_variable = { TUR_building_resistancy < 100 }
+		}
+
+		cost = 50
+		days_remove = 90
+		days_re_enable = 180
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision TUR_talks_with_jeologists"
+			custom_effect_tooltip = HOUSING_INCREASE_5
+			subtract_from_variable = { TUR_building_resistancy = -5 }
+			hidden_effect = { TUR_update_housing_level = yes }
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	TUR_activate_the_TOKI = {
+		icon = GFX_decision_attract_foreign_investor
+
+		visible = {
+			original_tag = TUR
+			check_variable = { TUR_building_resistancy < 100 }
+		}
+
+		cost = 75
+		days_remove = 60
+		days_re_enable = 180
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision TUR_activate_the_TOKI"
+			custom_effect_tooltip = HOUSING_INCREASE_5
+			subtract_from_variable = { TUR_building_resistancy = -5 }
+			hidden_effect = { TUR_update_housing_level = yes }
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+
+	TUR_embrace_modern_buildings = {
+		icon = GFX_decision_generic_building
+
+		visible = {
+			original_tag = TUR
+			check_variable = { TUR_building_resistancy < 100 }
+		}
+
+		cost = 50
+		days_remove = 120
+		days_re_enable = 180
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision TUR_embrace_modern_buildings"
+			custom_effect_tooltip = HOUSING_INCREASE_10
+			subtract_from_variable = { TUR_building_resistancy = -10 }
+			subtract_from_variable = { treasury = 20.0 }
+			custom_effect_tooltip = 20_billion_expense_tt
+			hidden_effect = { TUR_update_housing_level = yes }
+		}
+
+		ai_will_do = {
+			base = 8
+		}
+	}
+
 	TUR_zoning_amnesty = {
 		icon = GFX_decision_generic_political_rally
 
-		available = {
-			NOT = {
-					has_global_flag = EA_BLOCK_MOD_8
-			}	
-		} 
-
 		visible = {
 			original_tag = TUR
-			has_government = neutrality
-			NOT = {
-	  	has_global_flag = THE_NEW_EARTHQUAKE_DIRECTORY		
-			}
+			NOT = { has_global_flag = THE_NEW_EARTHQUAKE_DIRECTORY }
 		}
 
-		ai_will_do = {
-			factor = 15
-		}
-
-		days_remove = 60
-		cost = 50
-		days_re_enable = 120
-
-		fire_only_once = no
-		
-		modifier = {
-		neutrality_drift = 0.05
-		}
-			complete_effect = {
-		custom_effect_tooltip = PREREQUISITE_RES_3
-		set_global_flag = EA_BLOCK_MOD_7
-		}
-		remove_effect = {
-		clr_global_flag = EA_BLOCK_MOD_7	
-		custom_effect_tooltip = HOUSING_DECREASE_10
-				subtract_from_variable = { TUR_building_resistancy = 10 }
-		add_stability = 0.02
-	}   }
-	TUR_zoning_amnesty_2 = {
-		icon = GFX_decision_generic_political_rally
-
-		available = {
-			NOT = {
-					has_global_flag = EA_BLOCK_MOD_8
-			}	
-		} 
-
-		visible = {
-			original_tag = TUR
-			has_government = democratic
-			NOT = {
-	  	has_global_flag = THE_NEW_EARTHQUAKE_DIRECTORY		
-			}
-		}
-
-		ai_will_do = {
-			factor = 15
-		}
-
-		days_remove = 60
-		cost = 50
-		days_re_enable = 120
-
-		fire_only_once = no
-		
-		modifier = {
-		democratic_drift = 0.05
-		}
-			complete_effect = {
-		custom_effect_tooltip = PREREQUISITE_RES_3
-		set_global_flag = EA_BLOCK_MOD_7
-		}
-		remove_effect = {
-		clr_global_flag = EA_BLOCK_MOD_7	
-		custom_effect_tooltip = HOUSING_DECREASE_10
-				subtract_from_variable = { TUR_building_resistancy = 10 }
-		add_stability = 0.02
-	}   }
-	TUR_zoning_amnesty_3 = {
-		icon = GFX_decision_generic_political_rally
-
-		available = {
-			NOT = {
-					has_global_flag = EA_BLOCK_MOD_8
-			}	
-		} 
-
-		visible = {
-			original_tag = TUR
-			has_government = communism 
-			NOT = {
-	  	has_global_flag = THE_NEW_EARTHQUAKE_DIRECTORY		
-			}
-		}
-
-		ai_will_do = {
-			factor = 15
-		}
-
-		days_remove = 60
-		cost = 50
-		days_re_enable = 120
-
-		fire_only_once = no
-		
-		modifier = {
-		communism_drift = 0.05
-		}
-			complete_effect = {
-		custom_effect_tooltip = PREREQUISITE_RES_3
-		set_global_flag = EA_BLOCK_MOD_7
-		}
-		remove_effect = {
-		clr_global_flag = EA_BLOCK_MOD_7	
-		custom_effect_tooltip = HOUSING_DECREASE_10
-				subtract_from_variable = { TUR_building_resistancy = 10 }
-		add_stability = 0.02
-	}   }
-	TUR_zoning_amnesty_4 = {
-		icon = GFX_decision_generic_political_rally
-
-		available = {
-			NOT = {
-					has_global_flag = EA_BLOCK_MOD_8
-			}	
-		} 
-
-		visible = {
-			original_tag = TUR
-			has_government = nationalist 
-			NOT = {
-	  	has_global_flag = THE_NEW_EARTHQUAKE_DIRECTORY		
-			}
-		}
-
-		ai_will_do = {
-			factor = 15
-		}
-
-		days_remove = 60
-		cost = 50
-		days_re_enable = 120
-
-		fire_only_once = no
-		
-		modifier = {
-		nationalist_drift = 0.05
-		}
-			complete_effect = {
-		custom_effect_tooltip = PREREQUISITE_RES_3
-		set_global_flag = EA_BLOCK_MOD_7
-		}
-		remove_effect = {
-		clr_global_flag = EA_BLOCK_MOD_7	
-		custom_effect_tooltip = HOUSING_DECREASE_10
-				subtract_from_variable = { TUR_building_resistancy = 10 }
-		add_stability = 0.02
-	}   }
-	TUR_weaken_the_law = {
-		icon = GFX_decision_gre_paying_ifc_debt
-
-		available = {
-			NOT = {
-					has_global_flag = EA_BLOCK_MOD_7
-			}	
-		} 
-
-
-		visible = {
-			original_tag = TUR
-			NOT = {
-	  	has_global_flag = THE_NEW_EARTHQUAKE_DIRECTORY		
-			}
-		}
-
-		ai_will_do = {
-			factor = 15
-		}
-
-		days_remove = 60
 		cost = 25
-		days_re_enable = 70
+		days_remove = 60
+		days_re_enable = 180
 
-		fire_only_once = no
-
-			complete_effect = {
-		custom_effect_tooltip = PREREQUISITE_RES_3
-		set_global_flag = EA_BLOCK_MOD_8
-		}
 		remove_effect = {
-		clr_global_flag = EA_BLOCK_MOD_8	
-		custom_effect_tooltip = HOUSING_DECREASE_5
-				subtract_from_variable = { TUR_building_resistancy = 5 }
-		add_stability = 0.01
-				set_temp_variable = { temp_opinion = 3 }	
-            change_industrial_conglomerates_opinion = yes	
+			log = "[GetDateText]: [Root.GetName]: Decision TUR_zoning_amnesty"
+			custom_effect_tooltip = HOUSING_DECREASE_10
+			subtract_from_variable = { TUR_building_resistancy = 10 }
+			add_stability = 0.02
+			set_temp_variable = { temp_opinion = 3 }
+			change_industrial_conglomerates_opinion = yes
 			subtract_from_variable = { treasury = -5.0 }
 			custom_effect_tooltip = 5_billion_revenue_tt
-	}   }
+			hidden_effect = { TUR_update_housing_level = yes }
+		}
 
+		ai_will_do = {
+			base = 1
+		}
+	}
 
-
-	TUR_start_the_recovery_by_hand = {
-
+	TUR_compulsory_earthquake_insurance = {
 		icon = GFX_decision_decision_generic_fundraising
 
+		visible = {
+			original_tag = TUR
+			NOT = { has_country_flag = TUR_dask_active }
+		}
+
+		cost = 50
+		days_remove = 60
+		fire_only_once = yes
+
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision TUR_compulsory_earthquake_insurance"
+			set_country_flag = TUR_dask_active
+			custom_effect_tooltip = TUR_compulsory_earthquake_insurance_tt
+			subtract_from_variable = { treasury = 3.0 }
+			custom_effect_tooltip = 3_billion_expense_tt
+		}
+
+		ai_will_do = {
+			base = 15
+		}
+	}
+
+	TUR_defence_of_the_home = {
+		icon = GFX_decision_eng_puppet_usa
+
+		visible = {
+			original_tag = TUR
+			has_global_flag = EARTHQ_FINISH
+		}
+
+		cost = 75
+		fire_only_once = yes
+
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision TUR_defence_of_the_home"
+			add_stability = 0.05
+		}
+
+		ai_will_do = {
+			base = 15
+		}
+	}
+
+	TUR_start_the_recovery_by_hand = {
+		icon = GFX_decision_decision_generic_fundraising
+
+		visible = {
+			any_owned_state = { has_dynamic_modifier = { modifier = earthquake_large_destroy } }
+			date > 2002.1.1
+		}
+
 		available = {
-			any_owned_state = { 
-				has_dynamic_modifier = { modifier = earthquake_large_destroy }
-			}
+			any_owned_state = { has_dynamic_modifier = { modifier = earthquake_large_destroy } }
 		}
 
 		highlight_states = {
-			highlight_states_trigger = { 
-				has_dynamic_modifier = { modifier = earthquake_large_destroy }
-			}
+			highlight_states_trigger = { has_dynamic_modifier = { modifier = earthquake_large_destroy } }
 		}
 
-		cost = 150
-		days_remove = 175
-		fire_only_once = no
+		cost = 50
+		days_remove = 90
 
-		visible = { 
-			any_owned_state = { 
-				has_dynamic_modifier = { modifier = earthquake_large_destroy }
-			}
-            AND = {
-            date > 2002.1.1
-            }	       
-		}
-
-		cancel_if_not_visible = no
-
-		complete_effect = {
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision TUR_start_the_recovery_by_hand"
 			random_owned_controlled_state = {
-				limit = { 
-					has_dynamic_modifier = { modifier = earthquake_large_destroy }
-				}
+				limit = { has_dynamic_modifier = { modifier = earthquake_large_destroy } }
 				remove_dynamic_modifier = { modifier = earthquake_large_destroy }
 			}
+			subtract_from_variable = { treasury = 10.0 }
+			custom_effect_tooltip = 10_billion_expense_tt
+		}
+
+		ai_will_do = {
+			base = 15
 		}
 	}
+
 
     TUR_recovery_by_game = {    
           icon = GFX_decision_decision_generic_fundraising

@@ -15997,8 +15997,15 @@ country_event = {
 
 	hidden_effect = { news_event = Turkey_news.36 } 
 
-			subtract_from_variable = { treasury = 40.0 }
-			custom_effect_tooltip = 40_billion_expense_tt
+			if = { # DASK, the compulsory earthquake insurance, pays half the repair bill
+				limit = { has_country_flag = TUR_dask_active }
+				subtract_from_variable = { treasury = 20.0 }
+				custom_effect_tooltip = 20_billion_expense_tt
+			}
+			else = {
+				subtract_from_variable = { treasury = 40.0 }
+				custom_effect_tooltip = 40_billion_expense_tt
+			}
 		add_timed_idea = { idea = extensive_earthquake_repair days = 365 }
 161 = {
 add_dynamic_modifier = { modifier = earthquake_large_destroy }
@@ -16661,8 +16668,15 @@ country_event = {
 		ai_chance = { factor = 1}
 
         add_stability = -0.08
-			subtract_from_variable = { treasury = 50.0 }
-			custom_effect_tooltip = 50_billion_expense_tt
+			if = { # DASK, the compulsory earthquake insurance, pays half the repair bill
+				limit = { has_country_flag = TUR_dask_active }
+				subtract_from_variable = { treasury = 25.0 }
+				custom_effect_tooltip = 25_billion_expense_tt
+			}
+			else = {
+				subtract_from_variable = { treasury = 50.0 }
+				custom_effect_tooltip = 50_billion_expense_tt
+			}
 		add_timed_idea = { idea = extensive_earthquake_repair days = 720 }
 
 			hidden_effect = { news_event = Turkey_news.36 } 
