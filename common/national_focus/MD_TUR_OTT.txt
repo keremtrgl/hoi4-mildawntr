@@ -624,6 +624,8 @@ focus_tree = {
 	country_exists = KTU
 	} }
 		
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 			country_event = TurkeyF.116
 	} ai_will_do = { base = 8 } }
@@ -1322,6 +1324,8 @@ focus_tree = {
 		y = 31
 
 	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
     completion_reward = {
 			country_event = TurkeyF.117
 			}
@@ -1936,6 +1940,8 @@ custom_effect_tooltip = WARN_GULEN
 	} 
 	
 
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
+
 		completion_reward = {
 		army_experience = 15
 193 = { damage_building = { type = infrastructure damage = 1.5 } }
@@ -2007,6 +2013,8 @@ subtract_from_variable = { var = pkk_presence value = 5 }
 		y = 44
 
 
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 	TUR_remove_pkk = yes
 				}
@@ -2036,6 +2044,8 @@ subtract_from_variable = { var = pkk_presence value = 5 }
 	}
 	} 
 	
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_EXPENDITURE }
+
 		completion_reward = {
 			162 = { 
 				add_extra_state_shared_building_slots = 1
@@ -3542,6 +3552,8 @@ subtract_from_variable = { var = pkk_presence value = 5 }
 		y = 46
 
 	
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY }
+
 		completion_reward = {
 	  			add_ideas = med_navalshipments
 	} ai_will_do = { base = 8 } }
@@ -3899,6 +3911,11 @@ add_opinion_modifier = { target = GER modifier = new_central_powers }
 		search_filters = {FOCUS_FILTER_FOREIGN_POLICY}	
 		search_filters = {FOCUS_FILTER_ANNEXATION}	
 		
+		bypass = {
+			NOT = { country_exists = ENG }
+			NOT = { country_exists = FRA }
+		}
+
         completion_reward = {
 		add_war_support = 0.02
 		create_wargoal = {
@@ -5207,6 +5224,8 @@ country_event = TurkeyF.111
 		}
 		x = 33
 		y = 36
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
 			hidden_effect = {
@@ -7309,6 +7328,8 @@ diplomatic_relation = {
         }
 		
 				
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
     completion_reward = {
 	        add_state_core = 93
 	        add_state_core = 968
@@ -7445,6 +7466,8 @@ diplomatic_relation = {
 		y = 50
 
 		
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_TURKISH_ARMS }
+
 		completion_reward = {
        add_timed_idea = { idea = recovering_from_the_great_islamic_war  days = 60 }
 	} ai_will_do = { base = 8 } }
@@ -7459,6 +7482,8 @@ diplomatic_relation = {
 		y = 50
 
 		
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
 		completion_reward = {
        add_timed_idea = { idea = trying_to_overcome_heavy_casualties  days = 365 }
 	} ai_will_do = { base = 8 } }
@@ -7550,6 +7575,8 @@ diplomatic_relation = {
 		y = 51
 
 		
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
 		completion_reward = {
        add_timed_idea = { idea = rocketing_the_GDP  days = 365 }
 	} ai_will_do = { base = 8 } }
@@ -8629,6 +8656,8 @@ TUR_2001_crisis_to_reformss = yes
 		y = 16
 
 		
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
 	completion_reward = {
        add_timed_idea = { idea = repair_the_mobilization  days = 365 }
       }
@@ -9101,6 +9130,8 @@ remove_ideas = covid_19_normalised
 	has_completed_focus = OTT_crown_the_king
 	}
 
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
         add_political_power = 100
 		} ai_will_do = { base = 8 } }
@@ -9118,6 +9149,8 @@ remove_ideas = covid_19_normalised
 		y = 1
 
 		
+		search_filters = { FOCUS_FILTER_STABILITY }
+
 	completion_reward = {
 			add_stability = 0.02
 	}
@@ -9133,6 +9166,8 @@ remove_ideas = covid_19_normalised
 		x = 15
 		y = 2
 
+
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
 
 	completion_reward = {
 	        add_ideas = nationalist_drift_1
@@ -9150,6 +9185,8 @@ remove_ideas = covid_19_normalised
 		y = 3
 
 		
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 			swap_ideas = {
 			add_idea = nationalist_drift_2 
@@ -9170,6 +9207,8 @@ remove_ideas = covid_19_normalised
 
 
 		
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 				set_temp_variable = { temp_opinion = 30 }	
             change_the_ulema_opinion = yes	
@@ -9188,6 +9227,8 @@ remove_ideas = covid_19_normalised
 		y = 5
 
 		
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 			swap_ideas = {
 			add_idea = nationalist_drift_3 
@@ -9210,6 +9251,8 @@ remove_ideas = covid_19_normalised
 		y = 1
 
 		
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 	        add_political_power = 150
 			add_stability = -0.02
@@ -9231,6 +9274,8 @@ remove_ideas = covid_19_normalised
 		y = 2
 
 		
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 	        add_stability = 0.05
 			create_country_leader = {
@@ -9257,6 +9302,8 @@ remove_ideas = covid_19_normalised
 		y = 3
 
 		
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 	        add_ideas = crescent_of_innovation
 	     }
@@ -9273,6 +9320,8 @@ remove_ideas = covid_19_normalised
 		y = 3
 
 		
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
 	completion_reward = {
 	        add_ideas = the_rational_policies
 	     }
@@ -9295,6 +9344,8 @@ remove_ideas = covid_19_normalised
 		has_completed_focus = OTT_embrace_interventionism
 	}
 		
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 	        add_ideas = intervention_neo_imperialism
 	     }
@@ -9315,6 +9366,8 @@ remove_ideas = covid_19_normalised
 		y = 2
 
 		
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 	        add_stability = 0.05
 			create_country_leader = {
@@ -9341,6 +9394,8 @@ remove_ideas = covid_19_normalised
 		y = 3
 
 		
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 			add_ideas = rise_of_the_alafranga
 			}
@@ -9357,6 +9412,8 @@ remove_ideas = covid_19_normalised
 		y = 4
 
            
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY FOCUS_FILTER_INFLUENCE }
+
 		completion_reward = {
 			GER = {
 				set_temp_variable = { percent_change = 3 }
@@ -9397,6 +9454,8 @@ remove_ideas = covid_19_normalised
 		y = 4
 
            
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY FOCUS_FILTER_INFLUENCE }
+
 		completion_reward = {
 			GER = {
 				set_temp_variable = { percent_change = 3 }
@@ -9444,6 +9503,8 @@ has_completed_focus = OTT_put_the_cores
 } 
 }
 
+		search_filters = { FOCUS_FILTER_STABILITY }
+
 		completion_reward = {
 		add_stability = 0.1
 		set_country_flag = OTT_cores_block
@@ -9477,6 +9538,8 @@ has_completed_focus = OTT_put_the_cores
 		y = 2
 
 		
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 	        add_stability = 0.05
 			create_country_leader = {
@@ -9502,6 +9565,8 @@ has_completed_focus = OTT_put_the_cores
 		y = 3
 
 				
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+
     completion_reward = {
 			give_guarantee = HOU
 			give_guarantee = SAU
@@ -9555,6 +9620,8 @@ has_completed_focus = OTT_put_the_cores
 		x = 25
 		y = 3
 
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
 	completion_reward = {
 	        add_research_slot = 1
 	 }
@@ -9574,6 +9641,8 @@ has_completed_focus = OTT_put_the_cores
 		y = 4
 
 		
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 	        add_ideas = neo_renaissance
 	 }
@@ -9590,6 +9659,8 @@ has_completed_focus = OTT_put_the_cores
 		y = 5
 
 		
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_WAR_SUPPORT }
+
 	completion_reward = {
 	        add_manpower = 100000
 			add_war_support = 0.05
@@ -9610,6 +9681,8 @@ has_completed_focus = OTT_put_the_cores
 	has_idea = EU_member
     }
 
+		search_filters = { FOCUS_FILTER_STABILITY }
+
 	completion_reward = {
 	add_stability = 0.1
 	        add_ideas = corruption_level_01
@@ -9625,6 +9698,8 @@ has_completed_focus = OTT_put_the_cores
 		}
 		x = 25
 		y = 5
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_EXPENDITURE }
 
 	completion_reward = {
 			161 = {
@@ -9723,6 +9798,8 @@ has_completed_focus = OTT_put_the_cores
 		x = 24
 		y = 6
 
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 	        add_stability = 0.05
 			create_country_leader = {
@@ -9748,6 +9825,8 @@ has_completed_focus = OTT_put_the_cores
 		y = 6
 
 		
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 	        add_stability = 0.05
 			create_country_leader = {
@@ -9804,6 +9883,8 @@ has_completed_focus = OTT_put_the_cores
 		}
 		x = 15
 		y = 6
+
+		search_filters = { FOCUS_FILTER_RESEARCH }
 
 		completion_reward = {
 		add_research_slot = 1

@@ -88,6 +88,8 @@ custom_effect_tooltip = TUR_MIL_relations_25
 		y = 2
 
 		
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS FOCUS_FILTER_STABILITY }
+
 		completion_reward = {
 custom_effect_tooltip = TUR_MIL_relations_25	
 			subtract_from_variable = { TUR_rel_hepar = -3 }
@@ -319,6 +321,8 @@ remove_ideas = media_opinion_towards_bad_3_right_left_neutral_wing_sad
 		y = 5
 
 					
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 			add_ideas = revolutionism_TR
 		} ai_will_do = { base = 8 } } 
@@ -501,6 +505,8 @@ add_political_power = 75
 		y = 5
 
 
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_TURKISH_ARMS }
+
 	completion_reward = {
 add_ideas = volunteer_efficent_force
 }
@@ -516,6 +522,8 @@ add_ideas = volunteer_efficent_force
 		x = 38
 		y = 6
 
+
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
 
 	completion_reward = {
 add_ideas = feeded_the_military_revenge
@@ -552,6 +560,8 @@ add_idea = feeded_the_military_revenge_extreme
 		x = 41
 		y = 5
 
+
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_TURKISH_ARMS }
 
 	completion_reward = {
 add_ideas = national_defence_organizations
@@ -889,6 +899,8 @@ swap_ideas = {
 		y = 4
 
 		
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
 			completion_reward = {
 			add_ideas = agriculture_projection				
 				}
@@ -1094,6 +1106,8 @@ TUR_2001_crisis_to_reforms = yes
 		y = 4
 
 		
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
 			completion_reward = {
 			add_ideas = industrialization_concept	
          }			
@@ -1147,6 +1161,8 @@ TUR_2001_crisis_to_reforms = yes
 		y = 7
 
 		
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
 			completion_reward = {
 			add_ideas = anti_privatization	
          }			
@@ -2942,6 +2958,8 @@ custom_effect_tooltip = DISABLE_WAR_SYSTEM_PAR_CU
 		y = 22
 
 		
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 	        add_ideas = great_power_projection 
 			} 
@@ -3699,6 +3717,8 @@ custom_effect_tooltip = DISABLE_WAR_SYSTEM_PAR_CU
 		y = 26
 
 		
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
 		completion_reward = {
 			add_tech_bonus = {
 				uses = 5
@@ -3720,6 +3740,8 @@ custom_effect_tooltip = DISABLE_WAR_SYSTEM_PAR_CU
 		x = 35
 		y = 27
 
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
 	completion_reward = {
     add_ideas = faster_production
 			} 
@@ -3735,6 +3757,8 @@ custom_effect_tooltip = DISABLE_WAR_SYSTEM_PAR_CU
 		x = 37
 		y = 27
 
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 
 	completion_reward = {
     add_ideas = growing_industries
@@ -3754,6 +3778,8 @@ custom_effect_tooltip = DISABLE_WAR_SYSTEM_PAR_CU
 		x = 36
 		y = 28
 
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 
 	completion_reward = {
     add_ideas = total_war_economy
@@ -4583,6 +4609,8 @@ declare_war_on = { type = annex_everything target = SYR }
 		y = 31
 
 
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
     add_ideas = compliance_forces
 			} 
@@ -4802,6 +4830,11 @@ declare_war_on = { type = annex_everything target = SYR }
 		search_filters = {FOCUS_FILTER_FOREIGN_POLICY}	
 		search_filters = {FOCUS_FILTER_ANNEXATION}
 		
+		bypass = {
+			NOT = { country_exists = GRE }
+			NOT = { country_exists = BUL }
+		}
+
 	completion_reward = {
 		create_wargoal = {
 			type = annex_everything
@@ -4943,6 +4976,8 @@ declare_war_on = { type = annex_everything target = SYR }
 		y = 28
 
 		
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
 		completion_reward = {
 	    add_ideas = uranium_trade	
 			set_temp_variable = { change_resource = 1000 }
@@ -4976,6 +5011,8 @@ has_global_flag = TUR_NUCLEAR_PROGRAM_TEST_6
 		x = 22
 		y = 26
 
+
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
 
 		completion_reward = {
 		    army_experience = 35
@@ -5117,6 +5154,8 @@ has_global_flag = TUR_NUCLEAR_PROGRAM_TEST_6
 		y = 27
 
 		
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
 			completion_reward = {
 			add_timed_idea = { idea = emergency_relocation_plan days = 30 } }			
 		ai_will_do = { base = 8 }
@@ -5318,6 +5357,8 @@ has_global_flag = TUR_NUCLEAR_PROGRAM_TEST_6
 		y = 30
 
 		
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
+
 		completion_reward = {
 	    add_ideas = covering_industries			
 		} ai_will_do = { base = 8 } }
@@ -5332,6 +5373,8 @@ has_global_flag = TUR_NUCLEAR_PROGRAM_TEST_6
 		y = 30
 
 		
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
+
 		completion_reward = {
 		add_ideas = covering_people_in_shelters	
 		} ai_will_do = { base = 8 } }
@@ -5391,6 +5434,8 @@ declare_war_on = { type = annex_everything target = USA }
 		y = 32
 
 		
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+
 		completion_reward = {
 		add_ideas = all_time_working_factories	
 		} ai_will_do = { base = 8 } }
@@ -5405,6 +5450,8 @@ declare_war_on = { type = annex_everything target = USA }
 		y = 32
 
 		
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
 		completion_reward = {
 		add_ideas = call_arms_for_war	
 		} ai_will_do = { base = 8 } }
@@ -5425,6 +5472,8 @@ declare_war_on = { type = annex_everything target = USA }
 		y = 33
 
 		
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
+
 		completion_reward = {
 	    add_ideas = guerilla_warfare			
 		} ai_will_do = { base = 8 } }
@@ -5509,6 +5558,8 @@ declare_war_on = { type = annex_everything target = USA }
 		y = 34
 
 		
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
+
 		completion_reward = {
 	    add_ideas = war_for_the_motherland			
 		} ai_will_do = { base = 8 } }

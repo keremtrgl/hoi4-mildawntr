@@ -509,6 +509,8 @@ block_defence_decrease = yes
 		x = 15
 		y = 10
 
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 	   country_event = Turkey.343
 hidden_effect = {
@@ -2473,6 +2475,8 @@ search_filters = {FOCUS_FILTER_INTERNAL_FACTION}
 		x = 20
 		y = 14
 
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
 	completion_reward = {
             162 = {
                 
@@ -2851,6 +2855,11 @@ search_filters = {FOCUS_FILTER_INTERNAL_FACTION}
 		search_filters = {FOCUS_FILTER_ANNEXATION}
 		search_filters = {FOCUS_FILTER_FOREIGN_POLICY}
 		
+		bypass = {
+			NOT = { country_exists = OMA }
+			NOT = { country_exists = YEM }
+		}
+
         completion_reward = {
 		create_wargoal = {
 			type = annex_everything
@@ -2874,6 +2883,13 @@ search_filters = {FOCUS_FILTER_INTERNAL_FACTION}
 		search_filters = {FOCUS_FILTER_ANNEXATION}
 		search_filters = {FOCUS_FILTER_FOREIGN_POLICY}
 		
+		bypass = {
+			NOT = { country_exists = KUW }
+			NOT = { country_exists = QAT }
+			NOT = { country_exists = BHR }
+			NOT = { country_exists = UAE }
+		}
+
         completion_reward = {
 		create_wargoal = {
 			type = annex_everything

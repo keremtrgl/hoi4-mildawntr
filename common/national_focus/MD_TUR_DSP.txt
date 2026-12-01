@@ -82,6 +82,8 @@ focus_tree = {
 		y = 2
 
 
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 	custom_effect_tooltip = ECEVIT_event_launch
 	set_global_flag = MISSON_START_ECEVIT
@@ -985,6 +987,8 @@ increase_policing_budget = yes
 		x = 25
 		y = 6
 
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
 	completion_reward = {
     add_ideas = democratic_cooperatives_of_industry_1
 			} ai_will_do = { base = 8 } }
@@ -1074,6 +1078,8 @@ increase_policing_budget = yes
 		}
 		x = 26
 		y = 12
+
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_STABILITY }
 
 		completion_reward = {
         add_ideas = modern_schools
@@ -1221,6 +1227,8 @@ increase_policing_budget = yes
 		y = 14
 
 
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_STABILITY }
+
 		completion_reward = {
         add_ideas = summer_and_night_working_schools
 		}
@@ -1257,6 +1265,8 @@ increase_policing_budget = yes
 		y = 15
 
 
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+
 		completion_reward = {
         add_ideas = beauty_of_kyk
 		}
@@ -1271,6 +1281,8 @@ increase_policing_budget = yes
 		}
 		x = 29
 		y = 15
+
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
 
 		completion_reward = {
         add_ideas = unsickness_in_the_universities
@@ -1372,6 +1384,8 @@ swap_ideas = {
 		}
 		x = 27
 		y = 18
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
 
 		completion_reward = {
         add_ideas = supports_to_the_disableds
@@ -3252,6 +3266,14 @@ add_opinion_modifier = { target = EGY modifier = state_visists }
 		search_filters = {FOCUS_FILTER_FOREIGN_POLICY}
 		search_filters = {FOCUS_FILTER_ANNEXATION}
 		
+		bypass = {
+			NOT = { country_exists = SER }
+			NOT = { country_exists = FYR }
+			NOT = { country_exists = KOS }
+			NOT = { country_exists = BOS }
+			NOT = { country_exists = SLV }
+		}
+
         completion_reward = {
 		create_wargoal = {
 			type = annex_everything

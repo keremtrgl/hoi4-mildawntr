@@ -540,6 +540,8 @@ swap_ideas = {
 		y = 1
 
 
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
         country_event = TurkeyM.1
 	  }
@@ -560,6 +562,8 @@ swap_ideas = {
 		has_war_with = WTU
 		}
 	
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
 		completion_reward = {
         add_manpower = 75000
 		} ai_will_do = { base = 8 } }
@@ -793,6 +797,8 @@ swap_ideas = {
 		}
 		}
 
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
+
 	completion_reward = {
        add_timed_idea = { idea = izmir_offensive  days = 70 }
       }
@@ -902,6 +908,8 @@ swap_ideas = {
 		country_exists = WTU
 		}
 		}
+
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
 
 	completion_reward = {
        add_timed_idea = { idea = second_offensive  days = 70 }
@@ -1235,6 +1243,8 @@ remove_ideas = government_boosted_financial_sector
 		y = 13
 
 
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
 		completion_reward = {
    add_ideas = government_boosted_financial_sector
 } ai_will_do = { base = 8 } } 
@@ -1472,6 +1482,8 @@ remove_ideas = government_boosted_financial_sector
 		y = 13
 
 
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
 		completion_reward = {
    add_ideas = government_boosted_civilian_sector
 } ai_will_do = { base = 8 } } 
@@ -1641,6 +1653,8 @@ remove_ideas = government_boosted_financial_sector
 		x = 60
 		y = 13
 
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_TURKISH_ARMS }
 
 		completion_reward = {
 			if = {
@@ -2090,6 +2104,8 @@ increase_education_budget = yes
 
 
 		
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
+
 		completion_reward = {
 			if = {
 				limit = { has_dlc = "Arms Against Tyranny" }
@@ -2126,6 +2142,8 @@ increase_intervention_law_effect = yes
 		y = 2
 
 		
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 set_drafted_women_effect = yes
 } ai_will_do = { base = 8 } } 
@@ -2159,6 +2177,8 @@ set_drafted_women_effect = yes
 
 
 
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
    add_ideas = modern_espionage
 } ai_will_do = { base = 8 } } 
@@ -2176,6 +2196,8 @@ set_drafted_women_effect = yes
 		y = 4
 
 		
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 
 swap_ideas = { 
@@ -3151,6 +3173,8 @@ subtract_from_variable = { var = pkk_presence value = 5 }
 		x = 96
 		y = 17
 
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
    add_ideas = agency_on_kandil
@@ -4251,6 +4275,8 @@ subtract_from_variable = { var = pkk_presence value = 5 }
 		}
         
 
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
     custom_effect_tooltip = GOVERNMENTAL_GROUP_DCS
 	add_power_balance_value = {
@@ -4290,6 +4316,8 @@ subtract_from_variable = { var = pkk_presence value = 5 }
 		y = 4
 
 
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 	add_power_balance_value = {
 		id = TUR_mit_balance
@@ -4319,6 +4347,8 @@ add_ideas = fahrettin_altuns_media_group
 		x = 124
 		y = 4
 
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
 	add_power_balance_value = {
@@ -4352,6 +4382,8 @@ add_ideas = fahrettin_altuns_media_group
 		} 
 		}
 
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
     custom_effect_tooltip = SADAT_GROUP_DCS
@@ -4464,6 +4496,8 @@ add_ideas = fahrettin_altuns_media_group
 		x = 130
 		y = 4
 
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+
            completion_reward = {
 	add_power_balance_value = {
 		id = TUR_mit_balance
@@ -4488,6 +4522,8 @@ add_offsite_building = { type = arms_factory level = 1 }
 		y = 5
 
 
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 	add_power_balance_value = {
 		id = TUR_mit_balance
@@ -4510,6 +4546,8 @@ add_offsite_building = { type = arms_factory level = 1 }
 		x = 128
 		y = 6
 
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
 	add_power_balance_value = {
@@ -4534,6 +4572,8 @@ add_offsite_building = { type = arms_factory level = 1 }
 		y = 7
 
 		
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_TURKISH_ARMS FOCUS_FILTER_STABILITY }
 
 		completion_reward = {
 			remove_ideas = mit
@@ -4605,6 +4645,8 @@ add_ideas = jewish_gold
 		y = 8
 
 
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 			add_ideas = mit
 		}
@@ -4636,6 +4678,8 @@ add_ideas = jewish_gold
 		y = 9
 
 
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
 		completion_reward = {
                 add_manpower = 100000
 		} ai_will_do = { base = 8 } } 
@@ -4651,6 +4695,8 @@ add_ideas = jewish_gold
 		}
 		x = 131
 		y = 10
+
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 
 		completion_reward = {
                 add_war_support = 0.1
@@ -4830,6 +4876,8 @@ add_ideas = armedegon_thoughts
 		controls_state = 157
 		controls_state = 156
 		}
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_EXPENDITURE }
 
 		completion_reward = {
                 157 = {
@@ -5040,6 +5088,8 @@ swap_ideas = {
 		y = 5
 
 		
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
 		completion_reward = {
 		add_ideas = family_and_youth_bank
 }   ai_will_do = { base = 8 } }
@@ -6273,6 +6323,8 @@ add_ideas = cimer_mit
 		y = 6
 
 
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 	add_power_balance_value = {
 		id = TUR_mit_balance
@@ -6295,6 +6347,8 @@ add_ideas = cimer_mit
 		x = 124
 		y = 7
 
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
 	add_power_balance_value = {
@@ -6333,6 +6387,8 @@ add_ideas = cimer_mit
 		y = 8
 
 		
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 	add_power_balance_value = {
 		id = TUR_mit_balance
@@ -6413,6 +6469,8 @@ swap_ideas = {
 		x = 124
 		y = 9
 
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 	add_power_balance_value = {
 		id = TUR_mit_balance
@@ -6431,6 +6489,8 @@ swap_ideas = {
 		x = 122
 		y = 9
 
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
 	add_power_balance_value = {
@@ -6455,6 +6515,8 @@ swap_ideas = {
 		y = 8
 
 
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 	add_power_balance_value = {
 		id = TUR_mit_balance
@@ -6472,6 +6534,8 @@ swap_ideas = {
 		x = 120
 		y = 9
 
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
 	add_power_balance_value = {
@@ -6778,6 +6842,8 @@ search_filters = {FOCUS_FILTER_POLITICAL}
 		x = 118
 		y = 15
 
+
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
 
 		completion_reward = {
 				    custom_effect_tooltip = MIT_DATA2

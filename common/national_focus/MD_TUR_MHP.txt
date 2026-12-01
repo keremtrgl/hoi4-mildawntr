@@ -422,6 +422,8 @@ focus_tree = {
     has_global_flag = TUR_turkic_unification
     }
 	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 	    swap_ideas = {
 		add_idea = social_05
@@ -727,6 +729,8 @@ focus_tree = {
 		has_war = yes
 		}
 		
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 	 add_equipment_to_stockpile = {	type = infantry_weapons_type amount = 1500 }
 	 } ai_will_do = { base = 8 } } 
@@ -851,6 +855,8 @@ focus_tree = {
 		has_war = yes
 		}
 		
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
 	completion_reward = {
      add_manpower = 15000
 	 } ai_will_do = { base = 8 } } 

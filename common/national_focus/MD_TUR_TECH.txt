@@ -440,6 +440,8 @@ remove_ideas = media_opinion_towards_bad_3_right_left_neutral_wing_sad
 		x = 19
 		y = 4
 
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
     country_event = TurkeyF.220
 		    custom_effect_tooltip = TUR_united_state
@@ -583,6 +585,8 @@ add_stability = 0.05
 		x = 34
 		y = 2
 
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 			if = {
 				limit = { has_intelligence_agency = no }
@@ -614,6 +618,8 @@ add_ideas = mit
 		y = 3
 
 		
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 swap_ideas = { 
   remove_idea = mit
@@ -633,6 +639,8 @@ swap_ideas = {
 		y = 3
 
 	
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
 	completion_reward = {
 	add_ideas = coding_classes
       }
@@ -651,6 +659,8 @@ swap_ideas = {
 		x = 34
 		y = 4
 
+
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS FOCUS_FILTER_NAVY }
 
 		completion_reward = {
 	add_ideas = the_weapons_of_cold_war
@@ -1666,6 +1676,10 @@ swap_ideas = {
 
 		search_filters = {FOCUS_FILTER_FOREIGN_POLICY}	
 		search_filters = {FOCUS_FILTER_ANNEXATION}
+
+		bypass = {
+			NOT = { country_exists = ISI }
+		}
 
 	completion_reward = {
 	add_war_support = 0.02
@@ -3788,6 +3802,8 @@ add_ideas = agriculture_projection
 		x = 115
 		y = 5
 
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 add_ideas = tourism_power    
 }   ai_will_do = { base = 8 } }
@@ -3845,6 +3861,8 @@ add_ideas = tourism_power
     available = {
 	has_idea = ending_the_automazation_campaign
 	}
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
 swap_ideas = { 
@@ -4301,6 +4319,8 @@ swap_ideas = {
 		y = 4
 
 
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
             completion_reward = {
 			add_ideas = the_turkish_railway_culture
 				}
@@ -4344,6 +4364,8 @@ swap_ideas = {
 	neutrality_neutral_oligarch_are_in_power = yes
 	}
 
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 		add_stability = 0.03
 			hidden_effect = {
@@ -4363,6 +4385,8 @@ swap_ideas = {
 		}
 		x = 19
 		y = 6
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
 
 	completion_reward = {
     country_event = TurkeyF.221
@@ -4560,6 +4584,8 @@ swap_ideas = {
 		x = 23
 		y = 8
 
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
         add_political_power = 200
 			hidden_effect = {
@@ -4580,6 +4606,8 @@ swap_ideas = {
 		}
 		x = 19
 		y = 10
+
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
 			add_political_power = 25
@@ -7300,6 +7328,8 @@ swap_ideas = {
 		x = 116
 		y = 12
 
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
 
             completion_reward = {
 			add_ideas = space_intelligence

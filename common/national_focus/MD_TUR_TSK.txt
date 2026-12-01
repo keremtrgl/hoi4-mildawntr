@@ -197,6 +197,8 @@ remove_ideas = media_opinion_towards_bad_3_right_left_neutral_wing_sad
 		x = 15
 		y = 3
 
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 			increase_intervention_law_effect = yes
 	 }  ai_will_do = { base = 8 } }
@@ -593,6 +595,8 @@ remove_ideas = media_opinion_towards_bad_3_right_left_neutral_wing_sad
 		}
 		x = 27
 		y = 2
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_TURKISH_ARMS FOCUS_FILTER_NAVY }
 
 		completion_reward = {
         add_ideas = TUR_etatism
@@ -1837,6 +1841,8 @@ subtract_from_variable = { var = pkk_presence value = 5 }
 		}
 		x = 17
 		y = 10
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
 			set_global_flag = TUR_UNITE_DIASPORA

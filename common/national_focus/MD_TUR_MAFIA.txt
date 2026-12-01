@@ -29,6 +29,8 @@ focus_tree = {
 		y = 16
 
 	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 		    custom_effect_tooltip = ROB_MAF
 		} ai_will_do = { base = 8 } } 
@@ -42,6 +44,8 @@ focus_tree = {
 		x = 21
 		y = 1
 
+
+		search_filters = { FOCUS_FILTER_STABILITY }
 
     completion_reward = {
 	add_stability = 0.07
@@ -129,6 +133,8 @@ focus_tree = {
 		y = 3
 
 
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
     completion_reward = {
 	country_event = TurkeyF.83
 	} ai_will_do = { base = 8 } } 
@@ -197,6 +203,8 @@ focus_tree = {
 		y = 4
 
 
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
     completion_reward = {
 	add_ideas = controlling_the_banks
 	} ai_will_do = { base = 8 } }
@@ -216,6 +224,8 @@ focus_tree = {
 		x = 21
 		y = 5
 
+
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
 
     completion_reward = {
 	army_experience = 35
@@ -330,6 +340,8 @@ focus_tree = {
 
 
 
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+
     completion_reward = {
     add_war_support = 0.05
 	} ai_will_do = { base = 8 } } 
@@ -343,6 +355,8 @@ focus_tree = {
 		x = 20
 		y = 7
 
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
 
     completion_reward = {
 	swap_ideas = {
@@ -367,6 +381,8 @@ focus_tree = {
 	has_global_flag = TUR_mafias_organized
 	}
 	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
     completion_reward = {
 	country_event = TurkeyF.84
 	hidden_effect = {
@@ -498,6 +514,8 @@ focus_tree = {
 		y = 12
 
 
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
+
     completion_reward = {
 	add_ideas = gun_studies_1
 	 }
@@ -549,6 +567,8 @@ focus_tree = {
 		x = 22
 		y = 13
 
+
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
 
     completion_reward = {
     swap_ideas = {
@@ -1150,6 +1170,8 @@ add_ideas = secret_DNA_interventions_1
 		y = 18
 
 
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
     completion_reward = {
     add_ideas = create_state_information_bureau
 	 }
@@ -1260,6 +1282,8 @@ add_ideas = secret_DNA_interventions_1
 		x = 21
 		y = 22
 
+
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_TURKISH_ARMS }
 
     completion_reward = {
     swap_ideas = {
@@ -2016,6 +2040,8 @@ TUR_2001_crisis_to_reforms = yes
     available = {
 	has_idea = military_traditions_problematic
 	}
+
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
 
     completion_reward = {
 			add_doctrine_cost_reduction = {
@@ -3802,6 +3828,10 @@ TUR_2001_crisis_to_reformss = yes
 		search_filters = {FOCUS_FILTER_ANNEXATION}
 		search_filters = {FOCUS_FILTER_FOREIGN_POLICY}	
 		
+		bypass = {
+			NOT = { country_exists = USA }
+		}
+
 		completion_reward = {
 		army_experience = 35
 		add_war_support = 0.05
@@ -4152,6 +4182,15 @@ TUR_2001_crisis_to_reformss = yes
 		search_filters = {FOCUS_FILTER_ANNEXATION}
 		search_filters = {FOCUS_FILTER_FOREIGN_POLICY}	
 		
+		bypass = {
+			NOT = { country_exists = GER }
+			NOT = { country_exists = FRA }
+			NOT = { country_exists = ENG }
+			NOT = { country_exists = SPR }
+			NOT = { country_exists = POR }
+			NOT = { country_exists = GRE }
+		}
+
 		completion_reward = {
 		army_experience = 35
 		add_war_support = 0.05
@@ -4371,6 +4410,10 @@ TUR_2001_crisis_to_reformss = yes
 		search_filters = {FOCUS_FILTER_ANNEXATION}
 		search_filters = {FOCUS_FILTER_FOREIGN_POLICY}	
 		
+		bypass = {
+			NOT = { country_exists = SOV }
+		}
+
 		completion_reward = {
 		army_experience = 35
 		add_war_support = 0.05
@@ -4759,6 +4802,8 @@ TUR_2001_crisis_to_reformss = yes
 		y = 17
 
 	
+		search_filters = { FOCUS_FILTER_EXPENDITURE FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 		    custom_effect_tooltip = ROB_MAF_PRE1
 			set_global_flag = MAF_HACKER_GROUP_CREATED
@@ -4776,6 +4821,8 @@ TUR_2001_crisis_to_reformss = yes
 		x = 38
 		y = 17
 
+
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_TURKISH_ARMS }
 
 		completion_reward = {
 		    custom_effect_tooltip = ROB_MAF_PRE2
@@ -4813,6 +4860,8 @@ TUR_2001_crisis_to_reformss = yes
 		y = 19
 
 
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
+
 		completion_reward = {
 				    custom_effect_tooltip = ROB_MAF_PRE3
 		    add_command_power = 10
@@ -4827,6 +4876,8 @@ TUR_2001_crisis_to_reformss = yes
 		x = 40
 		y = 19
 
+
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
 
 		completion_reward = {
 				    custom_effect_tooltip = ROB_MAF_PRE4

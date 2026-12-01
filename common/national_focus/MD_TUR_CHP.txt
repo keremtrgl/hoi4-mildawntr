@@ -281,6 +281,8 @@ search_filters = {FOCUS_FILTER_POLITICAL}
 		y = 3
 
 		
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
   add_ideas = e_devlet
 			}
@@ -422,6 +424,8 @@ search_filters = {FOCUS_FILTER_POLITICAL}
 		y = 8
 
 
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER }
+
 		completion_reward = {
         add_ideas = supports_to_the_disableds
 		}
@@ -543,6 +547,8 @@ increase_economic_growth = yes
 		x = 34
 		y = 3
 
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
                 add_ideas = investment_cult
@@ -831,6 +837,8 @@ swap_ideas = {
 		x = 38
 		y = 5
 
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 
 	completion_reward = {
 	            add_ideas = cotton_industries
@@ -1911,6 +1919,8 @@ add_ideas =	media_opinion_towards_bad_2_neutral_right_wing_sad
 		x = 19
 		y = 8
 
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
 
 		completion_reward = {
 		add_ideas = health_insurance
@@ -3446,6 +3456,8 @@ add_ideas =	media_opinion_towards_bad_2_neutral_right_wing_sad
 		y = 21
 
 
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 		country_event = TurkeyF.58		
 }   ai_will_do = { base = 8 } }
@@ -3459,6 +3471,8 @@ add_ideas =	media_opinion_towards_bad_2_neutral_right_wing_sad
 		x = 19
 		y = 21
 
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
 		country_event = TurkeyF.59		
@@ -3615,6 +3629,8 @@ swap_ideas = {
 	has_global_flag = SARIGUL_IS_SOLUTION
 		}
 		}
+
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
 
 	completion_reward = {
 			if = {
@@ -3824,6 +3840,8 @@ custom_effect_tooltip = WARN_GULEN
 		x = 24
 		y = 31
 		
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 		country_event = TurkeyF.51		
 }   ai_will_do = { base = 8 } }
@@ -3871,6 +3889,8 @@ custom_effect_tooltip = WARN_GULEN
 	 }
 	} 
 	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 		IRQ = {
 		country_event = TurkeyF.50		
@@ -3905,6 +3925,8 @@ custom_effect_tooltip = WARN_GULEN
 	} 
 	
 	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 		PER = {
 		country_event = TurkeyF.49		
@@ -5440,6 +5462,8 @@ diplomatic_relation = {
 		}
 		x = 38
 		y = 6
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 
 	completion_reward = {
 	            swap_ideas = {

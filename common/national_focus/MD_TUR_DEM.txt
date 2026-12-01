@@ -2950,6 +2950,8 @@ add_ideas =	media_opinion_towards_bad_3_right_left_neutral_wing_sad
 			}
 		}
 
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
        add_timed_idea = { idea = akp_movement  days = 365 }
 TUR_traditionalists_turn_ally_effect = yes 
@@ -3001,6 +3003,8 @@ TUR_kemalist_turn_hostile_effect = yes
          western_social_democrats_are_in_power = yes
         }
 		
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 			TUR_clear_focus_location = yes
 		set_country_flag = CHP_FOCUS_LOCATION
@@ -3120,6 +3124,8 @@ TUR_traditionalists_turn_enemy_effect = yes
 		western_liberals_are_in_power = yes
         }
 		
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 			TUR_clear_focus_location = yes
 		set_country_flag = LDP_FOCUS_LOCATION
@@ -3177,6 +3183,8 @@ TUR_traditionalists_turn_enemy_effect = yes
 		has_global_flag = TECHNOCRATIC_APPROACH
         }
 		
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 			TUR_clear_focus_location = yes
 		set_country_flag = TECH_FOCUS_LOCATION
@@ -3217,6 +3225,8 @@ TUR_traditionalists_turn_enemy_effect = yes
         is_puppet = no
         }
 		
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 			TUR_clear_focus_location = yes
 set_country_flag = MHP_FOCUS_LOCATION
@@ -3273,6 +3283,8 @@ TUR_traditionalists_turn_enemy_effect = yes
         is_puppet = no
         }
 		
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 			TUR_clear_focus_location = yes
 			load_focus_tree = MD_TUR_TKP
@@ -3327,6 +3339,8 @@ TUR_traditionalists_turn_enemy_effect = yes
         is_puppet = no
         }
 		
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 			TUR_clear_focus_location = yes
 			load_focus_tree = MD_TUR_SAADET
@@ -3367,6 +3381,8 @@ TUR_kemalist_turn_hostile_effect = yes
         is_puppet = no
         }
 		
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 			TUR_clear_focus_location = yes
 		set_country_flag = DSP_FOCUS_LOCATION
@@ -3411,6 +3427,8 @@ TUR_traditionalists_turn_enemy_effect = yes
 		}
         }
 		
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 			TUR_clear_focus_location = yes
 		set_country_flag = GENC_FOCUS_LOCATION
@@ -3452,6 +3470,8 @@ TUR_traditionalists_turn_enemy_effect = yes
 			neutrality_neutral_libertarians_are_in_power = yes
         }
 		
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 			TUR_clear_focus_location = yes
     set_country_flag = ANAP_FOCUS_LOCATION
@@ -3912,6 +3932,8 @@ completion_reward = {
 		x = 26
 		y = 19
 
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 TUR_2001_crisis_to_reforms = yes
       }
@@ -4092,6 +4114,8 @@ has_global_flag = AKP_REFORMATION_DECLARED
 		 has_global_flag = TUR_367_CRISIS
         }
 
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 			TUR_clear_focus_location = yes
 		set_country_flag = AKP_LIB_FOCUS_LOCATION
@@ -4147,6 +4171,8 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		}
 		x = 25
 		y = 23
+
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
 
 	completion_reward = {
        add_timed_idea = { idea = shot_down_youtube  days = 30 }
@@ -4280,6 +4306,8 @@ has_global_flag = TUR_false_removed
         bypass = {
         has_idea = kurdish_language_solutions_4
         } 
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
         add_ideas = kurdish_language_solutions_5
@@ -4745,6 +4773,8 @@ TUR_2001_crisis_to_reformss = yes
 				range < TRGX_right_side_range  
 			}
 		}
+
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
 
 	completion_reward = {
 	add_command_power = 25
@@ -5443,6 +5473,8 @@ block_defence_decrease = yes
 		x = 26
 		y = 51
 
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 increase_social_spending = yes
 } ai_will_do = { base = 8 } } 
@@ -5657,6 +5689,8 @@ increase_social_spending = yes
 		}
 		x = 27
 		y = 60
+
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
 
 	completion_reward = {
 		hidden_effect = {
@@ -6309,6 +6343,8 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
         has_political_power > 100
         }
 		
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 	custom_effect_tooltip = TUR_gezi_park_protests
 	country_event = Turkey.89 
@@ -6579,6 +6615,8 @@ add_ideas =	media_opinion_towards_bad_2_neutral_left_wing_sad
         country_exists = USA
         } }
 		
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
     country_event = TurkeyF.6
 				}
@@ -6689,6 +6727,8 @@ add_ideas =	media_opinion_towards_bad_2_neutral_left_wing_sad
 		y = 57
 
 		
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 		custom_effect_tooltip = TUR_CHP_increase
         remove_ideas = turkish_islamist_schools				
@@ -6707,6 +6747,8 @@ add_ideas =	media_opinion_towards_bad_2_neutral_left_wing_sad
 		}
 		x = 27
 		y = 58
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
 
 	completion_reward = {
     custom_effect_tooltip = TUR_HDP_decrease1
@@ -7024,6 +7066,8 @@ add_ideas =	media_opinion_towards_bad_2_neutral_left_wing_sad
 		}
 		x = 17
 		y = 58
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_NAVY }
 
     completion_reward = {
        add_timed_idea = { idea = marine_production_high  days = 365 }
@@ -7410,6 +7454,8 @@ swap_ideas = {
 		}
 		x = 20
 		y = 19
+
+		search_filters = { FOCUS_FILTER_STABILITY }
 
 	completion_reward = {
 			if = {
@@ -9029,6 +9075,8 @@ swap_ideas = {
 		y = 75
 
 
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 	add_ideas = cimer_question
  }
@@ -9279,6 +9327,8 @@ search_filters = {FOCUS_FILTER_POLITICAL}
 		y = 71
 
 		
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 swap_ideas = { 
   remove_idea = mit
@@ -9664,6 +9714,8 @@ swap_ideas = {
 	has_global_flag = TURKIC_UNION_SIGNATURE
 	}
 	
+		search_filters = { FOCUS_FILTER_STABILITY }
+
 	completion_reward = {
 			add_stability = 0.02
 			custom_effect_tooltip = DRAFT_FORMAL_4
@@ -9709,6 +9761,8 @@ search_filters = {FOCUS_FILTER_POLITICAL}
 	has_country_flag = TURKIC_spectator 
 	} } 
 	
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 			custom_effect_tooltip = DRAFT_FORMAL_8
 			hidden_effect = {
@@ -9734,6 +9788,8 @@ search_filters = {FOCUS_FILTER_POLITICAL}
 	has_country_flag = TURKIC_spectator 
 	} } 
 	
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 			custom_effect_tooltip = DRAFT_FORMAL_9
 			hidden_effect = {
@@ -9761,6 +9817,8 @@ search_filters = {FOCUS_FILTER_POLITICAL}
 	has_country_flag = TURKIC_spectator 
 	} } 
 	
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 			custom_effect_tooltip = DRAFT_FORMAL_10
 			hidden_effect = {
@@ -9786,6 +9844,8 @@ search_filters = {FOCUS_FILTER_POLITICAL}
 	}
 	
 
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 			add_political_power= -75
 			}
@@ -9808,6 +9868,8 @@ search_filters = {FOCUS_FILTER_POLITICAL}
 	has_country_flag = TURKIC_spectator 
 	} } 
 	
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 			custom_effect_tooltip = DRAFT_FORMAL_12
 			hidden_effect = {
@@ -9833,6 +9895,8 @@ search_filters = {FOCUS_FILTER_POLITICAL}
 	has_country_flag = TURKIC_spectator 
 	} } 
 	
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 			custom_effect_tooltip = DRAFT_FORMAL_11
 			hidden_effect = {
@@ -9852,6 +9916,8 @@ search_filters = {FOCUS_FILTER_POLITICAL}
 		y = 1
 		relative_position_id = TR_policies
 
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
 
 	completion_reward = {
 remove_ideas = turkic_heritage_council
@@ -9892,6 +9958,8 @@ remove_ideas = turkic_state
 		y = 2
 		relative_position_id = TR_policies
 
+
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_POLITICAL }
 
 	completion_reward = {
 	add_political_power = -100

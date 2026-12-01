@@ -472,6 +472,8 @@ search_filters = {FOCUS_FILTER_POLITICAL}
 		x = 24
 		y = 10
 
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 	  add_ideas = passaport 
       }
@@ -522,6 +524,8 @@ search_filters = {FOCUS_FILTER_POLITICAL}
 		}
 		x = 24
 		y = 11
+
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
 
 	completion_reward = {
 	  swap_ideas = {
@@ -950,6 +954,8 @@ swap_ideas = {
 		y = 13
 
 
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 completion_reward = {
 add_ideas = encouraged_workers
 hidden_effect = {
@@ -1304,6 +1310,8 @@ remove_idea = agricultural_movement_3
 		}
 		x = 21
 		y = 18
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
 
 completion_reward = {
 add_ideas = workers_administration
@@ -1688,6 +1696,10 @@ add_political_power = -100
 
 		search_filters = {FOCUS_FILTER_FOREIGN_POLICY}	
 		
+		bypass = {
+			NOT = { country_exists = ARM }
+		}
+
         completion_reward = {
 		create_wargoal = {
 			type = puppet_wargoal_focus
@@ -1741,6 +1753,10 @@ add_political_power = -100
 
 		search_filters = {FOCUS_FILTER_FOREIGN_POLICY}	
 		
+		bypass = {
+			NOT = { country_exists = GEO }
+		}
+
         completion_reward = {
 		create_wargoal = {
 			type = puppet_wargoal_focus

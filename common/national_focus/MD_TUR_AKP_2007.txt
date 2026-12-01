@@ -10,6 +10,8 @@ focus_tree = {
 		y = 0
 
 		
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 		add_political_power = 75
 		add_stability = 0.03
@@ -61,6 +63,8 @@ focus_tree = {
 		y = 1
 
 		
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 		add_political_power = 50
         add_ideas = institutionalism
@@ -83,6 +87,8 @@ focus_tree = {
 		y = 2
 
 
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
              add_political_power = 25
 			 add_stability = 0.03
@@ -99,6 +105,8 @@ focus_tree = {
 		x = 32
 		y = 1
 
+
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
 			hidden_effect = {
@@ -123,6 +131,8 @@ focus_tree = {
 		}
 		x = 31
 		y = 2
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
 			hidden_effect = {
@@ -149,6 +159,8 @@ focus_tree = {
 neutrality_neutral_muslim_brotherhood_are_in_power = yes
         }
 				
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
         country_event = TurkeyF.93
 		} ai_will_do = { base = 8 } }
@@ -163,6 +175,8 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		y = 2
 
 		
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 		add_political_power = 75
 		add_stability = 0.03
@@ -195,6 +209,8 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 neutrality_neutral_muslim_brotherhood_are_in_power = yes
         }
 		
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
         country_event = TurkeyF.94
 		} ai_will_do = { base = 8 } }
@@ -209,6 +225,8 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		y = 4
 
 		
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 		add_political_power = 25
 		add_stability = 0.01
@@ -231,6 +249,8 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		y = 4
 
 		
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 		add_political_power = -75
 		add_stability = -0.03
@@ -253,6 +273,8 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		y = 4
 
 		
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 		add_political_power = 25
 		add_stability = 0.01
@@ -275,6 +297,8 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		y = 4
 
 		
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 		add_political_power = -75
 		add_stability = -0.03
@@ -310,6 +334,8 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 neutrality_neutral_muslim_brotherhood_are_in_power = yes
         }
 				
+		search_filters = { FOCUS_FILTER_STABILITY }
+
 		completion_reward = {
         country_event = TurkeyF.95
 hidden_effect = {
@@ -335,6 +361,8 @@ add_ideas =	media_opinion_towards_bad_2_neutral_right_wing_sad
 		y = 6
 
 			
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
 	completion_reward = {
        add_ideas = tradesman_support_package
       }
@@ -351,6 +379,8 @@ add_ideas =	media_opinion_towards_bad_2_neutral_right_wing_sad
 		y = 6
 
 		
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 	        add_ideas = free_media_sponsored_state
 			}
@@ -411,6 +441,8 @@ add_ideas =	media_opinion_towards_bad_2_neutral_right_wing_sad
 		date > 2010.1.1
         }
 		
+		search_filters = { FOCUS_FILTER_RESEARCH }
+
 	completion_reward = {
        add_ideas = liberal_brain
 	   add_research_slot = 1
@@ -537,6 +569,8 @@ swap_ideas = {
 		y = 10
 
 				
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
     add_ideas = liberal_islamic_state
 	} ai_will_do = { base = 8 } }
@@ -555,6 +589,8 @@ swap_ideas = {
 		is_puppet = no
         }
 		
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
         country_event = TurkeyF.97
 		} ai_will_do = { base = 8 } }
@@ -574,6 +610,8 @@ swap_ideas = {
         }
 		
 		
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
         country_event = TurkeyF.96
 		} ai_will_do = { base = 8 } }
@@ -593,6 +631,8 @@ swap_ideas = {
 		x = 31
 		y = 11
 		
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
     add_stability = 0.03
 	add_political_power = 25
@@ -620,6 +660,8 @@ add_ideas =	media_opinion_towards_bad_1_right_wing_sad
 		y = 12
 
 		
+		search_filters = { FOCUS_FILTER_EUROPEAN_UNION FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 	add_political_power = 175
 			set_temp_variable = { modify_europeanism = 0.03 }
@@ -637,6 +679,8 @@ add_ideas =	media_opinion_towards_bad_1_right_wing_sad
 		y = 13
 
 		
+		search_filters = { FOCUS_FILTER_EUROPEAN_UNION FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT }
+
 	completion_reward = {
     add_ideas = european_constitution
 			set_temp_variable = { modify_europeanism = 0.01 }
@@ -653,6 +697,8 @@ add_ideas =	media_opinion_towards_bad_1_right_wing_sad
 		y = 13
 
 		
+		search_filters = { FOCUS_FILTER_EUROPEAN_UNION FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
     add_ideas = adopted_european_laws
 			set_temp_variable = { modify_europeanism = 0.01 }
@@ -672,6 +718,8 @@ add_ideas =	media_opinion_towards_bad_1_right_wing_sad
 		y = 14
 
 		
+		search_filters = { FOCUS_FILTER_EUROPEAN_UNION FOCUS_FILTER_RESEARCH FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
     add_ideas = european_studies
 			set_temp_variable = { modify_europeanism = 0.01 }
@@ -691,6 +739,8 @@ add_ideas =	media_opinion_towards_bad_1_right_wing_sad
 		y = 14
 
 		
+		search_filters = { FOCUS_FILTER_EUROPEAN_UNION FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+
 	completion_reward = {
     add_ideas = european_border_protection
 			set_temp_variable = { modify_europeanism = 0.01 }
@@ -707,6 +757,8 @@ add_ideas =	media_opinion_towards_bad_1_right_wing_sad
 		y = 14
 
 		
+		search_filters = { FOCUS_FILTER_EUROPEAN_UNION }
+
 	completion_reward = {
     add_ideas = international_peace_forces
 			set_temp_variable = { modify_europeanism = 0.01 }
@@ -729,6 +781,8 @@ add_ideas =	media_opinion_towards_bad_1_right_wing_sad
 		y = 15
 
 		
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
     add_ideas = full_accordance_with_UN
 	} ai_will_do = { base = 8 } }
@@ -743,6 +797,8 @@ add_ideas =	media_opinion_towards_bad_1_right_wing_sad
 		y = 16
 
 		
+		search_filters = { FOCUS_FILTER_EUROPEAN_UNION FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
     add_ideas = full_accordance_with_AIHM
 			set_temp_variable = { modify_europeanism = 0.02 }
@@ -820,6 +876,8 @@ swap_ideas = {
 		y = 12
 
 		
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
         add_ideas = multi_party_state
 		} ai_will_do = { base = 8 } }
@@ -832,6 +890,8 @@ swap_ideas = {
 		}
 		x = 35
 		y = 6
+
+		search_filters = { FOCUS_FILTER_STABILITY }
 
 		completion_reward = {
 			add_stability = -0.05
@@ -850,6 +910,8 @@ swap_ideas = {
         bypass = {
         has_idea = kurdish_language_solutions_4
         } 
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
         add_ideas = kurdish_language_solutions_5
@@ -871,6 +933,8 @@ swap_ideas = {
 		y = 13
 
 		
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
        add_timed_idea = { idea = anti_inflation_program days = 825 }
       }
@@ -891,6 +955,8 @@ swap_ideas = {
 neutrality_neutral_muslim_brotherhood_are_in_power = yes
         }
 				
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
         country_event = TurkeyF.92
 		} ai_will_do = { base = 8 } }
@@ -927,6 +993,8 @@ add_ideas = economic_boom
 		has_idea = TUR_PKK_insurgency_active
 		}
 		
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT }
+
 		completion_reward = {
         add_manpower = 10000
 		add_war_support = -0.05
@@ -947,6 +1015,8 @@ subtract_from_variable = { var = pkk_presence value = 5 }
 		y = 15
 
 		
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
         add_ideas = powerful_g20_member
 		} ai_will_do = { base = 8 } }
@@ -961,6 +1031,8 @@ subtract_from_variable = { var = pkk_presence value = 5 }
 		y = 16
 
 		
+		search_filters = { FOCUS_FILTER_STABILITY }
+
 		completion_reward = {
 		    add_stability = 0.02
 			set_temp_variable = { debt_change = -50 }
@@ -977,6 +1049,8 @@ subtract_from_variable = { var = pkk_presence value = 5 }
 		y = 16
 
 		
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
 		completion_reward = {
         add_ideas = central_bank_reselves_law
 		} ai_will_do = { base = 8 } }
@@ -989,6 +1063,8 @@ subtract_from_variable = { var = pkk_presence value = 5 }
 		}
 		x = 38
 		y = 16
+
+		search_filters = { FOCUS_FILTER_EXPENDITURE FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
 
 	completion_reward = {
       add_political_power = 100
@@ -1014,6 +1090,8 @@ subtract_from_variable = { var = pkk_presence value = 5 }
 		x = 36
 		y = 17
 		
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 			completion_reward = {
 			add_political_power = 75
 			custom_effect_tooltip = LIRA_ABANDONING_TO_EURO
@@ -1038,6 +1116,8 @@ subtract_from_variable = { var = pkk_presence value = 5 }
 		y = 1
 
 			
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
        add_stability = 0.02
 	   add_political_power = 50
@@ -1061,6 +1141,8 @@ subtract_from_variable = { var = pkk_presence value = 5 }
 		y = 2
 
 			
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
        add_stability = 0.01
 	   add_political_power = 75
@@ -1079,6 +1161,8 @@ subtract_from_variable = { var = pkk_presence value = 5 }
 		y = 2
 
 			
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
        add_stability = 0.01
 	   add_political_power = 75
@@ -1100,6 +1184,8 @@ subtract_from_variable = { var = pkk_presence value = 5 }
 		y = 3
 
 			
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_STABILITY }
+
 	completion_reward = {
        add_stability = 0.03
 			add_tech_bonus = {
@@ -1122,6 +1208,8 @@ subtract_from_variable = { var = pkk_presence value = 5 }
 		y = 4
 
 		
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
+
         completion_reward = {
 			add_doctrine_cost_reduction = {
 				name = CAT_land_doctrine
@@ -1182,6 +1270,8 @@ add_extra_state_shared_building_slots = 1
 		y = 4
 
 		
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
+
         completion_reward = {
 		navy_experience = 75
 		} 
@@ -1627,6 +1717,8 @@ add_extra_state_shared_building_slots = 1
 		y = 6
 
 		
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 	add_political_power = 125
 		random_owned_controlled_state = {
@@ -1714,6 +1806,8 @@ add_extra_state_shared_building_slots = 1
 		y = 6
 
 		
+		search_filters = { FOCUS_FILTER_STABILITY }
+
 		completion_reward = {
 		add_stability = 0.02	
 			159 = {
@@ -1768,6 +1862,8 @@ add_extra_state_shared_building_slots = 1
 		controls_state = 159
 		}
 		
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_EXPENDITURE }
+
 		completion_reward = {
 			159 = { 
 				add_building_construction = {
@@ -1792,6 +1888,8 @@ add_extra_state_shared_building_slots = 1
 		y = 22
 
 
+
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
 		        custom_effect_tooltip = EARLY_AKP_FETO_DETECTION
@@ -1831,6 +1929,8 @@ add_extra_state_shared_building_slots = 1
 	 }
 	} }
 	
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY FOCUS_FILTER_EXPENDITURE }
+
 	completion_reward = {
 		GRE = {
 		EU_money_for_influence = yes
@@ -1861,6 +1961,8 @@ add_extra_state_shared_building_slots = 1
 
 
 				
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
     add_ideas = elective_state
 	} ai_will_do = { base = 8 } }
@@ -1949,6 +2051,8 @@ add_extra_state_shared_building_slots = 1
 		 }
         }
 				
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY FOCUS_FILTER_WAR_SUPPORT }
+
 		completion_reward = {
 		        add_war_support = 0.03
 		        give_guarantee = KOS
@@ -1968,6 +2072,8 @@ add_extra_state_shared_building_slots = 1
 		y = 15
 
 		
+		search_filters = { FOCUS_FILTER_EXPENDITURE FOCUS_FILTER_POLITICAL }
+
 			completion_reward = {
 			add_political_power = 25
 			subtract_from_variable = { treasury = 25.0 }
@@ -1986,6 +2092,8 @@ add_extra_state_shared_building_slots = 1
 		y = 13
 
 		
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 swap_ideas = { 
   remove_idea = lira_2
@@ -2005,6 +2113,8 @@ swap_ideas = {
 		y = 14
 
 		
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
 		completion_reward = {
 	    add_ideas = international_help_program			
 		} ai_will_do = { base = 8 } }
@@ -2025,6 +2135,8 @@ swap_ideas = {
 		y = 17
 
 		
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 	    add_political_power = 125
         add_command_power = 5		
@@ -2051,6 +2163,8 @@ swap_ideas = {
 		has_idea = EU_member
         }
 		
+		search_filters = { FOCUS_FILTER_EUROPEAN_UNION FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+
 		completion_reward = {
 		#add_ideas = EU_member	
 		hidden_effect = {
@@ -2115,6 +2229,8 @@ add_ideas =	media_opinion_towards_good_happy_everyone
 		has_idea = EU_member
 		}
 
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 		        add_stability = -0.05
 				add_popularity = {
@@ -2137,6 +2253,8 @@ add_ideas =	media_opinion_towards_good_happy_everyone
 				available = {
 		has_idea = EU_member
 		}
+
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
 		        add_stability = -0.05
@@ -2165,6 +2283,8 @@ add_ideas =	media_opinion_towards_good_happy_everyone
 		x = 31
 		y = 20
 
+
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
 		        custom_effect_tooltip = HDP_collabrate_with_AKP	
@@ -2246,6 +2366,8 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		 }
         }
 	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
         country_event = TurkeyF.98
 		} ai_will_do = { base = 8 } }
@@ -2322,6 +2444,8 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		y = 23
 
 		
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
     add_stability = 0.07
 	add_political_power = -25
@@ -2361,6 +2485,8 @@ swap_ideas = {
 		y = 23
 
 		
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
     add_stability = -0.05
 	add_political_power = 100
@@ -2443,6 +2569,8 @@ TRGX_bop_very_low_decrease_effect = yes
 			}
 		}
 
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 		        add_stability = -0.03
 				custom_effect_tooltip = TUR_TKP_relations_1
@@ -2468,6 +2596,8 @@ TRGX_bop_very_low_decrease_effect = yes
 		has_global_flag = AUGUST_PROTEST_BACK_UP
 		}
 		
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
         country_event = TurkeyF.100
 		hidden_effect = {
@@ -2492,6 +2622,8 @@ add_ideas =	media_opinion_towards_bad_3_right_left_neutral_wing_sad
 		x = 28
 		y = 27
 
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 			add_ideas = mosque_industry
              }				
@@ -2506,6 +2638,8 @@ add_ideas =	media_opinion_towards_bad_3_right_left_neutral_wing_sad
 		}
 		x = 30
 		y = 27
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
 		    add_political_power = 75
@@ -2611,6 +2745,8 @@ increase_economic_growth = yes
 		y = 28
 
 		
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 swap_ideas = { 
   remove_idea = mit
@@ -2651,6 +2787,8 @@ swap_ideas = {
 
 			
 		
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
         add_war_support = 0.05
 		add_stability = 0.05
@@ -2671,6 +2809,8 @@ swap_ideas = {
 		x = 29
 		y = 28
 		
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+
             completion_reward = {
 					reverse_add_opinion_modifier = { target = SYR modifier = med_trade }
 					reverse_add_opinion_modifier = { target = LEB modifier = med_trade }
@@ -2712,6 +2852,8 @@ swap_ideas = {
 	 }
 	} }
 	
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
        reverse_add_opinion_modifier = { target = USA modifier = condemned_usa }
  			add_political_power = 50   
@@ -2743,6 +2885,8 @@ swap_ideas = {
 	 }
 	} }
 	
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY FOCUS_FILTER_WAR_SUPPORT }
+
 		completion_reward = {
        reverse_add_opinion_modifier = { target = USA modifier = bad_nato_opnion }   
             add_war_support = 0.03	
@@ -2760,6 +2904,8 @@ swap_ideas = {
 		
 
 		
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
             completion_reward = {
 			add_political_power = 100
 	} ai_will_do = { base = 8 } }
@@ -2810,6 +2956,8 @@ swap_ideas = {
 		has_army_manpower = { size > 399999 }
         }
 		
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 		AUS = {
         country_event = TurkeyF.104
@@ -2911,6 +3059,8 @@ swap_ideas = {
 		y = 33
 
 		
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 		add_political_power = 75
 		add_stability = 0.03
@@ -2962,6 +3112,8 @@ add_ideas =	media_opinion_towards_bad_1_neutral_wing_sad
 	 }
 	} }
 	
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+
 		completion_reward = {
        reverse_add_opinion_modifier = { target = USA modifier = defaulted_usa_debts }
 			set_temp_variable = { debt_change = -50 }
@@ -2994,6 +3146,8 @@ add_ideas =	media_opinion_towards_bad_1_neutral_wing_sad
 	 }
 	} }
 	
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
         country_event = TurkeyF.102
 		} ai_will_do = { base = 8 } }
@@ -3015,6 +3169,8 @@ add_ideas =	media_opinion_towards_bad_1_neutral_wing_sad
 		has_idea = EU_member
         }
 		
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
         add_ideas = euro_defence
 		} ai_will_do = { base = 8 } }
@@ -3033,6 +3189,8 @@ add_ideas =	media_opinion_towards_bad_1_neutral_wing_sad
 		has_idea = EU_member
         }
 		
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 		AUS = {
         country_event = TurkeyF.103
@@ -3134,6 +3292,8 @@ add_ideas =	media_opinion_towards_bad_1_neutral_wing_sad
 		y = 33
 
 		
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+
 		completion_reward = {
 		add_war_support = 0.03
 			custom_effect_tooltip = EUROPEAN_COUNTRIES_PRESSURE_INTERVENTIONISM
@@ -3158,6 +3318,8 @@ add_ideas =	media_opinion_towards_bad_1_neutral_wing_sad
 		has_idea = EU_member
         }
 		
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_WAR_SUPPORT }
+
 		completion_reward = {
 		add_manpower = 25000
 		add_war_support = 0.03
@@ -3176,6 +3338,8 @@ add_ideas =	media_opinion_towards_bad_1_neutral_wing_sad
 		y = 34
 
 		
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
         add_ideas = echological_laws	
 		} ai_will_do = { base = 8 } }
@@ -3188,6 +3352,8 @@ add_ideas =	media_opinion_towards_bad_1_neutral_wing_sad
 		}
 		x = 27
 		y = 34
+
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
 		        add_stability = 0.02
@@ -3220,6 +3386,8 @@ add_ideas =	media_opinion_towards_bad_1_neutral_wing_sad
 		y = 35
 
 
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 		HUN = {
         add_ideas = democratic_pressure	
@@ -3235,6 +3403,8 @@ add_ideas =	media_opinion_towards_bad_1_neutral_wing_sad
 		y = 35
 
 
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 		POL = {
         add_ideas = democratic_pressure	
@@ -3248,6 +3418,8 @@ add_ideas =	media_opinion_towards_bad_1_neutral_wing_sad
 		}
 		x = 27
 		y = 35
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
 		GRE = {
@@ -3268,6 +3440,8 @@ add_ideas =	media_opinion_towards_bad_1_neutral_wing_sad
 		has_war = yes
         }
 		
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
 		completion_reward = {
         add_ideas = liberal_war_economy	
 		} ai_will_do = { base = 8 } }
@@ -3288,6 +3462,8 @@ add_ideas =	media_opinion_towards_bad_1_neutral_wing_sad
 		has_war_support > 0.5
         }
 		
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 		AUS = {
         country_event = TurkeyF.105
@@ -3386,6 +3562,8 @@ add_ideas =	media_opinion_towards_bad_1_neutral_wing_sad
 		y = 35
 
 		
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
+
 		completion_reward = {
         add_ideas = high_quality_engines	
 		} ai_will_do = { base = 8 } }
@@ -3405,6 +3583,8 @@ add_ideas =	media_opinion_towards_bad_1_neutral_wing_sad
 		has_idea = EU_member
         }
 		
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 		AUS = {
         country_event = TurkeyF.106
@@ -3503,6 +3683,8 @@ add_ideas =	media_opinion_towards_bad_1_neutral_wing_sad
 		y = 35
 
 		
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
         add_ideas = industrialization_law	
 		} ai_will_do = { base = 8 } }
@@ -3517,6 +3699,8 @@ add_ideas =	media_opinion_towards_bad_1_neutral_wing_sad
 		y = 35
 
 		
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
         add_ideas = factory_filter_law	
 		} ai_will_do = { base = 8 } }
@@ -3539,6 +3723,8 @@ add_ideas =	media_opinion_towards_bad_1_neutral_wing_sad
 		has_idea = EU_member
         }
 		
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
         add_ideas = holy_european_imperialism
 set_global_flag = DISABLE_WAR_SYSTEM_PAR
@@ -3577,6 +3763,8 @@ add_ideas =	media_opinion_towards_bad_1_neutral_wing_sad
 		has_idea = intervention_regional_interventionism
         }
 		
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 		AUS = {
         country_event = TurkeyF.107
@@ -3681,6 +3869,8 @@ add_ideas =	media_opinion_towards_bad_1_neutral_wing_sad
 		y = 36
 
 		
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
         add_ideas = fulfilled_order
 		} ai_will_do = { base = 8 } }
@@ -3698,6 +3888,8 @@ add_ideas =	media_opinion_towards_bad_1_neutral_wing_sad
 		y = 36
 
 		
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 		add_political_power = 25
 		add_stability = 0.01
@@ -3720,6 +3912,8 @@ add_ideas =	media_opinion_towards_bad_1_neutral_wing_sad
 		y = 40
 
 			
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
        add_command_power = 15
 	   add_political_power = 100
@@ -3737,6 +3931,8 @@ add_ideas =	media_opinion_towards_bad_1_neutral_wing_sad
 		y = 40
 
 			
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
        add_command_power = 15
 	   add_political_power = 100
@@ -3768,6 +3964,8 @@ add_ideas =	media_opinion_towards_bad_1_neutral_wing_sad
 	 }
 	} }
 	
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
         completion_reward = {
 		create_wargoal = {
 			type = annex_everything
@@ -3801,6 +3999,8 @@ add_ideas =	media_opinion_towards_bad_1_neutral_wing_sad
 	 }
 	} }
 	
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
         completion_reward = {
 		create_wargoal = {
 			type = annex_everything
@@ -3834,6 +4034,8 @@ add_ideas =	media_opinion_towards_bad_1_neutral_wing_sad
 	 }
 	} }
 	
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
         completion_reward = {
 		create_wargoal = {
 			type = annex_everything
@@ -3873,6 +4075,8 @@ add_ideas =	media_opinion_towards_bad_1_neutral_wing_sad
 	 }
 	} }
 	
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
         completion_reward = {
 		create_wargoal = {
 			type = annex_everything
@@ -3898,6 +4102,8 @@ add_ideas =	media_opinion_towards_bad_1_neutral_wing_sad
 		has_war = no
         }
 		
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
         add_stability = 0.1
 		hidden_effect = {
@@ -3944,6 +4150,8 @@ add_ideas =	media_opinion_towards_bad_1_right_wing_sad
 	 }
 	} }
 	
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
         completion_reward = {
 		create_wargoal = {
 			type = annex_everything
@@ -3977,6 +4185,8 @@ add_ideas =	media_opinion_towards_bad_1_right_wing_sad
 	 }
 	} }
 	
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
         completion_reward = {
 		create_wargoal = {
 			type = annex_everything
@@ -4010,6 +4220,8 @@ add_ideas =	media_opinion_towards_bad_1_right_wing_sad
 	 }
 	} }
 	
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
         completion_reward = {
 		create_wargoal = {
 			type = annex_everything
@@ -4042,6 +4254,8 @@ add_ideas =	media_opinion_towards_bad_1_right_wing_sad
 	country_exists = BRA
 	 }
 	} }		
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
         completion_reward = {
 		create_wargoal = {
 			type = annex_everything
@@ -4066,6 +4280,8 @@ add_ideas =	media_opinion_towards_bad_1_right_wing_sad
 		has_idea = EU_member
         }
 		
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
         country_event = TurkeyF.108
 		} ai_will_do = { base = 8 } }
@@ -4086,6 +4302,8 @@ add_ideas =	media_opinion_towards_bad_1_right_wing_sad
 		y = 37
 
 		
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
         add_ideas = stopped_changing_of_the_liberalism	
 		    custom_effect_tooltip = TUR_united_state
@@ -4106,6 +4324,8 @@ add_ideas =	media_opinion_towards_bad_1_right_wing_sad
 		y = 38
 
 		
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
         add_ideas = KDK_strenghened	
 		} ai_will_do = { base = 8 } }
@@ -4120,6 +4340,8 @@ add_ideas =	media_opinion_towards_bad_1_right_wing_sad
 		y = 38
 
 		
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
         add_ideas = liberal_studies	
 		} ai_will_do = { base = 8 } }

@@ -102,6 +102,8 @@ focus_tree = {
 		y = 3
 
 		
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
     completion_reward = {
        custom_effect_tooltip = TUR_dyp_small
 			hidden_effect = {
@@ -125,6 +127,8 @@ focus_tree = {
 		x = 18
 		y = 4
 
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
 
 	completion_reward = {
     set_global_flag = UNIFICATION_TRIGGERED
@@ -327,6 +331,8 @@ add_ideas =	media_opinion_towards_bad_1_left_wing_sad
 		y = 7
 
 		
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
 	completion_reward = {
 				add_ideas = working_municipilites
 			}
@@ -485,6 +491,8 @@ TUR_2001_crisis_to_reformss = yes } ai_will_do = { base = 14 } }
 		x = 33
 		y = 3
 		
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
 	completion_reward = {
 	            add_ideas = working_like_a_bee
 			}
@@ -501,6 +509,8 @@ TUR_2001_crisis_to_reformss = yes } ai_will_do = { base = 14 } }
 		y = 4
 
 
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
 	completion_reward = {
 	            add_ideas = cotton_industries
 			}
@@ -516,6 +526,8 @@ TUR_2001_crisis_to_reformss = yes } ai_will_do = { base = 14 } }
 		x = 34
 		y = 4
 
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 
 	completion_reward = {
 	            add_ideas = textile_industries
@@ -1350,6 +1362,8 @@ search_filters = {FOCUS_FILTER_POLITICAL}
 		y = 9
 
 		
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
 	completion_reward = {
 				add_ideas = working_sgk
 			}
@@ -1369,6 +1383,8 @@ search_filters = {FOCUS_FILTER_POLITICAL}
 		y = 9
 
 		
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 				add_ideas = unions_of_the_state
 hidden_effect = {
@@ -1459,6 +1475,8 @@ add_ideas =	media_opinion_towards_bad_1_right_wing_sad
 		y = 15
 
 
+		search_filters = { FOCUS_FILTER_MANPOWER }
+
 	completion_reward = {
 				add_ideas = train_civilian_corps
 			}
@@ -1480,6 +1498,8 @@ add_ideas =	media_opinion_towards_bad_1_right_wing_sad
 		x = 23
 		y = 16
 
+
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_TURKISH_ARMS }
 
 	completion_reward = {
 				swap_ideas = {
@@ -1565,6 +1585,8 @@ add_ideas =	media_opinion_towards_bad_1_right_wing_sad
 		y = 8
 
 		
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 				add_ideas = local_religions_freedom
 			}
@@ -1586,6 +1608,8 @@ add_ideas =	media_opinion_towards_bad_1_right_wing_sad
 		x = 22
 		y = 9
 
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 
 	completion_reward = {
 				add_ideas = local_institutions
@@ -1628,6 +1652,8 @@ add_ideas =	media_opinion_towards_bad_1_right_wing_sad
 		x = 24
 		y = 9
 
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 
 	completion_reward = {
 				add_ideas = local_banks
@@ -1748,6 +1774,8 @@ swap_ideas = {
 		y = 5
 
 		
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY }
+
 	completion_reward = {
 	            add_ideas = new_created_automative_sector
 			add_tech_bonus = {
@@ -1839,6 +1867,8 @@ swap_ideas = {
 		}
 		x = 33
 		y = 7
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
 swap_ideas = { 
@@ -3906,6 +3936,8 @@ add_extra_state_shared_building_slots = 1
 	 }
 	} }
 	
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+
         completion_reward = {
 		create_wargoal = {
 			type = annex_everything

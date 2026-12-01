@@ -678,6 +678,8 @@ set_global_flag = ATA_BLOCK
 		controls_state = 162
 		}
 		
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY FOCUS_FILTER_EXPENDITURE }
+
 		completion_reward = {
 		162 = {
 	  			subtract_from_variable = { treasury = 5.0 }
@@ -945,6 +947,8 @@ set_global_flag = ATA_BLOCK
 		x = 34
 		y = 12
 
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
             completion_reward = {
 add_offsite_building = { type = industrial_complex level = 2 }
 				}
@@ -959,6 +963,8 @@ add_offsite_building = { type = industrial_complex level = 2 }
 		}
 		x = 34
 		y = 13
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 
             completion_reward = {
 			add_ideas = revenue_driven_industry
@@ -2672,6 +2678,8 @@ add_offsite_building = { type = arms_factory level = 2 }
 		y = 1
 
 		
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 		# its tooltip promised Law 3166 decisions that were never written; a real reward instead
 		add_stability = 0.05
@@ -2940,6 +2948,8 @@ swap_ideas = {
 		x = 73
 		y = 5
 
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
             completion_reward = {
 			if = {
 				limit = { has_intelligence_agency = no }
@@ -2972,6 +2982,8 @@ swap_ideas = {
 		x = 74
 		y = 6
 
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
             completion_reward = {
 			add_ideas = mit_decp
 				}
@@ -3000,6 +3012,8 @@ swap_ideas = {
 		}
 	 }
 	}
+
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
 
     completion_reward = {
 		army_experience = 75
@@ -3147,6 +3161,8 @@ subtract_from_variable = { var = pkk_presence value = 5 }
 		}
 		x = 83
 		y = 3
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
 
             completion_reward = {
 			add_ideas = quality_first
@@ -3783,6 +3799,8 @@ search_filters = {FOCUS_FILTER_POLITICAL}
 		x = 38
 		y = 12
 
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
             completion_reward = {
 add_offsite_building = { type = arms_factory level = 2 }
 				}
@@ -3828,6 +3846,8 @@ add_offsite_building = { type = arms_factory level = 2 }
 		}
 		x = 39
 		y = 13
+
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
 
 		completion_reward = {
 			army_experience = 75
@@ -4009,6 +4029,8 @@ add_offsite_building = { type = arms_factory level = 2 }
 		x = 41
 		y = 15
 
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
             completion_reward = {
 			add_ideas = systematic_industry
 				}
@@ -4067,6 +4089,8 @@ add_offsite_building = { type = arms_factory level = 2 }
 		}
 		x = 43
 		y = 16
+
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
 
             completion_reward = {
 			add_ideas = vulnerable_factories
@@ -4979,6 +5003,8 @@ create_production_license = {
 		y = 6
 
 
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
             completion_reward = {
 			add_ideas = mit_cap
 				}
@@ -5075,6 +5101,8 @@ focus = {
 		x = 73
 		y = 7
 
+
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY FOCUS_FILTER_TURKISH_ARMS }
 
             completion_reward = {
 				add_ideas = kemalist_nationalism
@@ -5447,6 +5475,8 @@ focus = {
 		y = 11
 
 
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_EXPENDITURE }
+
             completion_reward = {
 			add_ideas = hydroelectiricty
 			random_owned_state = {	
@@ -5478,6 +5508,8 @@ focus = {
 		x = 83
 		y = 11
 
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_EXPENDITURE }
 
             completion_reward = {
 			add_ideas = wind_rose_energy
@@ -5748,6 +5780,8 @@ focus = {
         has_idea = the_military
         }
 		
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
+
 	completion_reward = {
             army_experience = 25
 	        custom_effect_tooltip = TUR_CHP_ARMY
@@ -5820,6 +5854,8 @@ focus = {
 		}
 		x = 55
 		y = 13
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
 
             completion_reward = {
 			add_ideas = state_realism
@@ -6031,6 +6067,8 @@ focus = {
 		}
 		x = 56
 		y = 18
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
 
             completion_reward = {
 			add_ideas = space_intelligence

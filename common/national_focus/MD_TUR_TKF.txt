@@ -74,6 +74,8 @@ search_filters = {FOCUS_FILTER_POLITICAL}
 		x = 43
 		y = 2
 
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 						add_ideas = anti_right_movement
 		}
@@ -222,6 +224,8 @@ swap_ideas = {
 		y = 6
 
 
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
     country_event = TurkeyU.1
 	} ai_will_do = { base = 8 } } 
@@ -234,6 +238,8 @@ swap_ideas = {
 		}
 		x = 43
 		y = 7
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
         add_ideas = disk_cooperationism
@@ -304,6 +310,8 @@ search_filters = {FOCUS_FILTER_INDUSTRY}
 		}
 		x = 42
 		y = 8
+
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
         add_ideas = militarize_the_workers
@@ -410,6 +418,8 @@ search_filters = {FOCUS_FILTER_WAR_SUPPORT}
 		x = 45
 		y = 10
 
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
                 add_ideas = united_left_against_USA
 	} ai_will_do = { base = 8 } } 
@@ -428,6 +438,8 @@ search_filters = {FOCUS_FILTER_WAR_SUPPORT}
 		}
 		x = 43
 		y = 11
+
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_TURKISH_ARMS FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
 swap_ideas = {
@@ -594,6 +606,8 @@ search_filters = {FOCUS_FILTER_INDUSTRY}
 		x = 25
 		y = 15
 
+
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY FOCUS_FILTER_RESEARCH FOCUS_FILTER_TURKISH_ARMS }
 
 		completion_reward = {
     add_ideas = kemalist_socialism
@@ -1187,6 +1201,8 @@ search_filters = {FOCUS_FILTER_POLITICAL}
         country_exists = SOV
         } } }
 
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+
 		completion_reward = {
 					give_guarantee = SOV
 		    SOV = {
@@ -1201,6 +1217,8 @@ search_filters = {FOCUS_FILTER_POLITICAL}
 		}
 		x = 22
 		y = 21
+
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
 
 	completion_reward = {
 		reverse_add_opinion_modifier = { target = SOV modifier = large_commercial_relations}
@@ -1220,6 +1238,8 @@ reverse_add_opinion_modifier = { target = TUR modifier = declaration_of_friendsh
 		x = 28
 		y = 21
 
+
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
 
 	completion_reward = {
 		reverse_add_opinion_modifier = { target = CHI modifier = large_commercial_relations}
@@ -1254,6 +1274,8 @@ reverse_add_opinion_modifier = { target = TUR modifier = declaration_of_friendsh
         country_exists = CHI
         } } }
 
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
 		completion_reward = {
 		add_ideas = chinese_marketplace_act_1
 		} ai_will_do = { base = 8 } } 
@@ -1281,6 +1303,8 @@ reverse_add_opinion_modifier = { target = TUR modifier = declaration_of_friendsh
 		NOT = {
         country_exists = CHI
         } } }
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
 swap_ideas = {
@@ -1312,6 +1336,8 @@ swap_ideas = {
         country_exists = CHI
         } } }
 
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
 		completion_reward = {
 swap_ideas = {
                 add_idea = chinese_marketplace_act_3
@@ -1340,6 +1366,8 @@ swap_ideas = {
 		NOT = {
         country_exists = CHI
         } } }
+
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
 
 		completion_reward = {
 					army_experience = 25
@@ -1386,6 +1414,8 @@ swap_ideas = {
         country_exists = CHI
         } } }
 
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+
 		completion_reward = {
 					give_guarantee = CHI
 		    CHI = {
@@ -1415,6 +1445,8 @@ swap_ideas = {
 		NOT = {
         country_exists = CHI
         } } }
+
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
 
 	completion_reward = {
 		reverse_add_opinion_modifier = { target = TAI modifier = revoked_recognize_taiwan}
@@ -1461,6 +1493,8 @@ reverse_add_opinion_modifier = { target = TUR modifier = one_china_policy}
         country_exists = CHI
         } } }
 
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
     add_ideas = CHI_sco_member
 	} ai_will_do = { base = 8 } } 
@@ -1488,6 +1522,8 @@ reverse_add_opinion_modifier = { target = TUR modifier = one_china_policy}
 		NOT = {
         country_exists = CHI
         } } }
+
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
 
 	completion_reward = {
 		reverse_add_opinion_modifier = { target = CHI modifier = state_visists }
@@ -1529,6 +1565,8 @@ reverse_add_opinion_modifier = { target = TUR modifier = state_visists}
 		NOT = {
         country_exists = CHI
         } } }
+
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
        add_ideas = china_is_a_right_state
@@ -2334,6 +2372,8 @@ search_filters = {FOCUS_FILTER_INFLUENCE}
         country_exists = CHI
         } } }
 
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
 		completion_reward = {
 swap_ideas = {
                 add_idea = chinese_marketplace_act_4
@@ -2364,6 +2404,8 @@ swap_ideas = {
         country_exists = CHI
         } } }
 
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
 		completion_reward = {
 swap_ideas = {
                 add_idea = chinese_marketplace_act_5
@@ -2393,6 +2435,8 @@ swap_ideas = {
 		NOT = {
         country_exists = CHI
         } } }
+
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
 
 	completion_reward = {
 		reverse_add_opinion_modifier = { target = CHI modifier = trade_mission}
@@ -2622,6 +2666,8 @@ search_filters = {FOCUS_FILTER_POLITICAL}
 		y = 18
 
 
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 						add_equipment_to_stockpile = {
 				type = kamikaze_drone_1
@@ -2777,6 +2823,8 @@ search_filters = {FOCUS_FILTER_POLITICAL}
 		}
 		x = 35
 		y = 21
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
         add_ideas = action_of_trade
@@ -3084,6 +3132,8 @@ search_filters = {FOCUS_FILTER_POLITICAL}
 		x = 36
 		y = 34
 
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 		add_ideas = peace_unified_unions
 	}
@@ -3099,6 +3149,8 @@ search_filters = {FOCUS_FILTER_POLITICAL}
 		x = 38
 		y = 34
 
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
 
 	completion_reward = {
 		add_ideas = economic_cooperative_unions
@@ -3132,6 +3184,8 @@ search_filters = {FOCUS_FILTER_POLITICAL}
 		NOT = {
         country_exists = GRE
         } } }
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
 			GRE = {
@@ -3167,6 +3221,8 @@ country_event = TurkeyF.172
         country_exists = SYR
         } } }
 
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 			SYR = {
 country_event = TurkeyF.174
@@ -3200,6 +3256,8 @@ country_event = TurkeyF.174
 		NOT = {
         country_exists = BUL
         } } }
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
 			BUL = {
@@ -3235,6 +3293,8 @@ country_event = TurkeyF.176
         country_exists = IRQ
         } } }
 
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 			IRQ = {
 country_event = TurkeyF.178
@@ -3259,6 +3319,8 @@ country_event = TurkeyF.178
 		}
 		x = 37
 		y = 36
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
 
 	completion_reward = {
 			add_ideas = intervention_global_interventionism
@@ -3534,6 +3596,8 @@ search_filters = {FOCUS_FILTER_STABILITY}
 		y = 29
 
 
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
+
 	completion_reward = {
 		add_ideas = disbanding_the_limits
 	}
@@ -3742,6 +3806,8 @@ search_filters = {FOCUS_FILTER_POLITICAL}
 		x = 37
 		y = 21
 
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 		completion_reward = {
 			custom_effect_tooltip = ODP_ACTION_3
 			hidden_effect = {
@@ -3793,6 +3859,8 @@ search_filters = {FOCUS_FILTER_WAR_SUPPORT}
 		y = 39
 
 	
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+
     completion_reward = {
 			give_guarantee = HOU
 			give_guarantee = SAU
@@ -3829,6 +3897,8 @@ search_filters = {FOCUS_FILTER_WAR_SUPPORT}
 		x = 35
 		y = 39
 
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 		swap_ideas = {
   add_idea = economic_working_cooperative_unions
@@ -3845,6 +3915,8 @@ search_filters = {FOCUS_FILTER_WAR_SUPPORT}
 		}
 		x = 39
 		y = 39
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
 		if = { limit = { country_exists = PAL } add_to_faction = PAL }
@@ -3866,6 +3938,10 @@ search_filters = {FOCUS_FILTER_WAR_SUPPORT}
 		search_filters = {FOCUS_FILTER_ANNEXATION}
 		search_filters = {FOCUS_FILTER_FOREIGN_POLICY}	
 
+		bypass = {
+			NOT = { country_exists = USA }
+		}
+
         completion_reward = {
 		create_wargoal = {
 			type = annex_everything
@@ -3883,6 +3959,8 @@ search_filters = {FOCUS_FILTER_WAR_SUPPORT}
 		y = 40
 
 	
+		search_filters = { FOCUS_FILTER_STABILITY }
+
     completion_reward = {
 			if = {
 				limit = { has_intelligence_agency = no }
@@ -3964,6 +4042,15 @@ search_filters = {FOCUS_FILTER_FOREIGN_POLICY}
 		search_filters = {FOCUS_FILTER_ANNEXATION}
 		search_filters = {FOCUS_FILTER_FOREIGN_POLICY}	
 
+		bypass = {
+			NOT = { country_exists = GER }
+			NOT = { country_exists = FRA }
+			NOT = { country_exists = ENG }
+			NOT = { country_exists = SPR }
+			NOT = { country_exists = POR }
+			NOT = { country_exists = GRE }
+		}
+
         completion_reward = {
 		create_wargoal = {
 			type = annex_everything
@@ -4015,6 +4102,8 @@ search_filters = {FOCUS_FILTER_FOREIGN_POLICY}
         country_exists = SOV
         } } }
 
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+
 			completion_reward = {
 		diplomatic_relation = { country = SOV relation = non_aggression_pact }
 					reverse_add_opinion_modifier = { target = SOV modifier = diplomatic_support }
@@ -4032,6 +4121,8 @@ search_filters = {FOCUS_FILTER_FOREIGN_POLICY}
 		}
 		x = 37
 		y = 41
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
 
 	completion_reward = {
 			every_country = {
@@ -4125,6 +4216,8 @@ search_filters = {FOCUS_FILTER_POLITICAL}
 		}
 		x = 50
 		y = 15
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
 
 		completion_reward = {
         add_ideas = unions_in_loyalty
@@ -4261,6 +4354,8 @@ search_filters = {FOCUS_FILTER_POLITICAL}
 		x = 49
 		y = 19
 
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
         add_ideas = peasenets_in_action
@@ -4688,6 +4783,8 @@ swap_ideas = {
 		}
 		x = 51
 		y = 28
+
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY }
 
 		completion_reward = {
     add_ideas = eight_hours_for_work
@@ -5357,6 +5454,8 @@ search_filters = {FOCUS_FILTER_WAR_SUPPORT}
 		x = 47
 		y = 37
 
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
 	completion_reward = {
 			add_ideas = intervention_global_interventionism
 			} ai_will_do = { base = 8 } }	
@@ -5369,6 +5468,8 @@ search_filters = {FOCUS_FILTER_WAR_SUPPORT}
 		}
 		x = 49
 		y = 37
+
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_TURKISH_ARMS }
 
 	completion_reward = {
 			add_manpower = 250000
@@ -6758,6 +6859,8 @@ diplomatic_relation = {
 		x = 37
 		y = 45
 
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
        completion_reward = {
 		    custom_effect_tooltip = TUR_united_state
 					        				subtract_from_variable = { TUR_pop_KEM = 6 }
@@ -7748,6 +7851,8 @@ swap_ideas = {
 		y = 30
 
 
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
        completion_reward = {
 		    custom_effect_tooltip = TUR_united_state
 					        				subtract_from_variable = { TUR_pop_KEM = 6 }
@@ -8326,6 +8431,15 @@ search_filters = {FOCUS_FILTER_FOREIGN_POLICY}
 		search_filters = {FOCUS_FILTER_ANNEXATION}
 		search_filters = {FOCUS_FILTER_FOREIGN_POLICY}	
 
+		bypass = {
+			NOT = { country_exists = GER }
+			NOT = { country_exists = FRA }
+			NOT = { country_exists = ENG }
+			NOT = { country_exists = SPR }
+			NOT = { country_exists = POR }
+			NOT = { country_exists = ITA }
+		}
+
 	completion_reward = {
 		create_wargoal = {
 			type = annex_everything
@@ -8425,6 +8539,8 @@ search_filters = {FOCUS_FILTER_FOREIGN_POLICY}
 		}
 		x = 61
 		y = 42
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
         add_ideas = united_forces_of_counter_imperialism
@@ -8552,6 +8668,8 @@ search_filters = {FOCUS_FILTER_INDUSTRY}
 		x = 60
 		y = 43
 
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
 
 		completion_reward = {
         add_ideas = compliance_forces
@@ -8767,6 +8885,8 @@ search_filters = {FOCUS_FILTER_WAR_SUPPORT}
 		y = 43
 
 
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_TURKISH_ARMS }
+
 		completion_reward = {
         add_ideas = boom_of_morale
 				}
@@ -8796,6 +8916,8 @@ search_filters = {FOCUS_FILTER_WAR_SUPPORT}
 		NOT = {
         country_exists = CHI
         } } }
+
+		search_filters = { FOCUS_FILTER_INDUSTRY }
 
 		completion_reward = {
 swap_ideas = {
@@ -8916,6 +9038,8 @@ swap_ideas = {
 		}
 		x = 23
 		y = 39
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
 
 	completion_reward = {
 	add_ideas = defence_09
@@ -9067,6 +9191,8 @@ search_filters = {FOCUS_FILTER_INFLUENCE}
 		x = 24
 		y = 41
 
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+
 	completion_reward = {
 	add_ideas = land_fort_planting
 		} ai_will_do = { base = 8 } } 
@@ -9149,6 +9275,8 @@ search_filters = {FOCUS_FILTER_INFLUENCE}
 		x = 25
 		y = 42
 
+
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
 
 	completion_reward = {
 	add_ideas = guerilla_warfare
@@ -9408,6 +9536,14 @@ search_filters = {FOCUS_FILTER_INFLUENCE}
 
 		search_filters = {FOCUS_FILTER_ANNEXATION}
 		search_filters = {FOCUS_FILTER_FOREIGN_POLICY}	
+
+		bypass = {
+			NOT = { country_exists = GRE }
+			NOT = { country_exists = BUL }
+			NOT = { country_exists = CYP }
+			NOT = { country_exists = ENG }
+			NOT = { country_exists = USA }
+		}
 
         completion_reward = {
 		create_wargoal = {
