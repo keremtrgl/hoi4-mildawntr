@@ -267,9 +267,12 @@ TUR_tmsf_overshooting_signs = {
      selectable_mission = no           
      days_mission_timeout = 25   
          days_re_enable = 450                
-     timeout_effect = {                      
+     timeout_effect = {
+			if = { # the condition can be met without the mission closing by itself
+				limit = { NOT = { check_variable = { bddk_level > 6 } } }                      
 add_timed_idea = { idea = TMSF_overshooting days = 730 }
-     }
+			}
+		}
    }
 
 

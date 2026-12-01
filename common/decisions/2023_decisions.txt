@@ -336,10 +336,13 @@ nuclear_energy_generation_modifier = -0.25
           selectable_mission = no           
           days_mission_timeout = 50   
     		days_re_enable = 250                
-          timeout_effect = {                      
+          timeout_effect = {
+			if = { # the condition can be met without the mission closing by itself
+				limit = { NOT = { check_variable = { TUR_eco_acceptance > 45 } } }                      
 add_timed_idea = { idea = green_strikes_in_turkey  days = 175 }
 set_global_flag = TUR_IN_GREEN_STRIKE_RECOVERY
-          }
+			}
+		}
         }
 
 

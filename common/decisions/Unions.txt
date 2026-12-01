@@ -1150,7 +1150,9 @@ custom_modifier_tooltip = AD_025
           days_mission_timeout = 75   
     		days_re_enable = 15 
 
-          timeout_effect = {                      
+          timeout_effect = {
+			if = { # the condition can be met without the mission closing by itself
+				limit = { NOT = { check_variable = { TUR_union_acceptance > 45 } } }                      
                subtract_from_variable = { TUR_union_political_level = -1 }
 	          set_variable = { TUR_union_acceptance = 55 }
 
@@ -1158,8 +1160,9 @@ custom_modifier_tooltip = AD_025
 				add_popularity = {
 					ideology = communism
 					popularity = 0.05
-				}	
-          }
+				}
+			}
+		}
         }
 
 ###########################  Emergency Control Panel Check  ###########################
@@ -1841,6 +1844,22 @@ set_global_flag = TUR_IN_STRIKE_RECOVERY
 			log = "[GetDateText]: [Root.GetName]: Decision TUR_collective_bargaining"
 			custom_effect_tooltip = TUR_collective_bargaining_tt
 			set_country_flag = { flag = TUR_strike_deal_signed days = 3 }
+			# the game does not complete these warnings by itself when the flag is set, so call them off here
+			if = { limit = { has_active_mission = TUR_strikes_1 } remove_mission = TUR_strikes_1 }
+			if = { limit = { has_active_mission = TUR_strikes_2 } remove_mission = TUR_strikes_2 }
+			if = { limit = { has_active_mission = TUR_strikes_3 } remove_mission = TUR_strikes_3 }
+			if = { limit = { has_active_mission = TUR_strikes_4 } remove_mission = TUR_strikes_4 }
+			if = { limit = { has_active_mission = TUR_strikes_5 } remove_mission = TUR_strikes_5 }
+			if = { limit = { has_active_mission = TUR_strikes_1_ALV_2 } remove_mission = TUR_strikes_1_ALV_2 }
+			if = { limit = { has_active_mission = TUR_strikes_2_ALV_2 } remove_mission = TUR_strikes_2_ALV_2 }
+			if = { limit = { has_active_mission = TUR_strikes_3_ALV_2 } remove_mission = TUR_strikes_3_ALV_2 }
+			if = { limit = { has_active_mission = TUR_strikes_4_ALV_2 } remove_mission = TUR_strikes_4_ALV_2 }
+			if = { limit = { has_active_mission = TUR_strikes_5_ALV_2 } remove_mission = TUR_strikes_5_ALV_2 }
+			if = { limit = { has_active_mission = TUR_strikes_1_ALV_3 } remove_mission = TUR_strikes_1_ALV_3 }
+			if = { limit = { has_active_mission = TUR_strikes_2_ALV_3 } remove_mission = TUR_strikes_2_ALV_3 }
+			if = { limit = { has_active_mission = TUR_strikes_3_ALV_3 } remove_mission = TUR_strikes_3_ALV_3 }
+			if = { limit = { has_active_mission = TUR_strikes_4_ALV_3 } remove_mission = TUR_strikes_4_ALV_3 }
+			if = { limit = { has_active_mission = TUR_strikes_5_ALV_3 } remove_mission = TUR_strikes_5_ALV_3 }
 			if = { limit = { has_idea = strikes_in_turkey } remove_ideas = strikes_in_turkey }
 			if = { limit = { has_idea = strikes_in_turkey_2 } remove_ideas = strikes_in_turkey_2 }
 			if = { limit = { has_idea = strikes_in_turkey_3 } remove_ideas = strikes_in_turkey_3 }

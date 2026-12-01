@@ -186,6 +186,16 @@ Ayrıntılı değişiklik notları Steam'deki **Change Notes** sekmesinde (açı
     yalnızca siyasi güç/istikrar veren odaklardan konusu belli olanlar seçildi; siyasi olanlar olduğu gibi kaldı.
   - `TUR_focus_l_english.yml`: artık olmayan odakların 758 boş açıklaması silindi.
   - Oyunda test (9 Kasım): kurtarma kararı ve Atatürk kilidi çalışıyor; askerî kilit yalnızca kodda incelendi.
+- **2.0.3-TUR.14** (1 Aralık 2026), kriz ve denge güncellemesi (ayrıntı: `tools/workshop/changes_2.0.3-TUR.14.txt`):
+  - 2001 krizi 38 odakta tek zincire bağlandı, Krizden Çıkış Programı kararı; takılan IMF reformu ve TMSF çöküşü.
+  - Toplu Sözleşme Masası: 15 grev uyarısını `remove_mission` ile kapatır. `available` koşulu sağlanmış görev
+    kendiliğinden tamamlanmıyor; `timeout_effect` aynı koşulu `limit` içinde yine yoklamalı (oyunda bulundu).
+  - Deprem tek puan + DASK, turizm ortalaması, PKK ateşkeste yıpratma, sınır ötesi operasyon zarı, DSP/CHP.
+  - 213 odak 35 gün, 495 odağa filtre, 34 savaş odağına atlama, 52 olay yumuşatıldı, 99 ruh ve 5 olay açıklaması.
+  - Panellerdeki 55 sabit İngilizce metin `TUR_gui_*` anahtarlarına taşındı; deprem ve ordu panelindeki çakışma giderildi.
+  - Oyunda test (1 Aralık, HOI4 1.20.1 + MD 2.0.3, yaklaşık 100 gün): 2001 zinciri 16/16, deprem seviyeleri 7/7, 23 odak
+    ağacı, grev kapatma, PKK operasyonu, turizm kampanyası çalışıyor; moddan error.log hatası yok. Uzun oyun, 2023
+    olayları ve savaş odağı atlaması yalnızca kodda incelendi.
 
 ## Kalıcı dersler (tekrar düşme!)
 
