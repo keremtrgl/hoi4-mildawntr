@@ -1268,7 +1268,7 @@ TUR_strikes_1 = {
      icon = GFX_decision_generic_civil_support	  
      allowed = { tag = TUR }                 
      available = {   
-           has_global_flag = Inevitable   
+           custom_trigger_tooltip = { tooltip = TUR_strike_deal_trigger_tt has_country_flag = TUR_strike_deal_signed }   
      }
      activation = {  
    check_variable = { var = TUR_union_political_level value = 0 compare = greater_than } 
@@ -1298,7 +1298,7 @@ set_global_flag = TUR_IN_STRIKE_RECOVERY
           icon = GFX_decision_generic_civil_support	  
           allowed = { tag = TUR }                 
           available = {  
-            has_global_flag = Inevitable                            
+            custom_trigger_tooltip = { tooltip = TUR_strike_deal_trigger_tt has_country_flag = TUR_strike_deal_signed }                            
           }
           activation = { 
    check_variable = { var = TUR_union_political_level value = 0 compare = greater_than } 
@@ -1331,7 +1331,7 @@ set_global_flag = TUR_IN_STRIKE_RECOVERY
           icon = GFX_decision_generic_civil_support	 
           allowed = { tag = TUR }                 
           available = {   
-            has_global_flag = Inevitable                            
+            custom_trigger_tooltip = { tooltip = TUR_strike_deal_trigger_tt has_country_flag = TUR_strike_deal_signed }                            
           }
           activation = {
    check_variable = { var = TUR_union_political_level value = 0 compare = greater_than } 
@@ -1363,7 +1363,7 @@ set_global_flag = TUR_IN_STRIKE_RECOVERY
           icon = GFX_decision_generic_civil_support	 
           allowed = { tag = TUR }                 
           available = {   
-            has_global_flag = Inevitable                            
+            custom_trigger_tooltip = { tooltip = TUR_strike_deal_trigger_tt has_country_flag = TUR_strike_deal_signed }                            
           }
           activation = {  
    check_variable = { var = TUR_union_political_level value = 0 compare = greater_than } 
@@ -1394,7 +1394,7 @@ set_global_flag = TUR_IN_STRIKE_RECOVERY
           icon = GFX_decision_generic_civil_support	 
           allowed = { tag = TUR }                 
           available = {   
-            has_global_flag = Inevitable                            
+            custom_trigger_tooltip = { tooltip = TUR_strike_deal_trigger_tt has_country_flag = TUR_strike_deal_signed }                            
           }
           activation = {  
    check_variable = { var = TUR_union_political_level value = 0 compare = greater_than } 
@@ -1472,7 +1472,7 @@ TUR_strikes_1_ALV_2 = {
      icon = GFX_decision_generic_civil_support	  
      allowed = { tag = TUR }                 
      available = {   
-           has_global_flag = Inevitable   
+           custom_trigger_tooltip = { tooltip = TUR_strike_deal_trigger_tt has_country_flag = TUR_strike_deal_signed }   
      }
      activation = {   
   check_variable = { var = TUR_union_political_level value = 1 compare = greater_than } 
@@ -1502,7 +1502,7 @@ set_global_flag = TUR_IN_STRIKE_RECOVERY
           icon = GFX_decision_generic_civil_support	  
           allowed = { tag = TUR }                 
           available = {  
-            has_global_flag = Inevitable                            
+            custom_trigger_tooltip = { tooltip = TUR_strike_deal_trigger_tt has_country_flag = TUR_strike_deal_signed }                            
           }
           activation = { 
   check_variable = { var = TUR_union_political_level value = 1 compare = greater_than } 
@@ -1535,7 +1535,7 @@ set_global_flag = TUR_IN_STRIKE_RECOVERY
           icon = GFX_decision_generic_civil_support	 
           allowed = { tag = TUR }                 
           available = {   
-            has_global_flag = Inevitable                            
+            custom_trigger_tooltip = { tooltip = TUR_strike_deal_trigger_tt has_country_flag = TUR_strike_deal_signed }                            
           }
           activation = {  
   check_variable = { var = TUR_union_political_level value = 1 compare = greater_than } 
@@ -1567,7 +1567,7 @@ set_global_flag = TUR_IN_STRIKE_RECOVERY
           icon = GFX_decision_generic_civil_support	 
           allowed = { tag = TUR }                 
           available = {   
-            has_global_flag = Inevitable                            
+            custom_trigger_tooltip = { tooltip = TUR_strike_deal_trigger_tt has_country_flag = TUR_strike_deal_signed }                            
           }
           activation = {  
   check_variable = { var = TUR_union_political_level value = 1 compare = greater_than } 
@@ -1598,7 +1598,7 @@ set_global_flag = TUR_IN_STRIKE_RECOVERY
           icon = GFX_decision_generic_civil_support	 
           allowed = { tag = TUR }                 
           available = {   
-            has_global_flag = Inevitable                            
+            custom_trigger_tooltip = { tooltip = TUR_strike_deal_trigger_tt has_country_flag = TUR_strike_deal_signed }                            
           }
           activation = {  
   check_variable = { var = TUR_union_political_level value = 1 compare = greater_than } 
@@ -1655,7 +1655,7 @@ TUR_strikes_1_ALV_3 = {
      icon = GFX_decision_generic_civil_support	  
      allowed = { tag = TUR }                 
      available = {   
-           has_global_flag = Inevitable   
+           custom_trigger_tooltip = { tooltip = TUR_strike_deal_trigger_tt has_country_flag = TUR_strike_deal_signed }   
      }
      activation = {   
  check_variable = { var = TUR_union_political_level value = 2 compare = greater_than } 
@@ -1685,7 +1685,7 @@ set_global_flag = TUR_IN_STRIKE_RECOVERY
           icon = GFX_decision_generic_civil_support	  
           allowed = { tag = TUR }                 
           available = {  
-            has_global_flag = Inevitable                            
+            custom_trigger_tooltip = { tooltip = TUR_strike_deal_trigger_tt has_country_flag = TUR_strike_deal_signed }                            
           }
           activation = { 
  check_variable = { var = TUR_union_political_level value = 2 compare = greater_than } 
@@ -1718,7 +1718,7 @@ set_global_flag = TUR_IN_STRIKE_RECOVERY
           icon = GFX_decision_generic_civil_support	 
           allowed = { tag = TUR }                 
           available = {   
-            has_global_flag = Inevitable                            
+            custom_trigger_tooltip = { tooltip = TUR_strike_deal_trigger_tt has_country_flag = TUR_strike_deal_signed }                            
           }
           activation = {  
  check_variable = { var = TUR_union_political_level value = 2 compare = greater_than } 
@@ -1750,7 +1750,7 @@ set_global_flag = TUR_IN_STRIKE_RECOVERY
           icon = GFX_decision_generic_civil_support	 
           allowed = { tag = TUR }                 
           available = {   
-            has_global_flag = Inevitable                            
+            custom_trigger_tooltip = { tooltip = TUR_strike_deal_trigger_tt has_country_flag = TUR_strike_deal_signed }                            
           }
           activation = {  
  check_variable = { var = TUR_union_political_level value = 2 compare = greater_than } 
@@ -1781,7 +1781,7 @@ set_global_flag = TUR_IN_STRIKE_RECOVERY
           icon = GFX_decision_generic_civil_support	 
           allowed = { tag = TUR }                 
           available = {   
-            has_global_flag = Inevitable                            
+            custom_trigger_tooltip = { tooltip = TUR_strike_deal_trigger_tt has_country_flag = TUR_strike_deal_signed }                            
           }
           activation = {  
  check_variable = { var = TUR_union_political_level value = 2 compare = greater_than } 
@@ -1807,4 +1807,54 @@ add_timed_idea = { idea = strikes_in_turkey_3  days = 125 }
 set_global_flag = TUR_IN_STRIKE_RECOVERY
           }
         }
+	# The strike warnings used to be unavoidable (their "available" needed a flag nothing sets). Signing a
+	# deal now completes every open warning, ends a running strike and starts the usual strike-free spell.
+	TUR_collective_bargaining = {
+		icon = GFX_decision_eng_trade_unions_support
+
+		visible = {
+			original_tag = TUR
+			OR = {
+				has_active_mission = TUR_strikes_1
+				has_active_mission = TUR_strikes_2
+				has_active_mission = TUR_strikes_3
+				has_active_mission = TUR_strikes_4
+				has_active_mission = TUR_strikes_5
+				has_active_mission = TUR_strikes_1_ALV_2
+				has_active_mission = TUR_strikes_2_ALV_2
+				has_active_mission = TUR_strikes_3_ALV_2
+				has_active_mission = TUR_strikes_4_ALV_2
+				has_active_mission = TUR_strikes_5_ALV_2
+				has_active_mission = TUR_strikes_1_ALV_3
+				has_active_mission = TUR_strikes_2_ALV_3
+				has_active_mission = TUR_strikes_3_ALV_3
+				has_active_mission = TUR_strikes_4_ALV_3
+				has_active_mission = TUR_strikes_5_ALV_3
+				has_idea = strikes_in_turkey
+				has_idea = strikes_in_turkey_2
+				has_idea = strikes_in_turkey_3
+			}
+		}
+
+		cost = 50
+		days_re_enable = 60
+
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision TUR_collective_bargaining"
+			custom_effect_tooltip = TUR_collective_bargaining_tt
+			set_country_flag = { flag = TUR_strike_deal_signed days = 3 }
+			if = { limit = { has_idea = strikes_in_turkey } remove_ideas = strikes_in_turkey }
+			if = { limit = { has_idea = strikes_in_turkey_2 } remove_ideas = strikes_in_turkey_2 }
+			if = { limit = { has_idea = strikes_in_turkey_3 } remove_ideas = strikes_in_turkey_3 }
+			set_global_flag = TUR_IN_STRIKE_RECOVERY
+			custom_effect_tooltip = UNION_INCREASE_5
+			subtract_from_variable = { TUR_union_acceptance = -5 }
+			subtract_from_variable = { treasury = 8.0 }
+			custom_effect_tooltip = 8_billion_expense_tt
+		}
+
+		ai_will_do = {
+			base = 20
+		}
+	}
 }
