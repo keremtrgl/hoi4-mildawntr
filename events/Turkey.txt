@@ -6674,7 +6674,7 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		name = Turkey.211.a
 		ai_chance = { factor = 1}
 
-    add_stability = -0.05
+    add_stability = -0.03
 	add_political_power = 25
 				add_popularity = {
 					ideology = ROOT
@@ -7134,7 +7134,7 @@ country_event = {
 		name = Turkey.223.a
 		ai_chance = { factor = 1}
 
-	        add_political_power = -50
+	        add_political_power = -25
     }
 }
 
@@ -7171,8 +7171,8 @@ country_event = {
 		name = Turkey.224.a
 		ai_chance = { factor = 1}
 
-	        add_political_power = -75
-			add_stability = -0.05
+	        add_political_power = -40
+			add_stability = -0.03
 
 }   }
 
@@ -8905,7 +8905,7 @@ country_event = {
 		ai_chance = { factor = 1 }
 
 		set_global_flag = TUR_SPACE_PROGRAM
-		add_political_power = -75
+		add_political_power = -40
 	}
 }
 
@@ -9192,8 +9192,8 @@ country_event = {
 		name = Turkey.282.a
 		ai_chance = { factor = 1}
 
-    add_political_power = -75
-	add_stability = -0.05
+    add_political_power = -40
+	add_stability = -0.03
 	add_war_support = 0.01
 					reverse_add_opinion_modifier = { target = CHI modifier = drama }
 } }
@@ -10525,7 +10525,7 @@ country_event = {
 		name = Turkey.320.a
 		ai_chance = { factor = 1}
 
-       add_political_power = -50
+       add_political_power = -25
     custom_effect_tooltip = TUR_CHP_decrease
 			hidden_effect = {
 				add_to_variable = { party_pop_array^3 = -0.01}
@@ -10721,7 +10721,7 @@ country_event = {
 		name = Turkey.326.a
 		ai_chance = { factor = 1}
 
-  add_political_power = -75
+  add_political_power = -40
 } }
 
 ##Event: Ali Babacan Twitch
@@ -11074,7 +11074,7 @@ country_event = {
 		name = Turkey.336.a
 		ai_chance = { factor = 1} 
 		add_stability = 0.1
-		add_political_power = -75
+		add_political_power = -40
 } }
 
 ##Event: Sedat Peker's Attacks On Government
@@ -11106,7 +11106,7 @@ country_event = {
 	option = {
 		name = Turkey.337.a
 		ai_chance = { factor = 1} 
-		add_stability = -0.03
+		add_stability = -0.02
     custom_effect_tooltip = TUR_AKP_fall
 			hidden_effect = {
 				add_to_variable = { party_pop_array^12 = -0.05 }
@@ -11885,8 +11885,8 @@ country_event = {
 		name = Turkey.361.a
 		ai_chance = { factor = 1}
 
-	add_stability = -0.03
-	add_political_power = -50
+	add_stability = -0.02
+	add_political_power = -25
 	}
 }
 
@@ -12693,7 +12693,7 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		name = Turkey.382.a
 		ai_chance = { factor = 1}
 
-    add_stability = -0.05
+    add_stability = -0.03
 	set_variable = { TUR_amount_lira_dollar = 9.6 }
 	set_variable = { TUR_lira_amount_against_euro = 11.18}
 	set_variable = { TUR_lira_amount_against_sterlin = 13.21 }
@@ -13000,8 +13000,8 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		name = Turkey.388.a
 		ai_chance = { factor = 1}
 
-     add_stability = -0.03
-	 add_political_power = -75
+     add_stability = -0.02
+	 add_political_power = -40
     custom_effect_tooltip = TUR_AKP_fall_small
 			hidden_effect = {
 				add_to_variable = { party_pop_array^12 = -0.02 }
@@ -13606,7 +13606,7 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		name = Turkey.404.a
 		ai_chance = { factor = 1}
 
-     add_stability = -0.05
+     add_stability = -0.03
 	set_variable = { TUR_amount_lira_dollar = 13.68 }
 	set_variable = { TUR_lira_amount_against_euro = 15.38 }
 	set_variable = { TUR_lira_amount_against_sterlin = 17.95 }
@@ -13646,7 +13646,7 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		name = Turkey.405.a
 		ai_chance = { factor = 1}
 
-     add_stability = -0.03
+     add_stability = -0.02
 			subtract_from_variable = { treasury = 5.0 }
 			custom_effect_tooltip = 5_billion_expense_tt
 	set_variable = { TUR_amount_lira_dollar = 16.42 }
@@ -15651,7 +15651,7 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		name = Turkey.455.a
 		ai_chance = { factor = 1}
 
-	add_political_power = -75
+	add_political_power = -40
     custom_effect_tooltip = TUR_AKP_fall_small
 			hidden_effect = {
 				add_to_variable = { party_pop_array^12 = -0.02 }
@@ -15853,7 +15853,7 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		name = Turkey.460.a
 		ai_chance = { factor = 1}
 
-		add_political_power = -75
+		add_political_power = -40
 }
   }
 
@@ -15890,7 +15890,7 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		name = Turkey.461.a
 		ai_chance = { factor = 1}
 
-		add_political_power = -50
+		add_political_power = -25
 		add_stability = 0.01
 }
   }
@@ -17424,7 +17424,7 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 				add_to_variable = { party_pop_array^12 = -0.02 }
 				recalculate_party = yes
 			}
-			add_stability = -0.05
+			add_stability = -0.03
   }  }
 
  
@@ -17460,7 +17460,7 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		name = Turkey.489.a
 		ai_chance = { factor = 1}
 
-        add_political_power = -50
+        add_political_power = -25
   }  }
 
  
@@ -17717,7 +17717,7 @@ country_event = {
 		name = Turkey.496.a
 		ai_chance = { factor = 1}
 
-       add_stability = -0.05
+       add_stability = -0.03
 		160 = {
 			damage_building = {
 				type = infrastructure
@@ -18237,7 +18237,7 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		name = Turkey.509.a
 		ai_chance = { factor = 1}
 
-			add_political_power = -75
+			add_political_power = -40
   }  }
 
  
@@ -18389,7 +18389,7 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		name = Turkey.514.a
 		ai_chance = { factor = 1}
 
-       add_political_power = -75
+       add_political_power = -40
   }  }
 
  
@@ -18954,8 +18954,8 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		name = Turkey.528.a
 		ai_chance = { factor = 1}
 
-       add_stability = -0.03
-	   add_political_power = -50
+       add_stability = -0.02
+	   add_political_power = -25
   }  }
 
  
@@ -19038,7 +19038,7 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		name = Turkey.530.a
 		ai_chance = { factor = 1}
 
-     add_political_power = -50
+     add_political_power = -25
 	set_variable = { TUR_amount_lira_dollar = 18.9 }
 	set_variable = { TUR_lira_amount_against_euro = 19.7 }
 	set_variable = { TUR_lira_amount_against_sterlin = 22.65 }
@@ -19078,8 +19078,8 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		name = Turkey.531.a
 		ai_chance = { factor = 1}
 
-     add_stability = -0.05
-     add_political_power = -50
+     add_stability = -0.03
+     add_political_power = -25
 			subtract_from_variable = { treasury = 25.0 }
 			custom_effect_tooltip = 25_billion_expense_tt
     custom_effect_tooltip = TUR_AKP_fall_small
@@ -19131,7 +19131,7 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		name = Turkey.532.a
 		ai_chance = { factor = 1}
 
-       add_political_power = -75
+       add_political_power = -40
     custom_effect_tooltip = TUR_AKP_fall_small
 			hidden_effect = {
 				add_to_variable = { party_pop_array^12 = -0.02 }
@@ -19220,7 +19220,7 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		name = Turkey.534.a
 		ai_chance = { factor = 1}
 
-add_stability = -0.03
+add_stability = -0.02
 			hidden_effect = {
 				add_to_variable = { party_pop_array^3 = 0.03 }
 				recalculate_party = yes
@@ -19550,7 +19550,7 @@ country_event = {
 		name = Turkey.542.a
 		ai_chance = { factor = 1}
 
-     add_political_power = -50
+     add_political_power = -25
   }  }
 
  
@@ -19586,7 +19586,7 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		name = Turkey.543.a
 		ai_chance = { factor = 1}
 
-       add_political_power = -75
+       add_political_power = -40
     custom_effect_tooltip = TUR_AKP_fall_small
 			hidden_effect = {
 				add_to_variable = { party_pop_array^12 = -0.02 }
@@ -19743,7 +19743,7 @@ country_event = {
 		name = Turkey.547.a
 		ai_chance = { factor = 1}
 
-   add_political_power = -75
+   add_political_power = -40
   }  }
 
  
@@ -20586,7 +20586,7 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		name = Turkey.565.a
 		ai_chance = { factor = 1}
 
-     add_stability = -0.05
+     add_stability = -0.03
 	set_variable = { TUR_amount_lira_dollar = 23.61  }
 	set_variable = { TUR_lira_amount_against_euro = 25.83 }
 	set_variable = { TUR_lira_amount_against_sterlin = 30.29 }
@@ -22111,7 +22111,7 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		name = Turkey.610.a
 		ai_chance = { factor = 1}
 
-     add_stability = -0.05
+     add_stability = -0.03
 	set_variable = { TUR_amount_lira_dollar = 25.24  }
 	set_variable = { TUR_lira_amount_against_euro = 27.53 }
 	set_variable = { TUR_lira_amount_against_sterlin = 32.09 }
@@ -22151,7 +22151,7 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		name = Turkey.611.a
 		ai_chance = { factor = 1}
 
-     add_political_power = -50
+     add_political_power = -25
 	set_variable = { TUR_amount_lira_dollar = 27.02  }
 	set_variable = { TUR_lira_amount_against_euro = 30.02 }
 	set_variable = { TUR_lira_amount_against_sterlin = 34.68 }
@@ -22192,7 +22192,7 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		name = Turkey.624.a
 		ai_chance = { factor = 1}
 
-     add_political_power = -50
+     add_political_power = -25
 	 add_stability = 0.05
 	set_variable = { TUR_amount_lira_dollar = 26.55  }
 	set_variable = { TUR_lira_amount_against_euro = 28.66 }
@@ -22233,7 +22233,7 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		name = Turkey.630.a
 		ai_chance = { factor = 1}
 
-     add_political_power = -50
+     add_political_power = -25
 	set_variable = { TUR_amount_lira_dollar = 27.49  }
 	set_variable = { TUR_lira_amount_against_euro = 29.44 }
 	set_variable = { TUR_lira_amount_against_sterlin = 34.08 }
@@ -22273,7 +22273,7 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		name = Turkey.631.a
 		ai_chance = { factor = 1}
 
-     add_political_power = -75
+     add_political_power = -40
 	 add_stability = 0.02
 	set_variable = { TUR_amount_lira_dollar = 28.51 }
 	set_variable = { TUR_lira_amount_against_euro = 30.46 }
@@ -22899,7 +22899,7 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		ai_chance = { factor = 1}
 
 	add_political_power = 50
-	add_stability = -0.03
+	add_stability = -0.02
 	}
 }
 
