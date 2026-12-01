@@ -1238,11 +1238,9 @@ increase_policing_budget = yes
 
 		search_filters = {FOCUS_FILTER_STABILITY}
 		search_filters = {FOCUS_FILTER_EXPENDITURE}	
-		search_filters = {FOCUS_FILTER_RESEARCH}
 		
 	completion_reward = {
 	   add_stability = 0.03
-	   add_research_slot = -1
 	  			subtract_from_variable = { treasury = 1.0 }
 			custom_effect_tooltip = 1_billion_expense_tt	
       }

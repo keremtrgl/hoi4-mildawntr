@@ -7136,10 +7136,7 @@ subtract_from_variable = { var = pkk_presence value = 5 }
 	search_filters = {FOCUS_FILTER_NAME}
 
 		completion_reward = {
-			swap_ideas = {
-			add_idea = betrayal_from_FETO3 
-			remove_idea = betrayal_from_FETO1
-			}
+			remove_ideas = betrayal_from_FETO1
 	} ai_will_do = { base = 8 } }
 	focus = {
 		id = TKF_arrest_the_terrorists
@@ -7269,8 +7266,8 @@ search_filters = {FOCUS_FILTER_POLITICAL}
 
 		completion_reward = {
 swap_ideas = {
-                add_idea = THKPC_cooperation
-                remove_idea = THKPC_cooperation_2
+                add_idea = THKPC_cooperation_2
+                remove_idea = THKPC_cooperation
 	} } ai_will_do = { base = 8 } }
 	focus = {
 		id = TKF_civilian_factors

@@ -2117,10 +2117,10 @@ subtract_from_variable = { var = pkk_presence value = 5 }
 	remove_unit_leader_role = { character = ilhan_tolu }
 	remove_unit_leader_role = { character = mustafa_ozsoy }
 	remove_advisor_role = { character = TUR_akin_ozturk slot = high_command }
-			swap_ideas = {
+			if = { limit = { has_idea = betrayal_from_FETO } swap_ideas = {
 			add_idea = betrayal_from_FETO1
 			remove_idea = betrayal_from_FETO
-			}
+			} }
 	} ai_will_do = { base = 8 } }
 	focus = {
 		id = OTT_ensure_mosque_loyalty
@@ -2164,10 +2164,10 @@ subtract_from_variable = { var = pkk_presence value = 5 }
 		search_filters = {FOCUS_FILTER_POLITICAL}
 		
 		completion_reward = {
-			swap_ideas = {
+			if = { limit = { has_idea = betrayal_from_FETO1 } swap_ideas = {
 			add_idea = betrayal_from_FETO3 
 			remove_idea = betrayal_from_FETO1
-			}
+			} }
 	} ai_will_do = { base = 8 } }
 	focus = {
 		id = OTT_announce_a_fetwa

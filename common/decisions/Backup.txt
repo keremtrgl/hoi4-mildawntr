@@ -50,8 +50,8 @@ TUR_ideological_division = {
 				}
 				remove_dynamic_modifier = { modifier = kemalist_schemers }
 				set_state_flag = neutral_state
-					    subtract_from_variable = { TUR_pop_KEM = 1 }
-	        	subtract_from_variable = { TUR_pop_ISL = -1 }
+					    owner = { subtract_from_variable = { TUR_pop_KEM = 1 } clamp_variable = { var = TUR_pop_KEM min = 0 max = 100 } }
+	        	owner = { subtract_from_variable = { TUR_pop_ISL = -1 } clamp_variable = { var = TUR_pop_ISL min = 0 max = 100 } }
 			}
 		}
 	}
@@ -104,8 +104,8 @@ TUR_ideological_division = {
 				add_dynamic_modifier = { modifier = kemalist_loyalties }
 				clr_state_flag = TUR_dometican_sway
 				clr_state_flag = neutral_state
-				    subtract_from_variable = { TUR_pop_KEM = -1 }
-	        	subtract_from_variable = { TUR_pop_ISL = 1 }
+				    owner = { subtract_from_variable = { TUR_pop_KEM = -1 } clamp_variable = { var = TUR_pop_KEM min = 0 max = 100 } }
+	        	owner = { subtract_from_variable = { TUR_pop_ISL = 1 } clamp_variable = { var = TUR_pop_ISL min = 0 max = 100 } }
 			}
 		}
 	}
@@ -162,8 +162,8 @@ TUR_ideological_division = {
 			}
 				remove_dynamic_modifier = { modifier = islamist_opposition }
 								set_state_flag = neutral_state
-			    subtract_from_variable = { TUR_pop_KEM = -1 }
-	        	subtract_from_variable = { TUR_pop_ISL = 1 }
+			    owner = { subtract_from_variable = { TUR_pop_KEM = -1 } clamp_variable = { var = TUR_pop_KEM min = 0 max = 100 } }
+	        	owner = { subtract_from_variable = { TUR_pop_ISL = 1 } clamp_variable = { var = TUR_pop_ISL min = 0 max = 100 } }
 			}
 		}
 	}
@@ -218,8 +218,8 @@ TUR_ideological_division = {
 				add_dynamic_modifier = { modifier = islamists_placated }
 				clr_state_flag = neutral_state
 				set_state_flag = TUR_dometican_sway
-			    subtract_from_variable = { TUR_pop_KEM = 1 }
-	        	subtract_from_variable = { TUR_pop_ISL = -1 }
+			    owner = { subtract_from_variable = { TUR_pop_KEM = 1 } clamp_variable = { var = TUR_pop_KEM min = 0 max = 100 } }
+	        	owner = { subtract_from_variable = { TUR_pop_ISL = -1 } clamp_variable = { var = TUR_pop_ISL min = 0 max = 100 } }
 			}
 		} 
 	}
@@ -357,8 +357,8 @@ TUR_ideological_division = {
 				}
 				add_dynamic_modifier = { modifier = islamists_placated }
 				remove_dynamic_modifier = { modifier = devout_islamists }
-				    subtract_from_variable = { TUR_pop_KEM = -1 }
-	        	subtract_from_variable = { TUR_pop_ISL = 1 }
+				    owner = { subtract_from_variable = { TUR_pop_KEM = -1 } clamp_variable = { var = TUR_pop_KEM min = 0 max = 100 } }
+	        	owner = { subtract_from_variable = { TUR_pop_ISL = 1 } clamp_variable = { var = TUR_pop_ISL min = 0 max = 100 } }
 			}
           }
      }
@@ -399,8 +399,8 @@ TUR_ideological_division = {
 
 				remove_dynamic_modifier = { modifier = islamists_placated }
 								set_state_flag = neutral_state
-				    subtract_from_variable = { TUR_pop_KEM = -1 }
-	        	subtract_from_variable = { TUR_pop_ISL = 1 }
+				    owner = { subtract_from_variable = { TUR_pop_KEM = -1 } clamp_variable = { var = TUR_pop_KEM min = 0 max = 100 } }
+	        	owner = { subtract_from_variable = { TUR_pop_ISL = 1 } clamp_variable = { var = TUR_pop_ISL min = 0 max = 100 } }
 			}
           }
      }
@@ -439,8 +439,8 @@ TUR_ideological_division = {
 				clr_state_flag = TUR_dometican_sway
 				clr_state_flag = neutral_state
 				add_dynamic_modifier = { modifier = kemalist_schemers }
-				    subtract_from_variable = { TUR_pop_KEM = -1 }
-	        	subtract_from_variable = { TUR_pop_ISL = 1 }
+				    owner = { subtract_from_variable = { TUR_pop_KEM = -1 } clamp_variable = { var = TUR_pop_KEM min = 0 max = 100 } }
+	        	owner = { subtract_from_variable = { TUR_pop_ISL = 1 } clamp_variable = { var = TUR_pop_ISL min = 0 max = 100 } }
 			}
           }
      }
@@ -487,8 +487,8 @@ TUR_ideological_division = {
 				}
 				remove_dynamic_modifier = { modifier = kemalist_loyalties }
 				set_state_flag = neutral_state
-				    subtract_from_variable = { TUR_pop_KEM = -1 }
-	        	subtract_from_variable = { TUR_pop_ISL = 1 }
+				    owner = { subtract_from_variable = { TUR_pop_KEM = -1 } clamp_variable = { var = TUR_pop_KEM min = 0 max = 100 } }
+	        	owner = { subtract_from_variable = { TUR_pop_ISL = 1 } clamp_variable = { var = TUR_pop_ISL min = 0 max = 100 } }
 			}
           }
      }
@@ -529,8 +529,8 @@ TUR_ideological_division = {
 				limit = { 
 					has_state_flag = neutral_state
 				}
-				    subtract_from_variable = { TUR_pop_KEM = 1 }
-	        	subtract_from_variable = { TUR_pop_ISL = -1 }
+				    owner = { subtract_from_variable = { TUR_pop_KEM = 1 } clamp_variable = { var = TUR_pop_KEM min = 0 max = 100 } }
+	        	owner = { subtract_from_variable = { TUR_pop_ISL = -1 } clamp_variable = { var = TUR_pop_ISL min = 0 max = 100 } }
 				set_state_flag = TUR_dometican_sway
 				clr_state_flag = neutral_state
 				add_dynamic_modifier = { modifier = islamist_opposition }
