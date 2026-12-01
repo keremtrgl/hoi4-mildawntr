@@ -256,7 +256,8 @@ TUR_tmsf_overshooting_signs = {
      icon = GFX_decision_bancru_collapse_button
      allowed = { tag = TUR }                 
      available = {   
-           has_global_flag = Inevitable   
+           # two TMSF interventions before the crash (bddk_level starts at 5) keep the banks standing
+           custom_trigger_tooltip = { tooltip = TUR_tmsf_enough_interventions_tt check_variable = { bddk_level > 6 } }   
      }
      activation = {  
            has_idea = turkish_2001_crisis
@@ -267,7 +268,7 @@ TUR_tmsf_overshooting_signs = {
      days_mission_timeout = 25   
          days_re_enable = 450                
      timeout_effect = {                      
-add_timed_idea = { idea = TMSF_overshooting days = 1460 }
+add_timed_idea = { idea = TMSF_overshooting days = 730 }
      }
    }
 

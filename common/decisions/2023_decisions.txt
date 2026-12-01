@@ -324,7 +324,7 @@ nuclear_energy_generation_modifier = -0.25
           icon = GFX_decision_generic_civil_support	  
           allowed = { tag = TUR }                 
           available = {   
-                has_global_flag = Inevitable   
+                custom_trigger_tooltip = { tooltip = TUR_green_strike_calmed_tt check_variable = { TUR_eco_acceptance > 45 } }   
           }
           activation = {   
                    NOT = {
