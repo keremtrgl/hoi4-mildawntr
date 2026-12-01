@@ -4,6 +4,8 @@
 # The release-state checks (upload folders, tags, logs) are left to the full run before an upload.
 
 root=$(git rev-parse --show-toplevel)
+# the git dir, not $root/.git: in a linked worktree .git is a file
+report="$(git rev-parse --absolute-git-dir)/release_check_last.txt"
 py=$(command -v python || command -v python3 || command -v py)
 if [ -z "$py" ]; then
 	echo "pre-commit: python not found, skipping release_check" >&2
@@ -11,17 +13,17 @@ if [ -z "$py" ]; then
 fi
 
 echo "pre-commit: running tools/release_check.py (files, loc, refs, balance, scope, pack)..."
-PYTHONIOENCODING=utf-8 "$py" "$root/tools/release_check.py" --only files,loc,refs,balance,scope,pack > "$root/.git/release_check_last.txt" 2>&1
+PYTHONIOENCODING=utf-8 "$py" "$root/tools/release_check.py" --only files,loc,refs,balance,scope,pack > "$report" 2>&1
 status=$?
-if grep -q "folder not found" "$root/.git/release_check_last.txt"; then
+if grep -q "folder not found" "$report"; then
 	# no game or Millennium Dawn on this machine: run what needs neither
 	echo "pre-commit: game files not found, running the offline checks"
-	PYTHONIOENCODING=utf-8 "$py" "$root/tools/release_check.py" --offline > "$root/.git/release_check_last.txt" 2>&1
+	PYTHONIOENCODING=utf-8 "$py" "$root/tools/release_check.py" --offline > "$report" 2>&1
 	status=$?
 fi
-grep -E "ERROR|error check" "$root/.git/release_check_last.txt"
+grep -E "ERROR|error check" "$report"
 if [ $status -ne 0 ]; then
-	echo "pre-commit: release_check found errors; commit blocked. Full report: .git/release_check_last.txt" >&2
+	echo "pre-commit: release_check found errors; commit blocked. Full report: $report" >&2
 	exit 1
 fi
 exit 0
