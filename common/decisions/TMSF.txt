@@ -349,6 +349,7 @@ add_timed_idea = { idea = TMSF_normal days = 600 }
 				has_idea = reformss_for_2001_crisis
 				has_idea = economic_failing
 				has_idea = economic_failing_2
+				has_idea = turkish_IMF_reformation_2
 			}
 		}
 
@@ -359,6 +360,12 @@ add_timed_idea = { idea = TMSF_normal days = 600 }
 		remove_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision TUR_crisis_recovery_programme"
 			set_country_flag = TUR_crisis_recovery_used
+			# the failed IMF reform only ends by Turkey.230, which needs a one-month window in spring 2001
+			if = {
+				limit = { has_idea = turkish_IMF_reformation_2 }
+				remove_ideas = turkish_IMF_reformation_2
+				add_timed_idea = { idea = turkish_IMF_reformation_3 days = 275 }
+			}
 			if = {
 				limit = {
 					OR = {
