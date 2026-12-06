@@ -123,3 +123,31 @@ Hepsi tarihî sırayla ana sütundaki ilgili düğümün altına yan dal olarak;
 3. AKP: büyük projeler (en kolay, en görünür) ve Çözüm Süreci (PKK sistemine bağlı, oynanışı değiştirir).
 4. AKP: dış politika dalı, ardından iç siyaset ve savunma.
 5. Atatürk finali: Balkan Antantı / Sadabat / BM, Altı Okun Tamamlanması süper olayı.
+
+## 6. Ana ağaç: Kıbrıs, askerî dal ve kısa yollar (6 Aralık, kullanıcı bildirimi)
+
+**Sorun:** "Düşmanlarımıza Meydan Oku" sekmesi (demokratik olmayan her hükümete açık) Kıbrıs, Ege adaları ve Trakya
+savaşlarını 100 siyasi güç ve 210 günde veriyordu. Paylaşılan Kıbrıs/Ege odak dalı aynı savaşa 5 odakta (~260 gün),
+hazırlıklarıyla ulaşıyor, bu yüzden oyuncu dalı atlıyordu ve dal anlamsızlaşıyordu.
+
+**Yapıldı (yerel commit, yayınlanmadı):**
+- "Kıbrıs'ta Savaşı Yeniden Başlat" artık Kıbrıs dalında **Doğrudan** ya da **Dolaylı Müdahale** bitince açılıyor.
+  "Ege Adalarını Güvenceye Al" ve "Trakya'da Sınır Çatışması" ise Ege dalında **Dönüşü Olmayan Yol** bitince açılıyor.
+  Karar yine odak süresi harcamadan paralel ilerleyebilir, yani dalın yerini almıyor, onu hızlandırıyor.
+- Dalı olmayan dört ağaç (darbe `MD_TUR_COUP`, MHP `MD_TUR_MHPs`, askerî `MD_TUR_MIL`, TKP `MD_TUR_COM`) kararları eskisi gibi kullanır.
+- `tools/reach_scan.py`'ye C5 eklendi: odak dalıyla aynı hedefe savaş veren kararlar.
+
+**Kullanıcı kararı:** "Kürt Hareketlerini Yok Et" kararı Irak Kürdistanı'na (`KUR`) savaşı 100 siyasi güç / 210 günde
+veriyor; 9 ağaç aynı savaşa kendi odaklarıyla gidiyor. Tek bir paylaşılan dal yok, bu yüzden kapı koymak her ağaçta
+ayrı odak seçmeyi gerektirir. Seçenekler: (a) olduğu gibi kalsın, (b) yalnızca o 9 ağaçta kapatılsın, diğerlerinde kalsın,
+(c) 2004 PKK dönüşüne ya da PKK saldırganlığına bağlansın.
+
+**Ana ağacın askerî dalı (x≈5-17, ~22 odak):** boş değil ama ince. Ödüller çoğunlukla doktrin indirimi ve teknoloji bonusu.
+- Uyumsuzluk: "Akdeniz Tatbikatı" kara doktrini indirimi veriyor, deniz olmalı. (Küçük düzeltme.)
+- Öneriler (6-8 odak): ISAF / NATO Afganistan görevi (ordu tecrübesi, ABD ilişkisi), F-16 ve Leopard modernizasyonu
+  (teçhizat adlarıyla uyumlu), MİLGEM ve milli gemi zinciri (TUR.13 gemi adları), Profesyonel Ordu reformu
+  (askere alma yasası seçimi), 2016 sonrası Milli Savunma Üniversitesi (ordu sadakati, darbe riski).
+- Türk Birliği dalı (75 odak) dolu; ayrıca ele alınmadı.
+
+**Genel kural (bundan sonra):** bir karar, bir odak dalının sonucunu veriyorsa ya dala bağlanır (kapı) ya da dalın
+olmadığı ağaçlara sınırlanır. Her sürümden önce `reach_scan.py` C5 okunur.

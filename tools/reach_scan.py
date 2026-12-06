@@ -155,3 +155,19 @@ for cn, dn, db, p in decs:
         need |= has_ideas(blk)
     dead = [i for i in need if i not in givers and i in ideadef]
     if dead: print(f"  {cn}/{dn} needs {dead}")
+
+print("=" * 30, "C5: decisions that start a war a focus branch also builds up to (they can make the branch pointless)")
+WAR = re.compile(r"create_wargoal\s*=\s*\{[^{}]*target\s*=\s*(\w+)|declare_war_on\s*=\s*\{\s*target\s*=\s*(\w+)|annex_country\s*=\s*\{\s*target\s*=\s*(\w+)")
+SKIP = {"ROOT", "THIS", "FROM", "PREV", "TUR"}
+dec_war = collections.defaultdict(set)
+for cn, dn, db, p in decs:
+    for m in WAR.finditer(db):
+        tg = next(g for g in m.groups() if g)
+        if tg not in SKIP: dec_war[tg].add(f"{cn}/{dn}" + (" (gated on a focus)" if "has_completed_focus" in sub(db, "available") else ""))
+foc_war = collections.defaultdict(set)
+for tree, fid, fb in focus:
+    for m in WAR.finditer(fb):
+        tg = next(g for g in m.groups() if g)
+        if tg not in SKIP: foc_war[tg].add(tree)
+for tg in sorted(set(dec_war) & set(foc_war)):
+    print(f"  {tg}: decisions {sorted(dec_war[tg])} | focus trees {len(foc_war[tg])}")
