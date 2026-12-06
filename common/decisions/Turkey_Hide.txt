@@ -494,6 +494,12 @@ TUR_mafia_category = {
 		remove_effect = {
 		set_country_flag = ACTIVATE_THE_GENERAL_WAR_WITH_MAFIAS
 		set_global_flag = MAF_PASS_BILOT_1_DEF
+		if = {
+			limit = { has_variable = TUR_mafia_influence }
+			add_to_variable = { TUR_mafia_influence = -4 }
+			clamp_variable = { var = TUR_mafia_influence min = 0 max = 100 }
+			custom_effect_tooltip = TUR_mafia_decrease_4
+		}
         set_country_flag = TUR_mafia_war_start
 		swap_ideas = {
 		add_idea = mafias_level_2_D
@@ -530,6 +536,12 @@ TUR_mafia_category = {
 		}
 		remove_effect = {
 		set_global_flag = MAF_PASS_BILOT_2_DEF
+		if = {
+			limit = { has_variable = TUR_mafia_influence }
+			add_to_variable = { TUR_mafia_influence = -4 }
+			clamp_variable = { var = TUR_mafia_influence min = 0 max = 100 }
+			custom_effect_tooltip = TUR_mafia_decrease_4
+		}
 		swap_ideas = {
 		add_idea = mafias_level_3_D
 		remove_idea = mafias_level_2_D
@@ -565,6 +577,12 @@ TUR_mafia_category = {
 		}
 		remove_effect = {
 		set_global_flag = MAF_PASS_BILOT_3_DEF
+		if = {
+			limit = { has_variable = TUR_mafia_influence }
+			add_to_variable = { TUR_mafia_influence = -4 }
+			clamp_variable = { var = TUR_mafia_influence min = 0 max = 100 }
+			custom_effect_tooltip = TUR_mafia_decrease_4
+		}
 		swap_ideas = {
 		add_idea = mafias_level_4_D
 		remove_idea = mafias_level_3_D
@@ -717,9 +735,9 @@ TUR_mafia_category = {
 		remove_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision remove TUR_arrest_mafia_west"
 			set_country_flag = TUR_mafia_west_arrest
-			add_to_variable = { TUR_mafia_influence = -3 }
+			add_to_variable = { TUR_mafia_influence = -7 }
 			clamp_variable = { var = TUR_mafia_influence min = 0 max = 100 }
-			custom_effect_tooltip = TUR_mafia_decrease_3
+			custom_effect_tooltip = TUR_mafia_decrease_7
 		}
 
 		ai_will_do = {
@@ -762,9 +780,9 @@ TUR_mafia_category = {
 		remove_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision remove TUR_arrest_mafia_central"
 			set_country_flag = TUR_mafia_central_arrest
-			add_to_variable = { TUR_mafia_influence = -3 }
+			add_to_variable = { TUR_mafia_influence = -7 }
 			clamp_variable = { var = TUR_mafia_influence min = 0 max = 100 }
-			custom_effect_tooltip = TUR_mafia_decrease_3
+			custom_effect_tooltip = TUR_mafia_decrease_7
 		}
 
 		ai_will_do = {
@@ -807,9 +825,9 @@ TUR_mafia_category = {
 		remove_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision remove TUR_arrest_mafia_south"
 			set_country_flag = TUR_mafia_south_arrest
-			add_to_variable = { TUR_mafia_influence = -3 }
+			add_to_variable = { TUR_mafia_influence = -7 }
 			clamp_variable = { var = TUR_mafia_influence min = 0 max = 100 }
-			custom_effect_tooltip = TUR_mafia_decrease_3
+			custom_effect_tooltip = TUR_mafia_decrease_7
 		}
 
 		ai_will_do = {
@@ -853,9 +871,9 @@ TUR_mafia_category = {
 		remove_effect = {
 			log = "[GetDateText]: [Root.GetName]: Decision remove TUR_arrest_mafia_east"
 			set_country_flag = TUR_mafia_east_arrest
-			add_to_variable = { TUR_mafia_influence = -3 }
+			add_to_variable = { TUR_mafia_influence = -7 }
 			clamp_variable = { var = TUR_mafia_influence min = 0 max = 100 }
-			custom_effect_tooltip = TUR_mafia_decrease_3
+			custom_effect_tooltip = TUR_mafia_decrease_7
 		}
 
 		ai_will_do = {
