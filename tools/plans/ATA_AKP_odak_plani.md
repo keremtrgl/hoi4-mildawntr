@@ -1,5 +1,8 @@
 # Atatürk ve AKP ağaçları: genişletme planı
 
+> **Yerini aldı:** uygulanacak plan `tools/plans/2.0.3-TUR.20-plan.md` (6 Aralık 2026). Bu belge ilk taslak ve gerekçeler için tutuluyor.
+
+
 Yazıldı: 6 Aralık 2026. Kullanıcı isteği: Atatürk yolunu güçlendirmek ve çok daha ayrıntılı yapmak; ana ağaçtaki AKP
 dönemini içerikçe zenginleştirmek. Bu belge yalnızca plan; hiçbir şey eklenmedi. İlke: var olan sistemlere bağlan
 (Altı Ok sekmesi, meclis, PKK, deprem, turizm, BDDK, uzay, Türk Konseyi, belediye seçimleri), yeni panel kurma.
