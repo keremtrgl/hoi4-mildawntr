@@ -204,7 +204,8 @@ Ayrıntılı değişiklik notları Steam'deki **Change Notes** sekmesinde (açı
   - 15 Temmuz: `TUR_end_civil_war_name` (aylık) MTU ve KTU yoksa `ATU` kozmetik etiketini düşürür.
   - DYP/BBP/Mustazaf Der `_desc`: MD'nin Türkiye'ye özel açıklamaları başka partileri anlatıyordu.
   - Olaylarda ham `recognition.18.t`, `STATE_1246`: bizden değil, başka bir Türkçe çeviri modu MD dosyalarını eziyor.
-  - Bekleyen: ANAP'ın Batı bloğuna taşınması (LDP ile yuva değişimi) kullanıcı kararında.
+  - ANAP Tarafsız blokta kalıyor (6 Aralık, kullanıcı kararı). Taşımak LDP ile yuva değişimi ister: ~70 parti numarası,
+    35 iktidar tetikleyicisi, liderler, popülerlikler ve anarşi yolu; oyunda denenmeden riskli.
 
 ## Kalıcı dersler (tekrar düşme!)
 
