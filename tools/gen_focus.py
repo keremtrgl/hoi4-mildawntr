@@ -91,7 +91,8 @@ def known_sprites(root, extra_dirs=SPRITE_DIRS):
     names = set()
     for base in (os.path.join(root, 'interface'),) + tuple(extra_dirs):
         for path in glob.glob(os.path.join(base, '**', '*.gfx'), recursive=True):
-            names |= set(re.findall(r'name\s*=\s*"?(GFX_[\w-]+)', open(path, encoding='utf-8-sig', errors='replace').read()))
+            # Millennium Dawn names many focus icons without the GFX_ prefix (icon = industrial_complexes).
+            names |= set(re.findall(r'name\s*=\s*"?([\w-]+)', open(path, encoding='utf-8-sig', errors='replace').read()))
     return names
 
 

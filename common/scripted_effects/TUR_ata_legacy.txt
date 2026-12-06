@@ -1,0 +1,68 @@
+# The Father's Legacy (common/ideas/TUR_ata_legacy.txt).
+# ATA_update_legacy runs every month from on_monthly_TUR and from the principle focuses. On the Ataturk path, once
+# ATA_return_of_the_father has ended, it keeps exactly one stage of ATA_legacy_1-6: stage 1 with no principle, then
+# 2 / 3 / 4 / 5 for 1 / 2 / 3-4 / 5-6 principles, and 6 after ATA_six_arrows_complete. Off the path every stage goes.
+ATA_update_legacy = {
+	if = {
+		limit = {
+			has_country_flag = ATA_FOCUS_LOCATION
+			has_completed_focus = ATA_came_back
+			NOT = { has_idea = ATA_return_of_the_father }
+		}
+		set_temp_variable = { ATA_principles = 0 }
+		if = { limit = { has_completed_focus = ATA_nationalist_vision } add_to_temp_variable = { ATA_principles = 1 } }
+		if = { limit = { has_completed_focus = ATA_reformist_vision } add_to_temp_variable = { ATA_principles = 1 } }
+		if = { limit = { has_completed_focus = ATA_revolutionism } add_to_temp_variable = { ATA_principles = 1 } }
+		if = { limit = { has_completed_focus = ATA_rise_of_populism } add_to_temp_variable = { ATA_principles = 1 } }
+		if = { limit = { has_completed_focus = ATA_laicism } add_to_temp_variable = { ATA_principles = 1 } }
+		if = { limit = { has_completed_focus = ATA_republicanism } add_to_temp_variable = { ATA_principles = 1 } }
+		set_temp_variable = { ATA_legacy_stage = 1 }
+		if = { limit = { has_completed_focus = ATA_six_arrows_complete } set_temp_variable = { ATA_legacy_stage = 6 } }
+		else_if = { limit = { check_variable = { ATA_principles > 4 } } set_temp_variable = { ATA_legacy_stage = 5 } }
+		else_if = { limit = { check_variable = { ATA_principles > 2 } } set_temp_variable = { ATA_legacy_stage = 4 } }
+		else_if = { limit = { check_variable = { ATA_principles > 1 } } set_temp_variable = { ATA_legacy_stage = 3 } }
+		else_if = { limit = { check_variable = { ATA_principles > 0 } } set_temp_variable = { ATA_legacy_stage = 2 } }
+		if = {
+			limit = { check_variable = { ATA_legacy_stage = 1 } NOT = { has_idea = ATA_legacy_1 } }
+			ATA_remove_legacy = yes
+			add_ideas = ATA_legacy_1
+		}
+		if = {
+			limit = { check_variable = { ATA_legacy_stage = 2 } NOT = { has_idea = ATA_legacy_2 } }
+			ATA_remove_legacy = yes
+			add_ideas = ATA_legacy_2
+		}
+		if = {
+			limit = { check_variable = { ATA_legacy_stage = 3 } NOT = { has_idea = ATA_legacy_3 } }
+			ATA_remove_legacy = yes
+			add_ideas = ATA_legacy_3
+		}
+		if = {
+			limit = { check_variable = { ATA_legacy_stage = 4 } NOT = { has_idea = ATA_legacy_4 } }
+			ATA_remove_legacy = yes
+			add_ideas = ATA_legacy_4
+		}
+		if = {
+			limit = { check_variable = { ATA_legacy_stage = 5 } NOT = { has_idea = ATA_legacy_5 } }
+			ATA_remove_legacy = yes
+			add_ideas = ATA_legacy_5
+		}
+		if = {
+			limit = { check_variable = { ATA_legacy_stage = 6 } NOT = { has_idea = ATA_legacy_6 } }
+			ATA_remove_legacy = yes
+			add_ideas = ATA_legacy_6
+		}
+	}
+	else = {
+		ATA_remove_legacy = yes
+	}
+}
+
+ATA_remove_legacy = {
+	if = { limit = { has_idea = ATA_legacy_1 } remove_ideas = ATA_legacy_1 }
+	if = { limit = { has_idea = ATA_legacy_2 } remove_ideas = ATA_legacy_2 }
+	if = { limit = { has_idea = ATA_legacy_3 } remove_ideas = ATA_legacy_3 }
+	if = { limit = { has_idea = ATA_legacy_4 } remove_ideas = ATA_legacy_4 }
+	if = { limit = { has_idea = ATA_legacy_5 } remove_ideas = ATA_legacy_5 }
+	if = { limit = { has_idea = ATA_legacy_6 } remove_ideas = ATA_legacy_6 }
+}

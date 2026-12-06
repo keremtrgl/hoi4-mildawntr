@@ -1,0 +1,80 @@
+# The Father's Legacy: follows ATA_return_of_the_father when its three years end and grows with every principle
+# of the Six Arrows. ATA_update_legacy (common/scripted_effects/TUR_ata_legacy.txt) keeps exactly one stage.
+ideas = {
+	country = {
+		ATA_legacy_1 = {
+			picture = tur_legacy_of_ataturk
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.03
+				political_power_factor = 0.05
+			}
+		}
+		ATA_legacy_2 = {
+			picture = tur_legacy_of_ataturk
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				political_power_factor = 0.08
+				research_speed_factor = 0.03
+				production_speed_buildings_factor = 0.03
+			}
+		}
+		ATA_legacy_3 = {
+			picture = tur_legacy_of_ataturk
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.07
+				political_power_factor = 0.10
+				research_speed_factor = 0.05
+				production_speed_buildings_factor = 0.05
+				war_support_factor = 0.02
+			}
+		}
+		ATA_legacy_4 = {
+			picture = tur_legacy_of_ataturk
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.10
+				political_power_factor = 0.13
+				research_speed_factor = 0.06
+				production_speed_buildings_factor = 0.07
+				war_support_factor = 0.03
+			}
+		}
+		ATA_legacy_5 = {
+			picture = tur_legacy_of_ataturk
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.12
+				political_power_factor = 0.16
+				research_speed_factor = 0.08
+				production_speed_buildings_factor = 0.08
+				war_support_factor = 0.04
+			}
+		}
+		ATA_legacy_6 = {
+			picture = tur_legacy_of_ataturk
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.15
+				political_power_factor = 0.20
+				research_speed_factor = 0.10
+				production_speed_buildings_factor = 0.10
+				war_support_factor = 0.05
+			}
+		}
+	}
+}

@@ -1,0 +1,83 @@
+# TUR.20 P1.2: the Six Arrows. Statism gets its two state-industry focuses, and the six principles end in
+# "The Six Arrows Complete", which raises The Father's Legacy to stage 6 and fires super event 15.
+tree_file = "common/national_focus/MD_TUR_ATA.txt"
+marker = "TUR.20 Six Arrows"
+
+[[focus]]
+id = "ATA_statism_kit"
+x = 66
+y = 9
+cost = "medium"
+prerequisites = [["ATA_revolutionism"]]
+icon = "factory_planning"
+filters = ["FOCUS_FILTER_INDUSTRY"]
+reward = """
+add_political_power = 50
+capital_scope = {
+add_extra_state_shared_building_slots = 2
+add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+}
+"""
+ai = 10
+name_en = "Rebuild the State Enterprises"
+desc_en = "Statism is not a slogan but a balance sheet. The state will found the enterprises that private capital will not risk, run them for the nation and hand them a share of every lira they earn."
+name_tr = "KİT'leri Yeniden Kur"
+desc_tr = "Devletçilik bir slogan değil, bir bilançodur. Devlet, özel sermayenin göze almadığı işletmeleri kuracak, onları millet adına işletecek ve kazandıkları her liradan pay alacak."
+
+[[focus]]
+id = "ATA_statism_sumerbank"
+x = 66
+y = 10
+cost = "medium"
+prerequisites = [["ATA_statism_kit"]]
+icon = "coal_mining"
+filters = ["FOCUS_FILTER_INDUSTRY", "FOCUS_FILTER_RESEARCH"]
+reward = """
+capital_scope = {
+add_extra_state_shared_building_slots = 1
+add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_tech_bonus = {
+name = ATA_statism_sumerbank
+bonus = 0.5
+uses = 2
+category = CAT_industry
+}
+"""
+ai = 10
+name_en = "Sumerbank and Etibank"
+desc_en = "In the 1930s Sumerbank built the textile mills and Etibank opened the mines. Their names return: one for the looms of Anatolia, one for its chromium, boron and copper."
+name_tr = "Sümerbank ve Etibank"
+desc_tr = "1930'larda Sümerbank dokuma fabrikalarını kurdu, Etibank madenleri açtı. Bu iki isim geri dönüyor: biri Anadolu'nun tezgâhları, diğeri krom, bor ve bakırı için."
+
+[[focus]]
+id = "ATA_six_arrows_complete"
+x = 74
+y = 15
+cost = "large"
+prerequisites = [["ATA_republicanism"]]
+icon = "kemalarrows"
+filters = ["FOCUS_FILTER_STABILITY", "FOCUS_FILTER_TURKISH_KEMALISM"]
+available = """
+has_completed_focus = ATA_nationalist_vision
+has_completed_focus = ATA_reformist_vision
+has_completed_focus = ATA_revolutionism
+has_completed_focus = ATA_rise_of_populism
+has_completed_focus = ATA_laicism
+"""
+reward = """
+add_stability = 0.05
+add_political_power = 150
+custom_effect_tooltip = ATA_LEGACY_COMPLETE_TT
+hidden_effect = { ATA_update_legacy = yes }
+if = {
+limit = { NOT = { has_global_flag = BLOCKED_SOUNDS } }
+hidden_effect = { sound_effect = "superev_izmir_march" }
+}
+set_global_flag = FIRE_SUPEREVENT_15
+"""
+ai = 15
+name_en = "The Six Arrows Complete"
+desc_en = "Republicanism, nationalism, populism, statism, laicism and reformism: all six principles stand again. The Republic that Mustafa Kemal founded is whole, and it is ready for its second century."
+name_tr = "Altı Okun Tamamlanması"
+desc_tr = "Cumhuriyetçilik, milliyetçilik, halkçılık, devletçilik, laiklik ve inkılapçılık: altı ilkenin hepsi yeniden ayakta. Mustafa Kemal'in kurduğu Cumhuriyet bütünleşti ve ikinci yüzyılına hazır."

@@ -280,4 +280,23 @@ scripted_gui = {
 				clr_global_flag = FIRE_SUPEREVENT_14
 			}
 		} }
+
+	# TUR.20: The Six Arrows Complete (ATA_six_arrows_complete)
+	super_event_15_window = {
+		context_type = player_context
+
+		window_name = "super_event_15"
+
+		visible = {
+			is_ai = no
+			has_global_flag = FIRE_SUPEREVENT_15
+			NOT = { has_global_flag = BLOCKED_SUPER_EVENTS }
+		}
+
+		effects = {
+			super_event_15_close_button_click = {
+				clr_global_flag = FIRE_SUPEREVENT_15
+			}
+		}
+	}
 }
