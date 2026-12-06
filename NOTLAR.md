@@ -196,7 +196,7 @@ Ayrıntılı değişiklik notları Steam'deki **Change Notes** sekmesinde (açı
   - Oyunda test (1 Aralık, HOI4 1.20.1 + MD 2.0.3, yaklaşık 100 gün): 2001 zinciri 16/16, deprem seviyeleri 7/7, 23 odak
     ağacı, grev kapatma, PKK operasyonu, turizm kampanyası çalışıyor; moddan error.log hatası yok. Uzun oyun, 2023
     olayları ve savaş odağı atlaması yalnızca kodda incelendi.
-- **2.0.3-TUR.15** (taslak, yayınlanmadı), oyuncu geri bildirimleri:
+- **2.0.3-TUR.15** (6 Aralık 2026), oyuncu geri bildirimleri (ayrıntı: `tools/workshop/changes_2.0.3-TUR.15.txt`):
   - Kalıcı cezalar: `TUR_no_disasters_plan` deprem güvenliği >50 olunca `TUR_update_housing_level` içinde kalkar;
     `TUR_drug_problem` Türk Mafyası sekmesindeki `TUR_drug_enforcement_campaign` kararıyla. İkisini de yalnızca MD'nin
     Türkiye ağacı kaldırıyordu. Olaylardaki `TUR_unlocks_focus_for_us` ipucu olmayan bir odak vaat ediyordu.
@@ -264,7 +264,7 @@ Ayrıntılı değişiklik notları Steam'deki **Change Notes** sekmesinde (açı
 3. `descriptor.mod` ve gerekiyorsa `turkish_pack/descriptor.mod` içinde `version=` artırılır.
 4. Senkronizasyon (PowerShell):
    ```
-   robocopy "<repo>" "$mod\md_turkey_upload" /MIR /XD .git .github turkish_pack _archive .claude _workshop_gallery .vscode tools MD_source /XF .gitignore NOTLAR.md
+   robocopy "<repo>" "$mod\md_turkey_upload" /MIR /XD .git .github turkish_pack _archive .claude _workshop_gallery .vscode tools MD_source .pytest_cache /XF .gitignore NOTLAR.md
    robocopy "<repo>\turkish_pack" "$mod\md_turkey_tr" /MIR
    ```
    `/XD` ile hariç tutulan klasörler hedefte zaten varsa robocopy onları silmez. Elle silinir (`MD_source` gibi).
