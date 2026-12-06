@@ -84,6 +84,11 @@ country_event = { #2005 New Lira
 		name = TUR_flavor_event.4.a
 		log = "[GetDateText]: [This.GetName]: TUR_flavor_event.4.a executed"
 		add_stability = 0.05
+		# The 2005 redenomination is the lira's first step out of the crisis; trees that never reach their lira focus stayed at lira_1.
+		if = {
+			limit = { has_idea = lira_1 }
+			swap_ideas = { remove_idea = lira_1 add_idea = lira_2 }
+		}
 		set_temp_variable = { temp_opinion = 5 }
 		change_industrial_conglomerates_opinion = yes
 		ai_chance = { base = 5 }
