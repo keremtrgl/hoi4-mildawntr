@@ -1096,7 +1096,7 @@ TUR_counter_terrorism_mil = {
 		fire_only_once = yes
 
 		available = {
-			has_idea = pkk_terror_idea
+			OR = { has_idea = pkk_terror_idea has_idea = pkk_terror_idea_low }
 			has_idea = outposts_problem
 			num_of_civilian_factories_available_for_projects > 3
 			owns_state = 162
@@ -1107,7 +1107,7 @@ TUR_counter_terrorism_mil = {
 
 		visible = {
 			original_tag = TUR
-			has_idea = pkk_terror_idea
+			OR = { has_idea = pkk_terror_idea has_idea = pkk_terror_idea_low }
 			NOT = { has_idea = outposts_strenghtened_2 }
 			NOT = { has_idea = outposts_strenghtened_3 }
 			NOT = { has_idea = outposts_strenghtened_4 }
@@ -1148,7 +1148,7 @@ TUR_counter_terrorism_mil = {
 		fire_only_once = yes
 
 		available = {
-			has_idea = pkk_terror_idea
+			OR = { has_idea = pkk_terror_idea has_idea = pkk_terror_idea_low }
 			has_idea = outposts_problem
 			num_of_civilian_factories_available_for_projects > 2
 			owns_state = 162
@@ -1159,7 +1159,7 @@ TUR_counter_terrorism_mil = {
 
 		visible = {
 			original_tag = TUR
-			has_idea = pkk_terror_idea
+			OR = { has_idea = pkk_terror_idea has_idea = pkk_terror_idea_low }
 			has_idea = outposts_strenghtened_1
 			hidden_trigger = {
 				NOT = { has_country_flag = pkk_mil_less }
@@ -1201,7 +1201,7 @@ TUR_counter_terrorism_mil = {
 		fire_only_once = yes
 
 		available = {
-			has_idea = pkk_terror_idea
+			OR = { has_idea = pkk_terror_idea has_idea = pkk_terror_idea_low }
 			has_idea = outposts_problem
 			num_of_civilian_factories_available_for_projects > 2
 			owns_state = 162
@@ -1212,7 +1212,7 @@ TUR_counter_terrorism_mil = {
 
 		visible = {
 			original_tag = TUR
-			has_idea = pkk_terror_idea
+			OR = { has_idea = pkk_terror_idea has_idea = pkk_terror_idea_low }
 			has_idea = outposts_strenghtened_2
 			hidden_trigger = {
 				NOT = { has_country_flag = pkk_mil_less }
@@ -1254,7 +1254,7 @@ TUR_counter_terrorism_mil = {
 		fire_only_once = yes
 
 		available = {
-			has_idea = pkk_terror_idea
+			OR = { has_idea = pkk_terror_idea has_idea = pkk_terror_idea_low }
 			has_idea = outposts_problem
 			num_of_civilian_factories_available_for_projects > 3
 			owns_state = 162
@@ -1265,7 +1265,7 @@ TUR_counter_terrorism_mil = {
 
 		visible = {
 			original_tag = TUR
-			has_idea = pkk_terror_idea
+			OR = { has_idea = pkk_terror_idea has_idea = pkk_terror_idea_low }
 			has_idea = outposts_strenghtened_3
 			hidden_trigger = {
 				NOT = { has_country_flag = pkk_mil_less }
@@ -1307,7 +1307,7 @@ TUR_counter_terrorism_mil = {
 		fire_only_once = yes
 
 		available = {
-			has_idea = pkk_terror_idea
+			OR = { has_idea = pkk_terror_idea has_idea = pkk_terror_idea_low }
 			has_idea = outposts_problem
 			num_of_civilian_factories_available_for_projects > 3
 			owns_state = 162
@@ -1318,7 +1318,7 @@ TUR_counter_terrorism_mil = {
 
 		visible = {
 			original_tag = TUR
-			has_idea = pkk_terror_idea
+			OR = { has_idea = pkk_terror_idea has_idea = pkk_terror_idea_low }
 			has_idea = outposts_strenghtened_4
 			hidden_trigger = {
 				NOT = { has_country_flag = pkk_mil_less }
@@ -1360,7 +1360,7 @@ TUR_counter_terrorism_mil = {
 		fire_only_once = yes
 
 		available = {
-			has_idea = pkk_terror_idea
+			OR = { has_idea = pkk_terror_idea has_idea = pkk_terror_idea_low }
 			has_idea = outposts_problem
 			num_of_civilian_factories_available_for_projects > 4
 			owns_state = 162
@@ -1371,7 +1371,7 @@ TUR_counter_terrorism_mil = {
 
 		visible = {
 			original_tag = TUR
-			has_idea = pkk_terror_idea
+			OR = { has_idea = pkk_terror_idea has_idea = pkk_terror_idea_low }
 			has_idea = outposts_strenghtened_5
 			hidden_trigger = {
 				NOT = { has_country_flag = pkk_mil_less }
@@ -1414,7 +1414,7 @@ TUR_counter_terrorism_mil = {
 		fire_only_once = no
 
 		available = {
-			has_idea = pkk_terror_idea
+			OR = { has_idea = pkk_terror_idea has_idea = pkk_terror_idea_low }
 			num_of_civilian_factories_available_for_projects > 1
 			custom_trigger_tooltip = {
 				tooltip = stockpile_not_full
@@ -1428,7 +1428,7 @@ TUR_counter_terrorism_mil = {
 
 		visible = {
 			original_tag = TUR
-			has_idea = pkk_terror_idea
+			OR = { has_idea = pkk_terror_idea has_idea = pkk_terror_idea_low }
 			hidden_trigger = {
 				NOT = { has_country_flag = pkk_mil_less }
 			}
@@ -1484,7 +1484,7 @@ TUR_counter_terrorism_mil = {
 		fire_only_once = no
 
 		available = {
-			has_idea = pkk_terror_idea
+			OR = { has_idea = pkk_terror_idea has_idea = pkk_terror_idea_low }
 			NOT = { has_country_flag = doing_counter_terror_op_mil }
 			NOT = { has_idea = protest_thingy }
 			custom_trigger_tooltip = {
@@ -1499,7 +1499,7 @@ TUR_counter_terrorism_mil = {
 
 		visible = {
 			original_tag = TUR
-			has_idea = pkk_terror_idea
+			OR = { has_idea = pkk_terror_idea has_idea = pkk_terror_idea_low }
 			hidden_trigger = {
 				NOT = { has_country_flag = pkk_mil_less }
 			}
@@ -1584,7 +1584,7 @@ TUR_counter_terrorism_mil = {
 		fire_only_once = no
 
 		available = {
-			has_idea = pkk_terror_idea
+			OR = { has_idea = pkk_terror_idea has_idea = pkk_terror_idea_low }
 			NOT = { has_country_flag = doing_int_sec }
 			NOT = { has_country_flag = prepping_int }
 			owns_state = 162
@@ -1595,7 +1595,7 @@ TUR_counter_terrorism_mil = {
 
 		visible = {
 			original_tag = TUR
-			has_idea = pkk_terror_idea
+			OR = { has_idea = pkk_terror_idea has_idea = pkk_terror_idea_low }
 			NOT = { has_country_flag = the_good }
 			NOT = { has_country_flag = the_bad }
 			NOT = { has_country_flag = the_ugly }
@@ -1639,7 +1639,7 @@ TUR_counter_terrorism_mil = {
 		fire_only_once = no
 
 		available = {
-			has_idea = pkk_terror_idea
+			OR = { has_idea = pkk_terror_idea has_idea = pkk_terror_idea_low }
 			NOT = { has_country_flag = doing_int_sec }
 			NOT = { has_country_flag = prepping_int }
 			owns_state = 162
@@ -1650,7 +1650,7 @@ TUR_counter_terrorism_mil = {
 
 		visible = {
 			original_tag = TUR
-			has_idea = pkk_terror_idea
+			OR = { has_idea = pkk_terror_idea has_idea = pkk_terror_idea_low }
 			NOT = { has_country_flag = the_good }
 			NOT = { has_country_flag = the_bad }
 			NOT = { has_country_flag = the_ugly }
@@ -1694,7 +1694,7 @@ TUR_counter_terrorism_mil = {
 		fire_only_once = no
 
 		available = {
-			has_idea = pkk_terror_idea
+			OR = { has_idea = pkk_terror_idea has_idea = pkk_terror_idea_low }
 			NOT = { has_country_flag = doing_int_sec }
 			NOT = { has_country_flag = prepping_int }
 			owns_state = 162
@@ -1705,7 +1705,7 @@ TUR_counter_terrorism_mil = {
 
 		visible = {
 			original_tag = TUR
-			has_idea = pkk_terror_idea
+			OR = { has_idea = pkk_terror_idea has_idea = pkk_terror_idea_low }
 			NOT = { has_country_flag = the_good }
 			NOT = { has_country_flag = the_bad }
 			NOT = { has_country_flag = the_ugly }
@@ -1749,7 +1749,7 @@ TUR_counter_terrorism_mil = {
 		fire_only_once = no
 
 		available = {
-			has_idea = pkk_terror_idea
+			OR = { has_idea = pkk_terror_idea has_idea = pkk_terror_idea_low }
 			NOT = { has_country_flag = doing_counter_terror_op_mil }
 			NOT = { has_idea = protest_thingy }
 			NOT = { has_country_flag = doing_ext_sec }
@@ -1761,7 +1761,7 @@ TUR_counter_terrorism_mil = {
 
 		visible = {
 			original_tag = TUR
-			has_idea = pkk_terror_idea
+			OR = { has_idea = pkk_terror_idea has_idea = pkk_terror_idea_low }
 			OR = {
 				has_country_flag = the_good
 				has_country_flag = the_bad
@@ -1876,7 +1876,7 @@ TUR_counter_terrorism_mil = {
 		fire_only_once = no
 
 		available = {
-			has_idea = pkk_terror_idea
+			OR = { has_idea = pkk_terror_idea has_idea = pkk_terror_idea_low }
 			NOT = { has_country_flag = doing_ext_sec }
 			NOT = { has_country_flag = prepping_ext }
 			owns_state = 162
@@ -1887,7 +1887,7 @@ TUR_counter_terrorism_mil = {
 
 		visible = {
 			original_tag = TUR
-			has_idea = pkk_terror_idea
+			OR = { has_idea = pkk_terror_idea has_idea = pkk_terror_idea_low }
 			TUR = {
 				OR = {
 					NOT = { owns_state = 193 }
@@ -1938,7 +1938,7 @@ TUR_counter_terrorism_mil = {
 		fire_only_once = no
 
 		available = {
-			has_idea = pkk_terror_idea
+			OR = { has_idea = pkk_terror_idea has_idea = pkk_terror_idea_low }
 			NOT = { has_country_flag = doing_ext_sec }
 			NOT = { has_country_flag = prepping_ext }
 			owns_state = 162
@@ -1949,7 +1949,7 @@ TUR_counter_terrorism_mil = {
 
 		visible = {
 			original_tag = TUR
-			has_idea = pkk_terror_idea
+			OR = { has_idea = pkk_terror_idea has_idea = pkk_terror_idea_low }
 			TUR = {
 				OR = {
 					NOT = { owns_state = 193 }
@@ -2000,7 +2000,7 @@ TUR_counter_terrorism_mil = {
 		fire_only_once = no
 
 		available = {
-			has_idea = pkk_terror_idea
+			OR = { has_idea = pkk_terror_idea has_idea = pkk_terror_idea_low }
 			NOT = { has_country_flag = doing_ext_sec }
 			NOT = { has_country_flag = prepping_ext }
 			owns_state = 162
@@ -2011,7 +2011,7 @@ TUR_counter_terrorism_mil = {
 
 		visible = {
 			original_tag = TUR
-			has_idea = pkk_terror_idea
+			OR = { has_idea = pkk_terror_idea has_idea = pkk_terror_idea_low }
 			TUR = {
 				OR = {
 					NOT = { owns_state = 193 }
@@ -2062,7 +2062,7 @@ TUR_counter_terrorism_mil = {
 		fire_only_once = no
 
 		available = {
-			has_idea = pkk_terror_idea
+			OR = { has_idea = pkk_terror_idea has_idea = pkk_terror_idea_low }
 			NOT = { has_country_flag = doing_counter_terror_op_mil }
 			NOT = { has_idea = protest_thingy }
 			NOT = { has_country_flag = doing_ext_sec }
@@ -2074,7 +2074,7 @@ TUR_counter_terrorism_mil = {
 
 		visible = {
 			original_tag = TUR
-			has_idea = pkk_terror_idea
+			OR = { has_idea = pkk_terror_idea has_idea = pkk_terror_idea_low }
 			TUR = {
 				OR = {
 					NOT = { owns_state = 193 }
@@ -2209,7 +2209,7 @@ TUR_counter_terrorism_mil = {
 
 		visible = {
 			original_tag = TUR
-			has_idea = pkk_terror_idea
+			OR = { has_idea = pkk_terror_idea has_idea = pkk_terror_idea_low }
 			hidden_trigger = {
 				NOT = { has_country_flag = pkk_mil_less }
 			}
@@ -2236,7 +2236,7 @@ TUR_counter_terrorism_mil = {
 
 		visible = {
 			original_tag = TUR
-			has_idea = pkk_terror_idea
+			OR = { has_idea = pkk_terror_idea has_idea = pkk_terror_idea_low }
 			hidden_trigger = {
 				has_country_flag = pkk_mil_less
 			}
@@ -2264,7 +2264,7 @@ TUR_counter_terrorism_civ = {
 		fire_only_once = yes
 
 		available = {
-			has_idea = pkk_terror_idea
+			OR = { has_idea = pkk_terror_idea has_idea = pkk_terror_idea_low }
 			NOT = { has_country_flag = doing_counter_terror_op_civ }
 			has_idea = sympathetic_professors
 			owns_state = 162
@@ -2275,7 +2275,7 @@ TUR_counter_terrorism_civ = {
 
 		visible = {
 			original_tag = TUR
-			has_idea = pkk_terror_idea
+			OR = { has_idea = pkk_terror_idea has_idea = pkk_terror_idea_low }
 			NOT = { has_idea = sympathetic_professors_dealt_with }
 			hidden_trigger = {
 				NOT = { has_country_flag = pkk_civ_less }
@@ -2649,7 +2649,7 @@ TUR_counter_terrorism_civ = {
 
 		visible = {
 			original_tag = TUR
-			has_idea = pkk_terror_idea
+			OR = { has_idea = pkk_terror_idea has_idea = pkk_terror_idea_low }
 			hidden_trigger = {
 				NOT = { has_country_flag = pkk_civ_less }
 			}
@@ -2675,7 +2675,7 @@ TUR_counter_terrorism_civ = {
 
 		visible = {
 			original_tag = TUR
-			has_idea = pkk_terror_idea
+			OR = { has_idea = pkk_terror_idea has_idea = pkk_terror_idea_low }
 			hidden_trigger = {
 				has_country_flag = pkk_civ_less
 			}
