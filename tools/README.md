@@ -100,3 +100,8 @@ English localisation and the Turkish pack. Re-running `extract.py` renumbers the
 applied round are archived with their `groups.json` (`round1/` = 2.0.2-TUR.5, `round2/` = 2.0.3-TUR.6) before
 extracting the next round. After round 2 every focus in the trees has a description; the empty `_desc` keys
 `release_check.py` still counts belong to commented-out focuses or loc keys no focus uses.
+
+## `reach_scan.py`
+
+Before a release, `python tools/reach_scan.py` lists penalties players may not be able to remove and decisions hidden
+behind conditions that vanish first (the TUR.15 player reports). Read the output; it is a list to review, not a pass/fail check.
