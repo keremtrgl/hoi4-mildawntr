@@ -196,6 +196,15 @@ Ayrıntılı değişiklik notları Steam'deki **Change Notes** sekmesinde (açı
   - Oyunda test (1 Aralık, HOI4 1.20.1 + MD 2.0.3, yaklaşık 100 gün): 2001 zinciri 16/16, deprem seviyeleri 7/7, 23 odak
     ağacı, grev kapatma, PKK operasyonu, turizm kampanyası çalışıyor; moddan error.log hatası yok. Uzun oyun, 2023
     olayları ve savaş odağı atlaması yalnızca kodda incelendi.
+- **2.0.3-TUR.15** (taslak, yayınlanmadı), oyuncu geri bildirimleri:
+  - Kalıcı cezalar: `TUR_no_disasters_plan` deprem güvenliği >50 olunca `TUR_update_housing_level` içinde kalkar;
+    `TUR_drug_problem` Türk Mafyası sekmesindeki `TUR_drug_enforcement_campaign` kararıyla. İkisini de yalnızca MD'nin
+    Türkiye ağacı kaldırıyordu. Olaylardaki `TUR_unlocks_focus_for_us` ipucu olmayan bir odak vaat ediyordu.
+  - Kapanış olayları: `TUR_ending.1` (PKK, `TUR_remove_pkk` içinde bir kez), `TUR_ending.2` (mafya kararı).
+  - 15 Temmuz: `TUR_end_civil_war_name` (aylık) MTU ve KTU yoksa `ATU` kozmetik etiketini düşürür.
+  - DYP/BBP/Mustazaf Der `_desc`: MD'nin Türkiye'ye özel açıklamaları başka partileri anlatıyordu.
+  - Olaylarda ham `recognition.18.t`, `STATE_1246`: bizden değil, başka bir Türkçe çeviri modu MD dosyalarını eziyor.
+  - Bekleyen: ANAP'ın Batı bloğuna taşınması (LDP ile yuva değişimi) kullanıcı kararında.
 
 ## Kalıcı dersler (tekrar düşme!)
 
