@@ -1,0 +1,70 @@
+# Timers of the Ataturk story events (events/TUR_ata_story_events.txt).
+
+# Called by both events that open the path (TurkeyF.206, TurkeyAI.16).
+ATA_start_story = {
+	country_event = { id = ATA_story.1 days = 30 }
+	country_event = { id = ATA_story.2 days = 60 }
+	country_event = { id = ATA_story.5 days = 180 }
+}
+
+# Runs every month from on_monthly_TUR.
+ATA_story_monthly = {
+	if = {
+		limit = {
+			has_country_flag = ATA_FOCUS_LOCATION
+			date > 2023.10.28
+			date < 2023.12.1
+			NOT = { has_country_flag = ATA_centenary_done }
+		}
+		set_country_flag = ATA_centenary_done
+		country_event = ATA_story.9
+	}
+	if = {
+		limit = {
+			has_country_flag = ATA_FOCUS_LOCATION
+			has_country_flag = ATA_NO_PR_ALLOWED
+			date > 2012.1.1
+			NOT = { has_variable = ATA_successor }
+			NOT = { has_country_flag = ATA_successor_planned }
+			NOT = { has_country_flag = ATA_health_cooldown }
+		}
+		random = {
+			chance = 3
+			country_event = ATA_story.10
+		}
+	}
+}
+
+# The successor takes over as the CHP's leader; the power lock keeps him there (ATA_restore_power).
+ATA_hand_over = {
+	clr_country_flag = ATA_successor_planned
+	ATA_create_successor = yes
+	add_stability = -0.03
+	add_political_power = 100
+}
+
+ATA_create_successor = {
+	if = {
+		limit = { check_variable = { ATA_successor = 1 } }
+		create_country_leader = {
+			name = "Kemal Kılıçdaroğlu"
+			picture = "TUR_Kemal_Kilicdaroglu.dds"
+			ideology = socialism
+			traits = {
+				western_socialism
+				ATA_kemalist_heir
+			}
+		}
+	}
+	else = {
+		create_country_leader = {
+			name = "Ekrem İmamoğlu"
+			picture = "ekrem_imamoglu.dds"
+			ideology = socialism
+			traits = {
+				western_socialism
+				ATA_kemalist_heir
+			}
+		}
+	}
+}

@@ -1,0 +1,283 @@
+# TUR.20 P1.3: the Kemalist army branch, on the empty left side of the Ataturk tree (x 0-17, rows 1-6).
+# Army column: Harbiye, then Sakarya or the Great Offensive; Canakkale, then the mobilisation law.
+# Navy and air columns need the existing Blue Homeland and aircraft office focuses (available, so no long lines).
+# Spirits: common/ideas/TUR_ata_army.txt.
+tree_file = "common/national_focus/MD_TUR_ATA.txt"
+marker = "TUR.20 Kemalist army"
+
+[[focus]]
+id = "ATA_army_root"
+x = 10
+y = 1
+cost = "small"
+prerequisites = [["ATA_came_back"]]
+icon = "Generic_American_Soldier2"
+filters = ["FOCUS_FILTER_MANPOWER"]
+reward = """
+army_experience = 25
+add_stability = 0.02
+"""
+ai = 15
+name_en = "The Army Belongs to the Nation"
+desc_en = "The Turkish Armed Forces were born in the War of Independence as the army of the nation, not of a party or a general. Mustafa Kemal will remind every officer whom they serve."
+name_tr = "Ordu Milletindir"
+desc_tr = "Türk Silahlı Kuvvetleri Kurtuluş Savaşı'nda bir partinin ya da bir generalin değil, milletin ordusu olarak doğdu. Mustafa Kemal her subaya kime hizmet ettiğini hatırlatacak."
+
+[[focus]]
+id = "ATA_army_harbiye"
+x = 3
+y = 2
+cost = "small"
+prerequisites = [["ATA_army_root"]]
+icon = "czech_military_research_institute"
+filters = ["FOCUS_FILTER_MANPOWER"]
+reward = """
+add_ideas = ATA_harbiye
+add_doctrine_cost_reduction = {
+name = ATA_army_harbiye
+cost_reduction = 0.5
+uses = 1
+category = land_doctrine
+}
+"""
+ai = 12
+name_en = "Reform the War Academy"
+desc_en = "Mustafa Kemal graduated from the Harbiye in 1902 and from the staff college in 1905. The academy that made him will train officers for the wars of this century."
+name_tr = "Harbiye'yi Yeniden Düzenle"
+desc_tr = "Mustafa Kemal 1902'de Harbiye'den, 1905'te Erkân-ı Harbiye'den mezun oldu. Onu yetiştiren okul, bu yüzyılın savaşları için subay yetiştirecek."
+
+[[focus]]
+id = "ATA_army_sakarya"
+x = 1
+y = 3
+cost = "medium"
+prerequisites = [["ATA_army_harbiye"]]
+mutually_exclusive = ["ATA_army_great_offensive"]
+icon = "border_conflict_bunker"
+filters = ["FOCUS_FILTER_MANPOWER"]
+reward = """
+swap_ideas = { remove_idea = ATA_harbiye add_idea = ATA_sakarya_doctrine }
+add_doctrine_cost_reduction = {
+name = ATA_army_sakarya
+cost_reduction = 0.5
+uses = 1
+category = land_doctrine
+}
+"""
+ai = 10
+name_en = "The Sakarya Doctrine"
+desc_en = "There is no line of defence, there is a surface of defence, and that surface is the whole country. Not one inch is given up until it is soaked with the blood of its defenders."
+name_tr = "Sakarya Doktrini"
+desc_tr = "Hatt-ı müdafaa yoktur, sath-ı müdafaa vardır. O sath bütün vatandır. Vatanın her karış toprağı vatandaşın kanıyla ıslanmadıkça terk olunamaz."
+
+[[focus]]
+id = "ATA_army_great_offensive"
+x = 5
+y = 3
+cost = "medium"
+prerequisites = [["ATA_army_harbiye"]]
+mutually_exclusive = ["ATA_army_sakarya"]
+icon = "anti_war_with_big_gun"
+filters = ["FOCUS_FILTER_MANPOWER"]
+reward = """
+swap_ideas = { remove_idea = ATA_harbiye add_idea = ATA_great_offensive_doctrine }
+add_doctrine_cost_reduction = {
+name = ATA_army_great_offensive
+cost_reduction = 0.5
+uses = 1
+category = land_doctrine
+}
+"""
+ai = 10
+name_en = "The Great Offensive Doctrine"
+desc_en = "Armies, your first goal is the Mediterranean. Forward! In August 1922 a breakthrough at Dumlupinar ended the war in two weeks. Our army will fight the same way: concentrate, break through, pursue."
+name_tr = "Büyük Taarruz Doktrini"
+desc_tr = "Ordular, ilk hedefiniz Akdeniz'dir, ileri! Ağustos 1922'de Dumlupınar'daki yarma savaşı iki haftada bitirdi. Ordumuz da öyle savaşacak: yığ, yar, takip et."
+
+[[focus]]
+id = "ATA_army_canakkale"
+x = 8
+y = 2
+cost = "small"
+prerequisites = [["ATA_army_root"]]
+icon = "focus_generic_national_security"
+filters = ["FOCUS_FILTER_MANPOWER", "FOCUS_FILTER_WAR_SUPPORT"]
+reward = """
+add_ideas = ATA_canakkale_spirit
+"""
+ai = 10
+name_en = "The Spirit of Gallipoli"
+desc_en = "I do not order you to attack, I order you to die. At Gallipoli in 1915 a young lieutenant colonel held the line against the greatest navies of the world. That spirit still guards the straits."
+name_tr = "Çanakkale Ruhu"
+desc_tr = "Ben size taarruzu emretmiyorum, ölmeyi emrediyorum. 1915'te Çanakkale'de genç bir yarbay dünyanın en büyük donanmalarına karşı hattı tuttu. O ruh hâlâ boğazları bekliyor."
+
+[[focus]]
+id = "ATA_army_mobilisation"
+x = 8
+y = 3
+cost = "small"
+prerequisites = [["ATA_army_canakkale"]]
+icon = "Generic_Volunteer_Corps"
+filters = ["FOCUS_FILTER_MANPOWER"]
+reward = """
+swap_ideas = { remove_idea = ATA_canakkale_spirit add_idea = ATA_canakkale_spirit_2 }
+add_equipment_to_stockpile = { type = infantry_weapons_type amount = 2000 }
+"""
+ai = 8
+name_en = "The Mobilisation Law"
+desc_en = "Like the Tekalif-i Milliye orders of 1921, a new law will prepare every town to give men, weapons and supplies the day the nation calls."
+name_tr = "Seferberlik Yasası"
+desc_tr = "1921'in Tekâlif-i Milliye emirleri gibi yeni bir yasa, millet çağırdığı gün her kasabayı asker, silah ve erzak vermeye hazırlayacak."
+
+[[focus]]
+id = "ATA_navy_mavi_vatan"
+x = 12
+y = 2
+cost = "small"
+prerequisites = [["ATA_army_root"]]
+icon = "navy2"
+filters = ["FOCUS_FILTER_NAVY_XP"]
+available = """
+has_completed_focus = ATA_protect_the_mavi_turkiye
+"""
+reward = """
+navy_experience = 25
+add_doctrine_cost_reduction = {
+name = ATA_navy_mavi_vatan
+cost_reduction = 0.5
+uses = 1
+category = naval_doctrine
+}
+if = {
+limit = { 1244 = { is_controlled_by = ROOT } }
+1244 = {
+add_extra_state_shared_building_slots = 1
+add_building_construction = { type = dockyard level = 1 instant_build = yes }
+}
+}
+else = {
+random_owned_controlled_state = {
+limit = { is_coastal = yes }
+add_extra_state_shared_building_slots = 1
+add_building_construction = { type = dockyard level = 1 instant_build = yes }
+}
+}
+"""
+ai = 10
+name_en = "The Blue Homeland Navy"
+desc_en = "The Blue Homeland is defended at sea. A navy built for the Aegean, the Mediterranean and the Black Sea will give the doctrine its teeth."
+name_tr = "Mavi Vatan Donanması"
+desc_tr = "Mavi Vatan denizde savunulur. Ege, Akdeniz ve Karadeniz için kurulan bir donanma bu doktrine gücünü verecek."
+
+[[focus]]
+id = "ATA_navy_milgem"
+x = 12
+y = 3
+cost = "small"
+prerequisites = [["ATA_navy_mavi_vatan"]]
+icon = "expand_trade_fleet"
+filters = ["FOCUS_FILTER_NAVY_XP", "FOCUS_FILTER_RESEARCH"]
+reward = """
+add_tech_bonus = {
+name = ATA_navy_milgem
+bonus = 0.5
+uses = 2
+category = CAT_corvettes
+category = CAT_frigates
+}
+"""
+ai = 10
+name_en = "National Ship Corvettes"
+desc_en = "The MILGEM programme will design and build corvettes and frigates in Turkish yards, with Turkish engineers, for the Turkish navy."
+name_tr = "MİLGEM Korvetleri"
+desc_tr = "MİLGEM programı korvet ve fırkateynleri Türk tersanelerinde, Türk mühendislerle, Türk donanması için tasarlayıp inşa edecek."
+
+[[focus]]
+id = "ATA_navy_submarines"
+x = 13
+y = 4
+cost = "small"
+prerequisites = [["ATA_navy_milgem"]]
+icon = "carriers2"
+filters = ["FOCUS_FILTER_NAVY_XP", "FOCUS_FILTER_RESEARCH"]
+reward = """
+add_tech_bonus = {
+name = ATA_navy_submarines
+bonus = 0.5
+uses = 2
+category = CAT_submarines
+}
+"""
+ai = 8
+name_en = "Reis Class Submarines"
+desc_en = "The Reis class boats will carry Turkish names and Turkish systems. A strong submarine arm keeps any fleet out of our seas."
+name_tr = "Reis Sınıfı Denizaltılar"
+desc_tr = "Reis sınıfı denizaltılar Türk adları ve Türk sistemleri taşıyacak. Güçlü bir denizaltı filosu hiçbir donanmayı denizlerimize yaklaştırmaz."
+
+[[focus]]
+id = "ATA_air_hurkus"
+x = 16
+y = 2
+cost = "small"
+prerequisites = [["ATA_army_root"]]
+icon = "space_force"
+filters = ["FOCUS_FILTER_AIR_XP"]
+reward = """
+air_experience = 25
+add_doctrine_cost_reduction = {
+name = ATA_air_hurkus
+cost_reduction = 0.5
+uses = 1
+category = air_doctrine
+}
+"""
+ai = 10
+name_en = "The Vecihi Hurkus Flight School"
+desc_en = "The future is in the skies, Mustafa Kemal said. Vecihi Hurkus built the first Turkish aircraft in 1925; a school in his name will train a new generation of pilots."
+name_tr = "Vecihi Hürkuş Uçuş Okulu"
+desc_tr = "İstikbal göklerdedir, dedi Mustafa Kemal. Vecihi Hürkuş 1925'te ilk Türk uçağını yaptı; onun adını taşıyan bir okul yeni bir pilot kuşağı yetiştirecek."
+
+[[focus]]
+id = "ATA_air_kaan"
+x = 16
+y = 3
+cost = "medium"
+prerequisites = [["ATA_air_hurkus"]]
+icon = "weaponized_satellites"
+filters = ["FOCUS_FILTER_AIR_XP", "FOCUS_FILTER_RESEARCH"]
+available = """
+has_completed_focus = ATA_open_the_plane_search_office
+"""
+reward = """
+add_tech_bonus = {
+name = ATA_air_kaan
+bonus = 0.5
+uses = 2
+category = CAT_aircraft
+}
+"""
+ai = 10
+name_en = "The National Combat Aircraft"
+desc_en = "A fighter designed in Ankara and flown by Turkish pilots: the aircraft office will turn the research of the last years into a national combat aircraft."
+name_tr = "Milli Muharip Uçak"
+desc_tr = "Ankara'da tasarlanan ve Türk pilotların uçurduğu bir savaş uçağı: uçak araştırma ofisi son yılların çalışmasını milli bir muharip uçağa dönüştürecek."
+
+[[focus]]
+id = "ATA_army_finale"
+x = 8
+y = 6
+cost = "large"
+prerequisites = [["ATA_army_sakarya", "ATA_army_great_offensive"], ["ATA_navy_milgem"], ["ATA_air_kaan"]]
+icon = "focus_generic_military_dictatorship"
+filters = ["FOCUS_FILTER_MANPOWER", "FOCUS_FILTER_WAR_SUPPORT"]
+reward = """
+if = { limit = { has_idea = ATA_canakkale_spirit } remove_ideas = ATA_canakkale_spirit }
+if = { limit = { has_idea = ATA_canakkale_spirit_2 } remove_ideas = ATA_canakkale_spirit_2 }
+add_ideas = ATA_peace_army
+add_command_power = 25
+"""
+ai = 12
+name_en = "Peace at Home, Peace in the World"
+desc_en = "An army strong enough that no one dares to test it is the surest guarantee of peace. The armed forces of the Republic are ready: on land, at sea and in the air."
+name_tr = "Yurtta Sulh, Cihanda Sulh"
+desc_tr = "Kimsenin sınamaya cesaret edemeyeceği kadar güçlü bir ordu, barışın en sağlam güvencesidir. Cumhuriyetin silahlı kuvvetleri karada, denizde ve havada hazır."

@@ -1,0 +1,257 @@
+add_namespace = ATA_story
+
+# TUR.20 P1.5: the story of the Ataturk path. Timers and hooks live in common/scripted_effects/TUR_ata_story.txt:
+# .1, .2 and .5 follow the opening of the path, .3 .4 .6 .7 .8 follow focuses, .9 and .10 come from the monthly check,
+# .11 follows .10. Texts: localisation/english/TUR_ata_story_l_english.yml and the Turkish pack.
+
+# Samsun, about 30 days after the path opens.
+country_event = {
+	id = ATA_story.1
+	title = ATA_story.1.t
+	desc = ATA_story.1.d
+	picture = GFX_return_of_ataturk_1
+	is_triggered_only = yes
+	trigger = { has_country_flag = ATA_FOCUS_LOCATION }
+
+	option = {
+		name = ATA_story.1.a
+		ai_chance = { base = 1 }
+		add_stability = 0.03
+		add_war_support = 0.03
+	}
+}
+
+# Anitkabir, about 60 days after the path opens.
+country_event = {
+	id = ATA_story.2
+	title = ATA_story.2.t
+	desc = ATA_story.2.d
+	picture = GFX_republican_propaganda
+	is_triggered_only = yes
+	trigger = { has_country_flag = ATA_FOCUS_LOCATION }
+
+	option = {
+		name = ATA_story.2.a
+		ai_chance = { base = 1 }
+		add_stability = 0.02
+		add_to_variable = { party_pop_array^3 = 0.03 }
+		hidden_effect = { recalculate_party = yes }
+	}
+}
+
+# The first speech in the Assembly, after ATA_convene_the_parliament.
+country_event = {
+	id = ATA_story.3
+	title = ATA_story.3.t
+	desc = ATA_story.3.d
+	picture = GFX_tbmm
+	is_triggered_only = yes
+	trigger = { has_country_flag = ATA_FOCUS_LOCATION }
+
+	option = {
+		name = ATA_story.3.a
+		ai_chance = { base = 1 }
+		add_stability = 0.03
+		add_to_variable = { party_pop_array^3 = 0.02 }
+		hidden_effect = { recalculate_party = yes }
+	}
+	option = {
+		name = ATA_story.3.b
+		ai_chance = { base = 1 }
+		add_political_power = 75
+	}
+}
+
+# The army's dilemma, after ATA_redzyne_the_armed_forces.
+country_event = {
+	id = ATA_story.4
+	title = ATA_story.4.t
+	desc = ATA_story.4.d
+	picture = GFX_ataturk_in_general_staff
+	is_triggered_only = yes
+	trigger = { has_country_flag = ATA_FOCUS_LOCATION }
+
+	option = {
+		name = ATA_story.4.a
+		ai_chance = { base = 1 }
+		add_stability = 0.03
+	}
+	option = {
+		name = ATA_story.4.b
+		ai_chance = { base = 1 }
+		army_experience = 25
+		add_command_power = 25
+		add_stability = -0.02
+	}
+}
+
+# The opposition answers, about six months after the path opens.
+country_event = {
+	id = ATA_story.5
+	title = ATA_story.5.t
+	desc = ATA_story.5.d
+	picture = GFX_2001_protests
+	is_triggered_only = yes
+	trigger = { has_country_flag = ATA_FOCUS_LOCATION }
+
+	option = {
+		name = ATA_story.5.a
+		ai_chance = { base = 1 }
+		add_stability = 0.03
+		add_political_power = -50
+	}
+	option = {
+		name = ATA_story.5.b
+		ai_chance = { base = 1 }
+		add_political_power = 50
+		add_stability = -0.02
+	}
+}
+
+# Athens answers, after ATA_revive_the_balkan_pact.
+country_event = {
+	id = ATA_story.6
+	title = ATA_story.6.t
+	desc = ATA_story.6.d
+	picture = GFX_ZTU_greek_border_crisis
+	is_triggered_only = yes
+	trigger = { has_country_flag = ATA_FOCUS_LOCATION country_exists = GRE }
+
+	option = {
+		name = ATA_story.6.a
+		ai_chance = { base = 2 }
+		add_political_power = 25
+		add_opinion_modifier = { target = GRE modifier = ATA_story_friendship }
+		GRE = { add_opinion_modifier = { target = ROOT modifier = ATA_story_friendship } }
+	}
+	option = {
+		name = ATA_story.6.b
+		ai_chance = { base = 1 }
+		add_war_support = 0.03
+		GRE = { add_opinion_modifier = { target = ROOT modifier = ATA_story_suspicion } }
+	}
+}
+
+# Washington answers, after ATA_mild_american_cooperationism.
+country_event = {
+	id = ATA_story.7
+	title = ATA_story.7.t
+	desc = ATA_story.7.d
+	picture = GFX_american_white_house
+	is_triggered_only = yes
+	trigger = { has_country_flag = ATA_FOCUS_LOCATION country_exists = USA }
+
+	option = {
+		name = ATA_story.7.a
+		ai_chance = { base = 2 }
+		add_political_power = 50
+		add_opinion_modifier = { target = USA modifier = ATA_story_friendship }
+		USA = { add_opinion_modifier = { target = ROOT modifier = ATA_story_friendship } }
+	}
+	option = {
+		name = ATA_story.7.b
+		ai_chance = { base = 1 }
+		add_stability = 0.02
+		USA = { add_opinion_modifier = { target = ROOT modifier = ATA_story_suspicion } }
+	}
+}
+
+# Moscow answers, after ATA_non_agression_with_russia.
+country_event = {
+	id = ATA_story.8
+	title = ATA_story.8.t
+	desc = ATA_story.8.d
+	picture = GFX_russian_kremlin
+	is_triggered_only = yes
+	trigger = { has_country_flag = ATA_FOCUS_LOCATION country_exists = SOV }
+
+	option = {
+		name = ATA_story.8.a
+		ai_chance = { base = 2 }
+		add_political_power = 25
+		add_opinion_modifier = { target = SOV modifier = ATA_story_friendship }
+		SOV = { add_opinion_modifier = { target = ROOT modifier = ATA_story_friendship } }
+	}
+	option = {
+		name = ATA_story.8.b
+		ai_chance = { base = 1 }
+		add_war_support = 0.03
+		SOV = { add_opinion_modifier = { target = ROOT modifier = ATA_story_suspicion } }
+	}
+}
+
+# 29 October 2023: the hundredth year of the Republic, with super event 10.
+country_event = {
+	id = ATA_story.9
+	title = ATA_story.9.t
+	desc = ATA_story.9.d
+	picture = GFX_100th_anniversary_of_the_republic_footage_1
+	is_triggered_only = yes
+	trigger = { has_country_flag = ATA_FOCUS_LOCATION }
+
+	option = {
+		name = ATA_story.9.a
+		ai_chance = { base = 1 }
+		add_stability = 0.10
+		add_war_support = 0.05
+		add_political_power = 100
+		if = {
+			limit = { NOT = { has_global_flag = BLOCKED_SOUNDS } }
+			hidden_effect = { sound_effect = "superev_izmir_march" }
+		}
+		set_global_flag = FIRE_SUPEREVENT_10
+	}
+}
+
+# Mustafa Kemal's health. Only while he governs (ATA_NO_PR_ALLOWED), from 2012, rarely.
+country_event = {
+	id = ATA_story.10
+	title = ATA_story.10.t
+	desc = ATA_story.10.d
+	picture = GFX_return_of_ataturk_2
+	is_triggered_only = yes
+	trigger = { has_country_flag = ATA_FOCUS_LOCATION has_country_flag = ATA_NO_PR_ALLOWED }
+
+	option = {  # he rests and carries on
+		name = ATA_story.10.a
+		ai_chance = { base = 7 }
+		add_timed_idea = { idea = ATA_fathers_health days = 180 }
+		set_country_flag = { flag = ATA_health_cooldown value = 1 days = 1095 }
+	}
+	option = {  # prepare a successor
+		name = ATA_story.10.b
+		ai_chance = { base = 3 }
+		set_country_flag = ATA_successor_planned
+		country_event = { id = ATA_story.11 days = 60 }
+	}
+}
+
+# The successor. The CHP stays in power and the lock (TUR_ata_power_lock.txt) brings back the successor, not Ataturk.
+country_event = {
+	id = ATA_story.11
+	title = ATA_story.11.t
+	desc = ATA_story.11.d
+	picture = GFX_tbmm_100
+	is_triggered_only = yes
+	trigger = { has_country_flag = ATA_FOCUS_LOCATION has_country_flag = ATA_NO_PR_ALLOWED }
+
+	option = {
+		name = ATA_story.11.a
+		ai_chance = { base = 2 }
+		set_variable = { ATA_successor = 1 }
+		ATA_hand_over = yes
+	}
+	option = {
+		name = ATA_story.11.b
+		ai_chance = { base = 2 }
+		set_variable = { ATA_successor = 2 }
+		ATA_hand_over = yes
+	}
+	option = {  # he stays
+		name = ATA_story.11.c
+		ai_chance = { base = 1 }
+		clr_country_flag = ATA_successor_planned
+		set_country_flag = { flag = ATA_health_cooldown value = 1 days = 1095 }
+		add_timed_idea = { idea = ATA_fathers_health days = 180 }
+	}
+}

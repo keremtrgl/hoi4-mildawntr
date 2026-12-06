@@ -61,7 +61,14 @@ ATA_restore_power = {
 	# change_ruling_party_effect picks a new leader, so Ataturk comes back after he has taken the presidency.
 	if = {
 		limit = { has_country_flag = ATA_NO_PR_ALLOWED }
-		ATA_create_ataturk = yes
+		# After the hand-over (ATA_story.11) the successor comes back instead.
+		if = {
+			limit = { has_variable = ATA_successor }
+			ATA_create_successor = yes
+		}
+		else = {
+			ATA_create_ataturk = yes
+		}
 	}
 	if = {
 		limit = { is_ai = no }

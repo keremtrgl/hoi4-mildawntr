@@ -1,0 +1,87 @@
+# TUR.20 P1.3 and P1.5: spirits of the Kemalist army branch (tools/focus_specs/ata_army.toml) and of the story events
+# (events/TUR_ata_story_events.txt). Harbiye becomes one of the two doctrines; Canakkale and the mobilisation law end in
+# the Peace at Home army.
+ideas = {
+	country = {
+		ATA_harbiye = {
+			picture = generic_army_war_college
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				experience_gain_army = 0.10
+				max_planning = 0.05
+			}
+		}
+		ATA_sakarya_doctrine = {
+			picture = generic_army_war_college
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				experience_gain_army = 0.10
+				max_planning = 0.05
+				army_core_defence_factor = 0.10
+				planning_speed = 0.10
+			}
+		}
+		ATA_great_offensive_doctrine = {
+			picture = generic_army_war_college
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				experience_gain_army = 0.10
+				max_planning = 0.05
+				army_attack_factor = 0.05
+				breakthrough_factor = 0.05
+			}
+		}
+		ATA_canakkale_spirit = {
+			picture = generic_morale_bonus
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.05
+				war_support_factor = 0.05
+			}
+		}
+		ATA_canakkale_spirit_2 = {
+			picture = generic_morale_bonus
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.05
+				war_support_factor = 0.05
+				conscription_factor = 0.05
+			}
+		}
+		ATA_peace_army = {
+			picture = joint_forces_of_military
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.05
+				war_support_factor = 0.05
+				conscription_factor = 0.05
+				army_org_factor = 0.05
+				command_power_gain = 0.10
+				max_command_power = 20
+				stability_factor = 0.03
+			}
+		}
+		ATA_fathers_health = {
+			picture = tur_legacy_of_ataturk
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = -0.10
+				stability_factor = -0.02
+			}
+		}
+	}
+}
