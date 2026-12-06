@@ -202,7 +202,7 @@ Ayrıntılı değişiklik notları Steam'deki **Change Notes** sekmesinde (açı
     Türkiye ağacı kaldırıyordu. Olaylardaki `TUR_unlocks_focus_for_us` ipucu olmayan bir odak vaat ediyordu.
   - Kapanış olayları: `TUR_ending.1` (PKK, `TUR_remove_pkk` içinde bir kez), `TUR_ending.2` (mafya kararı).
   - PKK artıkları (`TUR_pkk_clear_leftovers`, aylık da çalışır): `outsides_problem_kurds` sekmesi isyan ruhlarına bağlıydı,
-    PKK bitince kayboluyordu; 1205'teki Kürt direnişi; yarım kalan `kurdish_language_solutions_1-4`. Tarama: Türkiye'ye
+    PKK bitince kayboluyordu; 1205'teki Kürt direnişi. (`kurdish_language_*` merdiveni PKK bitince de sürdürülebiliyor.) Tarama: Türkiye'ye
     olay/karar/başlangıçla gelen ruhların hepsinin bir kaldırıcısı var; sorunlar kaldırıcının görünmez kalmasından çıkıyor.
   - Mafya bitişi: savaş adımları -4, tutuklamalar -7 (45 → 33 → 5); eskiden yalnızca baskın (-3) düşürüyordu.
   - 15 Temmuz: `TUR_end_civil_war_name` (aylık) MTU ve KTU yoksa `ATU` kozmetik etiketini düşürür.

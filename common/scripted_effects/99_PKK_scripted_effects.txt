@@ -147,9 +147,8 @@ TUR_reintegrate_kurdistan_effect = {
 #935 = { add_dynamic_modifier = { modifier = cored_by_the_turkish_state } }
 #162 = { add_dynamic_modifier = { modifier = cored_by_the_turkish_state } }
 
-# What ending the PKK used to leave behind. Middle Euphrates (1205) starts with forced resistance and the Kurdish
-# resistance modifier like 162 and 935, but only those two were cleaned up. The civilian counter-terror steps
-# (kurdish_language_solutions_1-4) hide with the PKK decisions, so a half-finished ladder stayed for good.
+# What ending the PKK used to leave behind: Middle Euphrates (1205) starts with forced resistance and the Kurdish
+# resistance modifier like 162 and 935, but only those two were cleaned up.
 TUR_pkk_clear_leftovers = {
 	hidden_effect = {
 		1205 = {
@@ -161,9 +160,5 @@ TUR_pkk_clear_leftovers = {
 				set_resistance = 0
 			}
 		}
-		remove_ideas = kurdish_language_solutions_1
-		remove_ideas = kurdish_language_solutions_2
-		remove_ideas = kurdish_language_solutions_3
-		remove_ideas = kurdish_language_solutions_4
 	}
 }
