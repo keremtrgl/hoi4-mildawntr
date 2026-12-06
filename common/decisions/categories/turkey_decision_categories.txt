@@ -131,11 +131,17 @@ TUR_crush_the_pkks_world_presence = {
 		original_tag = TUR
 	}
 
+	# Stays open while Outside Problem: Kurds is unsolved; ending the PKK removes the insurgency spirits.
 	visible = {
 		original_tag = TUR
 		OR = {
 		has_idea = TUR_PKK_insurgency_active
 		has_idea = TUR_PKK_insurgency_ceasefire
+		has_idea = outsides_problem_kurds
+		has_idea = outsides_problem_kurds_2
+		has_idea = outsides_problem_kurds_3
+		has_idea = outsides_problem_kurds_4
+		has_idea = outsides_problem_kurds_5
 		}
 	}
 }

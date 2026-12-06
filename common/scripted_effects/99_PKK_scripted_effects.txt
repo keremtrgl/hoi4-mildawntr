@@ -20,6 +20,10 @@ TUR_pkk_campaign_start = {
 # July 2015: the peace process collapses, a sharp peak that fades by itself as TUR_PKK_aggro falls.
 TUR_pkk_timeline = {
 	if = {
+		limit = { has_country_flag = TUR_PKK_tamed }
+		TUR_pkk_clear_leftovers = yes
+	}
+	if = {
 		limit = {
 			date > 2004.6.1
 			NOT = { has_country_flag = TUR_PKK_tamed }
@@ -75,6 +79,7 @@ TUR_remove_pkk = {
 	remove_ideas = TUR_kurdish_trouble5
 	remove_ideas = TUR_kurdish_trouble6
 	remove_ideas = TUR_kurdish_trouble7
+	TUR_pkk_clear_leftovers = yes
 	if = {
 		limit = { NOT = { has_country_flag = TUR_PKK_tamed } }
 		country_event = { id = TUR_ending.1 }
@@ -141,3 +146,24 @@ TUR_reintegrate_kurdistan_effect = {
 
 #935 = { add_dynamic_modifier = { modifier = cored_by_the_turkish_state } }
 #162 = { add_dynamic_modifier = { modifier = cored_by_the_turkish_state } }
+
+# What ending the PKK used to leave behind. Middle Euphrates (1205) starts with forced resistance and the Kurdish
+# resistance modifier like 162 and 935, but only those two were cleaned up. The civilian counter-terror steps
+# (kurdish_language_solutions_1-4) hide with the PKK decisions, so a half-finished ladder stayed for good.
+TUR_pkk_clear_leftovers = {
+	hidden_effect = {
+		1205 = {
+			if = {
+				limit = { has_dynamic_modifier = { modifier = kurdish_resistance_dynamic_modifier } }
+				remove_dynamic_modifier = { modifier = kurdish_resistance_dynamic_modifier }
+				start_resistance = yes
+				cancel_resistance = yes
+				set_resistance = 0
+			}
+		}
+		remove_ideas = kurdish_language_solutions_1
+		remove_ideas = kurdish_language_solutions_2
+		remove_ideas = kurdish_language_solutions_3
+		remove_ideas = kurdish_language_solutions_4
+	}
+}
