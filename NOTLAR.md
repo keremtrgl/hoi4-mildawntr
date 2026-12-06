@@ -207,7 +207,7 @@ Ayrıntılı değişiklik notları Steam'deki **Change Notes** sekmesinde (açı
   - Mafya bitişi: savaş adımları -4, tutuklamalar -7 (45 → 33 → 5); eskiden yalnızca baskın (-3) düşürüyordu.
   - Borç sarmalı (oyuncu: 2005'te 3000-5000 milyar borç): `lira_1` ve `turkish_2001_crisis` ikisi de faiz +%100, `lira_2` de
     +%100'dü; başlangıç ağacında lira adımı 19. satırda. 2005 Yeni Lira olayı (`TUR_flavor_event.4` a) artık `lira_1` → `lira_2`,
-    `lira_2` faizi +%50. Askerî terörle mücadele sekmesi PKK terör ruhuna (Haziran 2004) bağlı; hata değil.
+    `lira_2` faizi +%25. Askerî terörle mücadele sekmesi PKK terör ruhuna (Haziran 2004) bağlı; hata değil.
   - 15 Temmuz: `TUR_end_civil_war_name` (aylık) MTU ve KTU yoksa `ATU` kozmetik etiketini düşürür.
   - DYP/BBP/Mustazaf Der `_desc`: MD'nin Türkiye'ye özel açıklamaları başka partileri anlatıyordu.
   - Olaylarda ham `recognition.18.t`, `STATE_1246`: bizden değil, başka bir Türkçe çeviri modu MD dosyalarını eziyor.
