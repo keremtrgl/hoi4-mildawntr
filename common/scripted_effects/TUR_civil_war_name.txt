@@ -1,0 +1,13 @@
+# The coup civil war (TurkeyC.1, TurkeyC.6) renames Turkey to the Ankara Movement (cosmetic tag ATU) while the
+# military (MTU) and Kemalist (KTU) states fight it. Nothing gave the name back after the war, so it stayed for the
+# rest of the game. Runs every month from on_monthly_TUR.
+TUR_end_civil_war_name = {
+	if = {
+		limit = {
+			has_cosmetic_tag = ATU
+			NOT = { country_exists = MTU }
+			NOT = { country_exists = KTU }
+		}
+		drop_cosmetic_tag = yes
+	}
+}
