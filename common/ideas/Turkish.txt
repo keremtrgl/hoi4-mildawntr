@@ -3247,9 +3247,9 @@ offices_worker_requirement_modifier = 0.05
  		controlled_pro_western_clubs = {
 			allowed_civil_war = { always = yes }
 			modifier = {
-				stability_factor = -0.02
-                democratic_drift = -0.02		
-			   }
+				democratic_drift = -0.02
+				political_power_cost = -0.03
+			}
 		}
 
  		state_search_group = {
@@ -4194,10 +4194,11 @@ offices_worker_requirement_modifier = 0.05
 
  		turkish_interventionary_group = {
 			allowed_civil_war = { always = yes }
-			modifier = { 		
+			modifier = {
 				stability_factor = -0.05
-				political_power_cost = 0.1
-				}
+				political_power_cost = 0.05
+				operative_slot = 1
+			}
 		}
 	
         local_american_communists_help = {
@@ -8556,10 +8557,10 @@ total_workforce_modifier = 0.05
         
 		observer_of_the_frontex = {
 			allowed_civil_war = { always = yes }
-			modifier = { 		
-			political_power_cost = 0.05
-			monthly_population = -0.05
-				}
+			modifier = {
+				monthly_population = -0.05
+				stability_factor = 0.03
+			}
 		}
 		
 		turkish_presidency_weakened = {
@@ -8598,9 +8599,9 @@ total_workforce_modifier = 0.05
 		
 		EEZ_settled = {
 			allowed_civil_war = { always = yes }
-			modifier = { 
-				political_power_cost = 0.05
-				production_speed_dockyard_factor = -0.1		
+			modifier = {
+				production_speed_dockyard_factor = -0.1
+				stability_factor = 0.05
 			}
 		}
 		
