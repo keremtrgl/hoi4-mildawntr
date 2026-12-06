@@ -1,6 +1,7 @@
 # Turns earthquake safety (TUR_building_resistancy, 0-100) into the housing spirit the earthquake events read:
 # the_turkish_housing up to 50, the_turkish_housing_2 above 50, the_turkish_housing_3 above 80.
 # Runs every month (on_monthly_TUR) and right after every decision of TUR_earthquake_cautions.
+# Above 50 it also removes No Disaster Plans (TUR_flavor_event.2).
 TUR_update_housing_level = {
 	clamp_variable = { var = TUR_building_resistancy min = 0 max = 100 }
 	if = {
@@ -29,5 +30,13 @@ TUR_update_housing_level = {
 			if = { limit = { has_idea = the_turkish_housing_3 } remove_ideas = the_turkish_housing_3 }
 			add_ideas = the_turkish_housing
 		}
+	}
+	# The 2003 Bingol earthquake leaves No Disaster Plans; a country this safe has one.
+	if = {
+		limit = {
+			has_idea = TUR_no_disasters_plan
+			check_variable = { TUR_building_resistancy > 50 }
+		}
+		remove_ideas = TUR_no_disasters_plan
 	}
 }

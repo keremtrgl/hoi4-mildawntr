@@ -620,6 +620,29 @@ TUR_mafia_category = {
 		}
 	}
 
+	TUR_drug_enforcement_campaign = {
+		icon = GFX_decision_generic_police_action
+		visible = { has_idea = TUR_drug_problem }
+		available = { has_idea = TUR_drug_problem }
+		cost = 100
+		days_remove = 90
+		fire_only_once = yes
+		complete_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision TUR_drug_enforcement_campaign started"
+		}
+		remove_effect = {
+			log = "[GetDateText]: [Root.GetName]: Decision TUR_drug_enforcement_campaign finished"
+			remove_ideas = TUR_drug_problem
+			if = {
+				limit = { has_variable = TUR_mafia_influence }
+				add_to_variable = { TUR_mafia_influence = -3 }
+				clamp_variable = { var = TUR_mafia_influence min = 0 max = 100 }
+				custom_effect_tooltip = TUR_mafia_decrease_3
+			}
+		}
+		ai_will_do = { base = 5 }
+	}
+
 	TUR_conduct_anti_mafia_raid = {
     icon = oppression
 
@@ -885,6 +908,7 @@ TUR_mafia_category = {
 			clear_variable = TUR_event_counter_1_mafia
 			remove_ideas = TUR_mafia_weakened
 			remove_ideas = mafias_level_4_D
+			country_event = { id = TUR_ending.2 }
 		}
 
 		ai_will_do = {

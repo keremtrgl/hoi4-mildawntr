@@ -75,6 +75,10 @@ TUR_remove_pkk = {
 	remove_ideas = TUR_kurdish_trouble5
 	remove_ideas = TUR_kurdish_trouble6
 	remove_ideas = TUR_kurdish_trouble7
+	if = {
+		limit = { NOT = { has_country_flag = TUR_PKK_tamed } }
+		country_event = { id = TUR_ending.1 }
+	}
 	set_country_flag = TUR_PKK_tamed
 	clear_variable = TUR_PKK_aggro_increase
 	clear_variable = TUR_PKK_min_strength

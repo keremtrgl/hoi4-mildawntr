@@ -9,7 +9,10 @@ TUR_mafia_category = {
 
 	visible = {
 		original_tag = TUR
-		NOT = { has_country_flag = TUR_mafia_gone }
+		OR = {
+			NOT = { has_country_flag = TUR_mafia_gone }
+			has_idea = TUR_drug_problem
+		}
 	}
 
 	visible_when_empty = yes
