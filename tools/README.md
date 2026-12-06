@@ -105,3 +105,9 @@ extracting the next round. After round 2 every focus in the trees has a descript
 
 Before a release, `python tools/reach_scan.py` lists penalties players may not be able to remove and decisions hidden
 behind conditions that vanish first (the TUR.15 player reports). Read the output; it is a list to review, not a pass/fail check.
+
+## `gen_focus.py` (TUR.20)
+
+Writes new focuses and their English and Turkish texts from a TOML spec in `tools/focus_specs/`, in one consistent
+shape. It checks ids, prerequisites, icons, filters and the English-font letters before writing, and re-running a spec
+replaces its own marked blocks. `--dry-run` prints without writing. Tests: `tools/tests/test_gen_focus.py`.
