@@ -1872,6 +1872,11 @@ check_variable = { var = TUR_the_power_of_covid value = 1 compare = less_than_or
 		complete_effect = {
 		add_political_power = 100
 		clr_global_flag = GREEN_LIGHT_COVID_IN_TURKEY
+		# The pandemic is beaten. Only focuses removed the spirits, and LDP and the coup tree have none.
+		remove_ideas = covid_19
+		remove_ideas = covid_19_prepared
+		remove_ideas = covid_19_medicined
+		remove_ideas = covid_19_normalised
 		}
 	} 
 
