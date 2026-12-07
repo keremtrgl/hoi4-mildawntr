@@ -42,8 +42,17 @@ TUR_pkk_timeline = {
 			has_idea = TUR_PKK_insurgency_ceasefire
 		}
 		set_country_flag = TUR_pkk_2015_escalation
-		set_variable = { TUR_PKK_aggro = 70 }
-		add_to_variable = { var = pkk_presence value = 15 }
+		# TUR_akp_process_keep (TUR.20) keeps the solution process alive: aggressiveness stays under the 59 that
+		# breaks the ceasefire, and the presence grows less.
+		if = {
+			limit = { has_country_flag = TUR_akp_process_kept }
+			set_variable = { TUR_PKK_aggro = 50 }
+			add_to_variable = { var = pkk_presence value = 5 }
+		}
+		else = {
+			set_variable = { TUR_PKK_aggro = 70 }
+			add_to_variable = { var = pkk_presence value = 15 }
+		}
 		clamp_variable = { var = pkk_presence min = 0 max = pkk_presence_max }
 	}
 }

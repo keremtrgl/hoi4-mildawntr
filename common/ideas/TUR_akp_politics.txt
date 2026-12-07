@@ -1,0 +1,92 @@
+# TUR.20 P2.1 and P2.3: spirits of the AKP foreign policy (tools/focus_specs/akp_foreign.toml) and domestic politics
+# (akp_politics.toml). Every spirit with a cost has a way out: Zero Problems ends at the Arab Spring, Precious
+# Loneliness and both currency spirits are timed, and the presidential system becomes The New Turkey.
+ideas = {
+	country = {
+		TUR_akp_zero_problems_idea = {
+			picture = arm_geo_trade_idea
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				opinion_gain_monthly_factor = 0.15
+				trade_opinion_factor = 0.1
+				stability_factor = 0.02
+			}
+		}
+		TUR_akp_eu_accession = {
+			picture = EU_Turkey
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.03
+				production_speed_buildings_factor = 0.03
+			}
+		}
+		TUR_akp_precious_loneliness_idea = {
+			picture = embargo
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.1
+				war_support_factor = 0.03
+				opinion_gain_monthly_factor = -0.15
+			}
+		}
+		TUR_akp_diyanet_idea = {
+			picture = PER_islamic_traditions_ns
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.03
+				neutrality_drift = 0.02
+			}
+		}
+		TUR_akp_currency_crisis = {
+			picture = ITA_devaluated_lira
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				interest_rate_multiplier_modifier = 1
+				consumer_goods_factor = 0.03
+				stability_factor = -0.05
+				production_speed_buildings_factor = -0.1
+			}
+		}
+		TUR_akp_currency_recovery = {
+			picture = temporary_debt_restructuring_idea
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				min_export = 0.05
+				stability_factor = 0.02
+			}
+		}
+		TUR_akp_presidential_system_idea = {
+			picture = Presidential_republic
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.15
+				stability_factor = -0.03
+			}
+		}
+		TUR_akp_new_turkey_idea = {
+			picture = ottoman_spirit
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.15
+				stability_factor = 0.03
+				war_support_factor = 0.03
+			}
+		}
+	}
+}

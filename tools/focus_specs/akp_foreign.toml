@@ -1,0 +1,419 @@
+# TUR.20 P2.1: AKP foreign policy, in the empty block left of the AKP spine (x 4-14, rows 19-33).
+# The root hangs off TUR_erdogan_regime through `available`, so no line crosses the spine. Historical events that
+# already fire (Mavi Marmara TurkeyForeign.11, the Su-24 TurkeyForeign.9, the Russian sanctions of Turkey.749) are
+# answered here, not repeated. Syrian operations take control of Azaz (575) and North Raqqa (191) (decision K4) and
+# cut the foreign PKK cells that set TUR_PKK_min_strength. Spirits: common/ideas/TUR_akp_politics.txt.
+tree_file = "common/national_focus/MD_TUR_DEM.txt"
+marker = "TUR.20 AKP foreign policy"
+
+[[focus]]
+id = "TUR_akp_strategic_depth"
+x = 10
+y = 19
+cost = "medium"
+icon = "reconfigure_turkish_foreign_policy"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY", "FOCUS_FILTER_POLITICAL"]
+available = """
+has_completed_focus = TUR_erdogan_regime
+"""
+reward = """
+add_political_power = 75
+"""
+ai = 12
+name_en = "Strategic Depth"
+desc_en = "Professor Ahmet Davutoglu's book says that Turkey is not a bridge between East and West but a centre in its own right. Its history and geography give it depth in the Balkans, the Caucasus and the Middle East, and its foreign policy should finally use it."
+name_tr = "Stratejik Derinlik"
+desc_tr = "Prof. Ahmet Davutoğlu'nun kitabına göre Türkiye Doğu ile Batı arasında bir köprü değil, başlı başına bir merkezdir. Tarihi ve coğrafyası ona Balkanlar'da, Kafkasya'da ve Orta Doğu'da derinlik veriyor; dış politika artık bunu kullanmalı."
+
+[[focus]]
+id = "TUR_akp_zero_problems"
+x = 6
+y = 21
+cost = "small"
+prerequisites = [["TUR_akp_strategic_depth"]]
+icon = "peace"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
+reward = """
+add_ideas = TUR_akp_zero_problems_idea
+if = {
+limit = { country_exists = SYR }
+reverse_add_opinion_modifier = { target = SYR modifier = economic_mission }
+}
+if = {
+limit = { country_exists = PER }
+reverse_add_opinion_modifier = { target = PER modifier = economic_mission }
+}
+"""
+ai = 12
+name_en = "Zero Problems with Neighbours"
+desc_en = "Visas lifted, joint cabinet meetings with Damascus, trade with Tehran and Baghdad. If Turkey has no quarrel with any of its neighbours, it can trade with all of them."
+name_tr = "Komşularla Sıfır Sorun"
+desc_tr = "Kalkan vizeler, Şam ile ortak bakanlar kurulu toplantıları, Tahran ve Bağdat ile ticaret. Türkiye'nin hiçbir komşusuyla sorunu olmazsa hepsiyle ticaret yapabilir."
+
+[[focus]]
+id = "TUR_akp_eu_talks"
+x = 14
+y = 21
+cost = "medium"
+prerequisites = [["TUR_akp_strategic_depth"]]
+icon = "EU_TUR"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY", "FOCUS_FILTER_STABILITY"]
+available = """
+has_completed_focus = TUR_eu_close
+date > 2005.10.3
+"""
+reward = """
+add_ideas = TUR_akp_eu_accession
+add_stability = 0.02
+"""
+ai = 10
+name_en = "Accession Talks Open"
+desc_en = "On 3 October 2005, after a night of bargaining in Luxembourg, the European Union opens accession negotiations with Turkey. Reforms written for Brussels will be felt in Ankara long before any membership."
+name_tr = "Üyelik Müzakereleri Başlıyor"
+desc_tr = "3 Ekim 2005'te Lüksemburg'daki uzun bir pazarlık gecesinin ardından Avrupa Birliği Türkiye ile üyelik müzakerelerini açıyor. Brüksel için yazılan reformlar, üyelikten çok önce Ankara'da hissedilecek."
+
+[[focus]]
+id = "TUR_akp_arab_spring"
+x = 6
+y = 23
+cost = "small"
+prerequisites = [["TUR_akp_zero_problems"]]
+icon = "muslim_arab_world"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
+available = """
+date > 2011.1.14
+"""
+reward = """
+remove_ideas = TUR_akp_zero_problems_idea
+add_political_power = 50
+add_war_support = 0.03
+"""
+ai = 12
+name_en = "The Arab Spring"
+desc_en = "From Tunis to Cairo and Damascus, the old regimes are falling or fighting. The policy of zero problems cannot survive a region on fire. Turkey must choose a side, and Syria is next door."
+name_tr = "Arap Baharı"
+desc_tr = "Tunus'tan Kahire'ye ve Şam'a kadar eski rejimler ya yıkılıyor ya savaşıyor. Sıfır sorun politikası alevler içindeki bir bölgede yaşayamaz. Türkiye bir taraf seçmek zorunda ve Suriye kapımızın önünde."
+
+[[focus]]
+id = "TUR_akp_back_opposition"
+x = 4
+y = 25
+cost = "medium"
+prerequisites = [["TUR_akp_arab_spring"]]
+mutually_exclusive = ["TUR_akp_deal_assad"]
+icon = "align_to_syrian_rebels"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY", "FOCUS_FILTER_WAR_SUPPORT"]
+reward = """
+add_war_support = 0.05
+add_political_power = 50
+if = {
+limit = { country_exists = FSA }
+reverse_add_opinion_modifier = { target = FSA modifier = military_aid }
+if = {
+limit = { has_equipment = { infantry_weapons_type > 1999 } }
+add_equipment_to_stockpile = { type = infantry_weapons_type amount = -2000 }
+FSA = { add_equipment_to_stockpile = { type = infantry_weapons_type amount = 2000 producer = TUR } }
+}
+}
+"""
+ai = 10
+name_en = "Back the Syrian Opposition"
+desc_en = "Assad will fall within months, Ankara believes. The Syrian National Council will meet in Istanbul, the Free Syrian Army will find shelter in Hatay, and the new Syria will owe Turkey its freedom."
+name_tr = "Suriyeli Muhalefeti Destekle"
+desc_tr = "Ankara'ya göre Esad birkaç ay içinde düşecek. Suriye Ulusal Konseyi İstanbul'da toplanacak, Özgür Suriye Ordusu Hatay'da sığınak bulacak ve yeni Suriye özgürlüğünü Türkiye'ye borçlu olacak."
+
+[[focus]]
+id = "TUR_akp_deal_assad"
+x = 8
+y = 25
+cost = "medium"
+prerequisites = [["TUR_akp_arab_spring"]]
+mutually_exclusive = ["TUR_akp_back_opposition"]
+icon = "align_to_syria"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY", "FOCUS_FILTER_STABILITY"]
+reward = """
+add_stability = 0.03
+if = {
+limit = { country_exists = SYR }
+reverse_add_opinion_modifier = { target = SYR modifier = new_embassies }
+}
+if = {
+limit = { has_idea = syrian_immigration }
+swap_ideas = { remove_idea = syrian_immigration add_idea = syrian_immigration_acted }
+}
+"""
+ai = 6
+name_en = "Make Terms with Assad"
+desc_en = "Our friend in Damascus is ruthless, but a long civil war on our border would be worse. Turkey will press him for reforms in private and keep the border, and the refugees, under control."
+name_tr = "Esad ile Uzlaş"
+desc_tr = "Şam'daki dostumuz acımasız, ama sınırımızda uzun bir iç savaş daha kötü olur. Türkiye onu kapalı kapılar ardında reforma zorlayacak; sınırı ve mültecileri denetim altında tutacak."
+
+[[focus]]
+id = "TUR_akp_mavi_marmara"
+x = 12
+y = 23
+cost = "small"
+prerequisites = [["TUR_akp_strategic_depth"]]
+icon = "align_to_palestine"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY", "FOCUS_FILTER_TURKISH_ISLAMISM"]
+available = """
+date > 2010.5.31
+"""
+reward = """
+add_political_power = 50
+add_war_support = 0.03
+if = {
+limit = { country_exists = PAL }
+reverse_add_opinion_modifier = { target = PAL modifier = economic_mission }
+}
+set_temp_variable = { party_index = 12 }
+set_temp_variable = { party_popularity_increase = 0.02 }
+set_temp_variable = { temp_outlook_increase = 0.02 }
+change_relative_party_popularity = yes
+"""
+ai = 10
+name_en = "After the Mavi Marmara"
+desc_en = "Nine of our citizens died when Israeli commandos boarded the aid ship bound for Gaza. Turkey will recall its ambassador, demand an apology and speak for Gaza where others stay silent. The Arab street is listening."
+name_tr = "Mavi Marmara'dan Sonra"
+desc_tr = "Gazze'ye giden yardım gemisine çıkan İsrail komandoları dokuz vatandaşımızı öldürdü. Türkiye büyükelçisini geri çağıracak, özür isteyecek ve başkalarının sustuğu yerde Gazze'nin sesi olacak. Arap sokağı bizi dinliyor."
+
+[[focus]]
+id = "TUR_akp_precious_loneliness"
+x = 12
+y = 27
+cost = "small"
+prerequisites = [["TUR_akp_mavi_marmara"]]
+icon = "aggressive_diplomacy"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY", "FOCUS_FILTER_POLITICAL"]
+available = """
+date > 2013.8.26
+"""
+reward = """
+add_political_power = 75
+add_timed_idea = { idea = TUR_akp_precious_loneliness_idea days = 730 }
+"""
+ai = 8
+name_en = "Precious Loneliness"
+desc_en = "Cairo has a new general, Damascus is at war with us and Tel Aviv is silent. If standing on principle leaves Turkey alone, the government says, then this loneliness is precious."
+name_tr = "Değerli Yalnızlık"
+desc_tr = "Kahire'de yeni bir general var, Şam bizimle savaşıyor, Tel Aviv susuyor. Hükümete göre ilkeli durmak Türkiye'yi yalnız bırakıyorsa, bu yalnızlık değerlidir."
+
+[[focus]]
+id = "TUR_akp_jet_crisis"
+x = 4
+y = 27
+cost = "small"
+prerequisites = [["TUR_akp_back_opposition"]]
+icon = "war_against_russia"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY", "FOCUS_FILTER_WAR_SUPPORT"]
+available = """
+date > 2015.11.24
+"""
+reward = """
+add_war_support = 0.05
+add_political_power = 50
+air_experience = 15
+"""
+ai = 8
+name_en = "Stand Firm over the Su-24"
+desc_en = "A Russian bomber crossed our border for seventeen seconds and was shot down. Moscow demands an apology and cuts off our tourists and our tomatoes. Ankara will not apologise for defending its airspace."
+name_tr = "Su-24 Krizinde Dik Dur"
+desc_tr = "Bir Rus bombardıman uçağı on yedi saniye sınırımızı geçti ve düşürüldü. Moskova özür istiyor; turistlerimizi ve domateslerimizi kesiyor. Ankara hava sahasını savunduğu için özür dilemeyecek."
+
+[[focus]]
+id = "TUR_akp_russia_peace"
+x = 4
+y = 29
+cost = "medium"
+prerequisites = [["TUR_akp_jet_crisis"]]
+icon = "rapprochement_with_russia"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY", "FOCUS_FILTER_TURKISH_ECONOMY"]
+available = """
+date > 2016.6.27
+country_exists = SOV
+NOT = { has_war_with = SOV }
+"""
+reward = """
+if = {
+limit = { has_idea = TUR_russian_sanctions }
+remove_ideas = TUR_russian_sanctions
+add_to_variable = { TUR_tourism_quantity = 4 }
+}
+reverse_add_opinion_modifier = { target = SOV modifier = new_embassies }
+add_stability = 0.03
+"""
+ai = 10
+name_en = "Peace with Moscow"
+desc_en = "A letter of regret, a handshake in Saint Petersburg, and the tourists come back. TurkStream will carry Russian gas under the Black Sea, and Moscow will offer what Washington will not: the S-400."
+name_tr = "Moskova ile Barış"
+desc_tr = "Bir üzüntü mektubu, Saint Petersburg'da bir el sıkışma ve turistler geri dönüyor. Türk Akımı Rus gazını Karadeniz'in altından taşıyacak; Moskova da Washington'ın vermediğini teklif edecek: S-400."
+
+[[focus]]
+id = "TUR_akp_euphrates_shield"
+x = 8
+y = 29
+cost = "large"
+prerequisites = [["TUR_akp_back_opposition", "TUR_akp_deal_assad"]]
+icon = "attack_syria"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY", "FOCUS_FILTER_TURKISH_ARMS"]
+available = """
+has_completed_focus = TUR_coup_attempt
+date > 2016.8.24
+has_war = no
+"""
+bypass = """
+575 = { is_controlled_by = ROOT }
+"""
+reward = """
+575 = {
+if = {
+limit = {
+NOT = { is_controlled_by = ROOT }
+controller = { is_major = no NOT = { is_in_faction_with = ROOT } NOT = { is_subject_of = ROOT } }
+}
+set_state_controller_to = ROOT
+}
+}
+army_experience = 25
+if = {
+limit = { NOT = { has_country_flag = TUR_PKK_tamed } }
+add_to_variable = { TUR_PKK_aggro = -5 }
+add_to_variable = { TUR_PKK_strength = -3 }
+TUR_pkk_clamp_strength = yes
+}
+"""
+ai = 10
+name_en = "Operation Euphrates Shield"
+desc_en = "Tanks cross at Karkamis and the Free Syrian Army goes in with them. Jarabulus, al-Rai and al-Bab will be cleared of ISIS, and the YPG will not be allowed to join its cantons along our border."
+name_tr = "Fırat Kalkanı Harekâtı"
+desc_tr = "Tanklar Karkamış'tan sınırı geçiyor, Özgür Suriye Ordusu onlarla birlikte giriyor. Cerablus, Çobanbey ve El Bab IŞİD'den temizlenecek; YPG'nin sınırımız boyunca kantonlarını birleştirmesine izin verilmeyecek."
+
+[[focus]]
+id = "TUR_akp_olive_branch"
+x = 8
+y = 31
+cost = "large"
+prerequisites = [["TUR_akp_euphrates_shield"]]
+icon = "attack_rojava"
+filters = ["FOCUS_FILTER_TURKISH_ARMS", "FOCUS_FILTER_WAR_SUPPORT"]
+available = """
+date > 2018.1.20
+has_war = no
+"""
+reward = """
+army_experience = 25
+add_war_support = 0.03
+if = {
+limit = { NOT = { has_country_flag = TUR_PKK_tamed } }
+add_to_variable = { TUR_PKK_aggro = -5 }
+add_to_variable = { TUR_PKK_strength = -5 }
+TUR_pkk_clamp_strength = yes
+}
+every_country = {
+limit = { original_tag = ROJ has_idea = TUR_PKK_active_foreign }
+remove_ideas = TUR_PKK_active_foreign
+}
+"""
+ai = 10
+name_en = "Operation Olive Branch"
+desc_en = "Afrin, the westernmost YPG canton, sends fighters and weapons across the border into Hatay and Kilis. Two months of fighting in the hills will close it."
+name_tr = "Zeytin Dalı Harekâtı"
+desc_tr = "YPG'nin en batıdaki kantonu Afrin, sınırın öbür yanından Hatay ve Kilis'e militan ve silah gönderiyor. Tepelerde iki aylık bir harekât bu kapıyı kapatacak."
+
+[[focus]]
+id = "TUR_akp_peace_spring"
+x = 8
+y = 33
+cost = "large"
+prerequisites = [["TUR_akp_olive_branch"]]
+icon = "syrianandrojava"
+filters = ["FOCUS_FILTER_TURKISH_ARMS", "FOCUS_FILTER_WAR_SUPPORT"]
+available = """
+has_completed_focus = TUR_operations_against_YPG
+date > 2019.10.9
+has_war = no
+"""
+reward = """
+191 = {
+if = {
+limit = {
+NOT = { is_controlled_by = ROOT }
+controller = { is_major = no NOT = { is_in_faction_with = ROOT } NOT = { is_subject_of = ROOT } }
+}
+set_state_controller_to = ROOT
+}
+}
+army_experience = 25
+every_country = {
+limit = { OR = { original_tag = ROJ original_tag = SYR } has_idea = TUR_PKK_active_foreign }
+remove_ideas = TUR_PKK_active_foreign
+}
+"""
+ai = 10
+name_en = "Operation Peace Spring"
+desc_en = "The Americans are pulling out east of the Euphrates. Between Tal Abyad and Ras al-Ayn our army will open a safe zone thirty kilometres deep, and the corridor that fed the PKK from Syria will be cut."
+name_tr = "Barış Pınarı Harekâtı"
+desc_tr = "Amerikalılar Fırat'ın doğusundan çekiliyor. Ordumuz Tel Abyad ile Resulayn arasında otuz kilometre derinliğinde bir güvenli bölge açacak ve PKK'yı Suriye'den besleyen koridor kesilecek."
+
+[[focus]]
+id = "TUR_akp_libya"
+x = 11
+y = 29
+cost = "medium"
+prerequisites = [["TUR_akp_precious_loneliness"]]
+icon = "focus_generic_develop_libya"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY", "FOCUS_FILTER_NAVY"]
+available = """
+date > 2019.11.27
+country_exists = GNA
+NOT = { has_war_with = GNA }
+"""
+bypass = """
+NOT = { country_exists = GNA }
+"""
+reward = """
+navy_experience = 25
+reverse_add_opinion_modifier = { target = GNA modifier = military_aid }
+reverse_add_opinion_modifier = { target = GNA modifier = eez_settlement }
+if = {
+limit = { GNA = { has_war = yes } has_equipment = { infantry_weapons_type > 1999 } }
+add_equipment_to_stockpile = { type = infantry_weapons_type amount = -2000 }
+GNA = { add_equipment_to_stockpile = { type = infantry_weapons_type amount = 2000 producer = TUR } }
+}
+"""
+ai = 8
+name_en = "Stand by Tripoli"
+desc_en = "Haftar's army is at the gates of Tripoli. We will sign a maritime boundary with the government there, cutting the map of the Eastern Mediterranean drawn without us, and send it the drones and advisers it needs to hold."
+name_tr = "Trablus'un Yanında"
+desc_tr = "Hafter'in ordusu Trablus'un kapılarında. Oradaki hükümetle bir deniz yetki alanı anlaşması imzalayıp bizsiz çizilen Doğu Akdeniz haritasını keseceğiz; ayakta kalması için ihtiyaç duyduğu SİHA'ları ve danışmanları göndereceğiz."
+
+[[focus]]
+id = "TUR_akp_karabakh"
+x = 14
+y = 29
+cost = "medium"
+prerequisites = [["TUR_akp_precious_loneliness"]]
+icon = "align_to_azerbaijan"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY", "FOCUS_FILTER_TURKISH_ARMS"]
+available = """
+date > 2020.9.26
+country_exists = AZE
+NOT = { has_war_with = AZE }
+"""
+reward = """
+reverse_add_opinion_modifier = { target = AZE modifier = military_aid }
+air_experience = 15
+if = {
+limit = {
+AZE = { has_war = yes }
+has_equipment = { Air_UAV1 > 11 }
+}
+add_equipment_to_stockpile = { type = Air_UAV1 amount = -12 }
+AZE = { add_equipment_to_stockpile = { type = Air_UAV1 amount = 12 producer = TUR } }
+}
+"""
+ai = 10
+name_en = "One Nation, Two States"
+desc_en = "Azerbaijan moves to take back Karabakh. Turkey will stand beside it openly, with diplomats, advisers and the drones that are changing how wars are fought."
+name_tr = "Bir Millet İki Devlet"
+desc_tr = "Azerbaycan Karabağ'ı geri almak için harekete geçiyor. Türkiye diplomatlarıyla, danışmanlarıyla ve savaşların biçimini değiştiren SİHA'larıyla açıkça onun yanında duracak."
