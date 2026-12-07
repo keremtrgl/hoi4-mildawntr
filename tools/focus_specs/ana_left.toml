@@ -1,0 +1,324 @@
+# TUR.20: the anarcho-left branch went on to "Manage the Victory" (row 31) and stopped. Players called the path
+# very good but too short, so this block continues it below row 31 (x 78-88, rows 32-37): three branches (councils,
+# cooperative economy, the international and defence) that meet in Free Anatolia. Spirits grow in steps and fold
+# into each other: common/ideas/TUR_ana_left.txt.
+tree_file = "common/national_focus/MD_TUR_ANARCHY.txt"
+marker = "TUR.20 Anarcho-left after the revolution"
+
+[[focus]]
+id = "ANA_left_after_the_revolution"
+x = 83
+y = 32
+cost = "medium"
+prerequisites = [["ANA_manage_the_victory"]]
+icon = "GFX_focus_TURNEW_846"
+filters = ["FOCUS_FILTER_POLITICAL"]
+reward = """
+add_ideas = ANA_left_free_communes
+add_political_power = 50
+"""
+ai = 10
+name_en = "After the Revolution"
+desc_en = "The old state is gone, but a revolution is not won on the day the palace falls. Now the villages, the factories and the neighbourhoods must learn to run their own lives, or the old masters will come back in new clothes."
+name_tr = "Devrimden Sonra"
+desc_tr = "Eski devlet yıkıldı ama devrim sarayın düştüğü gün kazanılmaz. Şimdi köyler, fabrikalar ve mahalleler kendi hayatlarını yönetmeyi öğrenmeli, yoksa eski efendiler yeni kılıklarla geri gelir."
+
+[[focus]]
+id = "ANA_left_commune_councils"
+x = 79
+y = 33
+cost = "medium"
+prerequisites = [["ANA_left_after_the_revolution"]]
+icon = "gunpoint_diplomacy"
+filters = ["FOCUS_FILTER_POLITICAL", "FOCUS_FILTER_STABILITY"]
+reward = """
+add_stability = 0.03
+add_political_power = 50
+hidden_effect = {
+	add_to_variable = { party_pop_array^19 = 0.03 }
+	recalculate_party = yes
+}
+"""
+ai = 10
+name_en = "Commune Councils"
+desc_en = "Every street, village and workplace gathers in an open forum like the park forums of June 2013. Whoever lives with a decision takes part in making it, and the councils send delegates upward instead of taking orders from above."
+name_tr = "Komün Meclisleri"
+desc_tr = "Her sokak, köy ve iş yeri Haziran 2013'ün park forumları gibi açık bir mecliste toplanıyor. Bir kararla yaşayacak olan, o kararı vermeye katılıyor; meclisler yukarıdan emir almak yerine yukarıya delege gönderiyor."
+
+[[focus]]
+id = "ANA_left_cooperative_network"
+x = 83
+y = 33
+cost = "medium"
+prerequisites = [["ANA_left_after_the_revolution"]]
+icon = "GFX_focus_TURNEW_397"
+filters = ["FOCUS_FILTER_INDUSTRY"]
+reward = """
+add_stability = 0.02
+random_owned_controlled_state = {
+	limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+ai = 10
+name_en = "The Cooperative Network"
+desc_en = "The factories taken from their owners are linked into one network of cooperatives. They trade with each other by need and agreement, and the surplus goes to the communes instead of to a board of shareholders."
+name_tr = "Kooperatif Ağı"
+desc_tr = "Sahiplerinden alınan fabrikalar tek bir kooperatif ağına bağlanıyor. Birbirleriyle ihtiyaç ve anlaşmayla alışveriş yapıyorlar; artı değer bir hissedarlar kuruluna değil komünlere gidiyor."
+
+[[focus]]
+id = "ANA_left_black_red_international"
+x = 87
+y = 33
+cost = "medium"
+prerequisites = [["ANA_left_after_the_revolution"]]
+icon = "M16"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
+reward = """
+add_war_support = 0.03
+add_political_power = 50
+"""
+ai = 10
+name_en = "The Black and Red International"
+desc_en = "Anatolia is not the only place where people are tired of states. We will open our congress to delegates from abroad, from the squats of Athens to the mountains of Chiapas, and found a new international."
+name_tr = "Kara-Kızıl Enternasyonal"
+desc_tr = "Devletlerden bıkan tek yer Anadolu değil. Kongremizi Atina'nın işgal evlerinden Chiapas dağlarına kadar dışarıdan gelen delegelere açacak ve yeni bir enternasyonal kuracağız."
+
+[[focus]]
+id = "ANA_left_recall_delegates"
+x = 78
+y = 34
+cost = "medium"
+prerequisites = [["ANA_left_commune_councils"]]
+icon = "focus_generic_infiltration"
+filters = ["FOCUS_FILTER_POLITICAL"]
+reward = """
+add_political_power = 75
+add_stability = 0.03
+"""
+ai = 10
+name_en = "Recallable Delegates"
+desc_en = "A delegate carries the council's mandate, not his own. Any council can call its delegate back the same day, so no one sits in the congress long enough to become a new politician."
+name_tr = "Geri Çağrılabilir Delegeler"
+desc_tr = "Delege kendi iradesini değil meclisin yetkisini taşır. Her meclis delegesini aynı gün geri çağırabilir; böylece kimse kongrede yeni bir siyasetçi olacak kadar uzun oturamaz."
+
+[[focus]]
+id = "ANA_left_free_schools"
+x = 80
+y = 34
+cost = "medium"
+prerequisites = [["ANA_left_commune_councils"]]
+icon = "GFX_focus_TURNEW_847"
+filters = ["FOCUS_FILTER_RESEARCH"]
+reward = """
+add_ideas = ANA_left_free_schools_idea
+"""
+ai = 10
+name_en = "Free Schools"
+desc_en = "We take up the Village Institutes where they were closed in 1954, and Ferrer's free school with them. Children learn by working, reading and arguing, and the teacher is chosen by the commune, not posted by a ministry."
+name_tr = "Özgür Okullar"
+desc_tr = "1954'te kapatılan Köy Enstitülerini kaldıkları yerden, Ferrer'in özgür okuluyla birlikte devralıyoruz. Çocuklar çalışarak, okuyarak ve tartışarak öğreniyor; öğretmeni bakanlık atamıyor, komün seçiyor."
+
+[[focus]]
+id = "ANA_left_land_to_the_tiller"
+x = 82
+y = 34
+cost = "medium"
+prerequisites = [["ANA_left_cooperative_network"]]
+icon = "GFX_focus_TURNEW_850"
+filters = ["FOCUS_FILTER_STABILITY"]
+reward = """
+add_ideas = ANA_left_land_commons
+"""
+ai = 10
+name_en = "The Land to the Tiller"
+desc_en = "The great estates of the east and the Cukurova are handed to the villages that work them. The aghas lose their land, and the harvest is shared out by the village commune instead of the landlord's clerk."
+name_tr = "Toprak İşleyenin"
+desc_tr = "Doğunun ve Çukurova'nın büyük toprakları onları işleyen köylere veriliyor. Ağalar topraklarını kaybediyor; hasadı artık ağanın kâtibi değil köy komünü paylaştırıyor."
+
+[[focus]]
+id = "ANA_left_self_management"
+x = 84
+y = 34
+cost = "medium"
+prerequisites = [["ANA_left_cooperative_network"]]
+icon = "general_staff"
+filters = ["FOCUS_FILTER_INDUSTRY"]
+reward = """
+if = {
+	limit = { has_idea = anarchist_collectivization_systematic_culture }
+	swap_ideas = { remove_idea = anarchist_collectivization_systematic_culture add_idea = ANA_left_self_management_idea }
+}
+else = {
+	add_ideas = ANA_left_self_management_idea
+}
+"""
+ai = 10
+name_en = "Workers' Self-Management"
+desc_en = "Collectivisation gave the factories to the workers. Now the workers' assemblies set the shifts, elect the managers and decide what to produce, the way the workers of 15-16 June 1970 wanted to run their own plants."
+name_tr = "İşçi Öz Yönetimi"
+desc_tr = "Kolektifleştirme fabrikaları işçilere verdi. Şimdi vardiyaları işçi meclisleri belirliyor, yöneticileri onlar seçiyor ve neyin üretileceğine onlar karar veriyor; tıpkı 15-16 Haziran 1970 işçilerinin istediği gibi."
+
+[[focus]]
+id = "ANA_left_international_brigades"
+x = 86
+y = 34
+cost = "medium"
+prerequisites = [["ANA_left_black_red_international"]]
+icon = "military_women"
+filters = ["FOCUS_FILTER_MANPOWER"]
+reward = """
+add_manpower = 15000
+army_experience = 25
+"""
+ai = 10
+name_en = "International Brigades"
+desc_en = "Volunteers come from across Europe and the Middle East to defend the revolution, as they once went to Spain. They are trained in our militias and fight beside our own people."
+name_tr = "Enternasyonal Tugaylar"
+desc_tr = "Bir zamanlar İspanya'ya gittikleri gibi Avrupa'nın ve Orta Doğu'nun dört bir yanından gönüllüler devrimi savunmaya geliyor. Milislerimizde eğitilip kendi halkımızın yanında savaşıyorlar."
+
+[[focus]]
+id = "ANA_left_comrades_abroad"
+x = 88
+y = 34
+cost = "medium"
+prerequisites = [["ANA_left_black_red_international"]]
+icon = "GFX_focus_TURNEW_337"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
+reward = """
+add_political_power = 75
+every_country = {
+	limit = { NOT = { tag = ROOT } has_government = communism }
+	add_opinion_modifier = { target = ROOT modifier = new_embassies }
+}
+"""
+ai = 10
+name_en = "Comrades Abroad"
+desc_en = "Our printing presses and radio speak to the workers of other countries in their own languages. Left-wing governments abroad start to see us not as a curiosity but as a friend."
+name_tr = "Dünyadaki Yoldaşlar"
+desc_tr = "Matbaalarımız ve radyomuz başka ülkelerin işçilerine kendi dillerinde sesleniyor. Yurt dışındaki sol hükümetler bizi bir merak konusu olarak değil, bir dost olarak görmeye başlıyor."
+
+[[focus]]
+id = "ANA_left_health_commons"
+x = 79
+y = 35
+cost = "medium"
+prerequisites = [["ANA_left_free_schools"]]
+icon = "GFX_focus_TURNEW_285"
+filters = ["FOCUS_FILTER_STABILITY"]
+reward = """
+add_ideas = ANA_left_health_commons_idea
+"""
+ai = 10
+name_en = "The Health Commons"
+desc_en = "Hospitals belong to the neighbourhoods they serve. Doctors and nurses run them with the patients' councils, treatment is free, and the money that once went to private hospitals now goes into clinics in every village."
+name_tr = "Halk Sağlığı Komünleri"
+desc_tr = "Hastaneler hizmet ettikleri mahallelerin. Doktorlar ve hemşireler onları hasta meclisleriyle birlikte yönetiyor, tedavi ücretsiz; eskiden özel hastanelere giden para artık her köydeki sağlık ocağına gidiyor."
+
+[[focus]]
+id = "ANA_left_industrial_federations"
+x = 83
+y = 35
+cost = "large"
+prerequisites = [["ANA_left_land_to_the_tiller"], ["ANA_left_self_management"]]
+icon = "GFX_focus_TURNEW_646"
+filters = ["FOCUS_FILTER_INDUSTRY"]
+reward = """
+random_owned_controlled_state = {
+	limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 1 include_locked = yes } }
+	add_extra_state_shared_building_slots = 2
+	add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+}
+random_owned_controlled_state = {
+	limit = { is_core_of = ROOT free_building_slots = { building = arms_factory size > 0 include_locked = yes } }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+"""
+ai = 10
+name_en = "Industrial Federations"
+desc_en = "The cooperatives of each industry join in a federation: steel, textiles, machinery, arms. The federations plan together from below, so a mine in Zonguldak and a mill in Bursa no longer work blind."
+name_tr = "Sanayi Federasyonları"
+desc_tr = "Her sanayi kolunun kooperatifleri bir federasyonda birleşiyor: çelik, dokuma, makine, silah. Federasyonlar aşağıdan birlikte plan yapıyor; Zonguldak'taki maden ile Bursa'daki fabrika artık birbirinden habersiz çalışmıyor."
+
+[[focus]]
+id = "ANA_left_peoples_defense"
+x = 87
+y = 35
+cost = "medium"
+prerequisites = [["ANA_left_international_brigades"]]
+icon = "GFX_focus_TURNEW_495"
+filters = ["FOCUS_FILTER_MANPOWER"]
+reward = """
+add_ideas = ANA_left_peoples_militia
+"""
+ai = 10
+name_en = "People's Defence Militias"
+desc_en = "Every commune trains its own militia and elects its officers. There is no standing army to stage the next coup, but anyone who invades Anatolia will find a rifle behind every wall."
+name_tr = "Halk Savunma Milisleri"
+desc_tr = "Her komün kendi milisini eğitiyor ve subaylarını seçiyor. Bir sonraki darbeyi yapacak sürekli bir ordu yok; ama Anadolu'yu işgal etmeye kalkan her duvarın ardında bir tüfek bulacak."
+
+[[focus]]
+id = "ANA_left_confederal_congress"
+x = 80
+y = 36
+cost = "large"
+prerequisites = [["ANA_left_recall_delegates"], ["ANA_left_health_commons"]]
+icon = "election2"
+filters = ["FOCUS_FILTER_POLITICAL", "FOCUS_FILTER_STABILITY"]
+reward = """
+swap_ideas = { remove_idea = ANA_left_free_communes add_idea = ANA_left_confederation }
+remove_ideas = ANA_left_free_schools_idea
+remove_ideas = ANA_left_health_commons_idea
+add_political_power = 100
+"""
+ai = 10
+name_en = "The Confederal Congress"
+desc_en = "Delegates of every commune, cooperative and militia meet in one congress. The communes become a confederation: schools, health and the land are no longer separate campaigns but one shared life."
+name_tr = "Konfederal Kongre"
+desc_tr = "Her komünün, kooperatifin ve milisin delegeleri tek bir kongrede buluşuyor. Komünler bir konfederasyona dönüşüyor: okullar, sağlık ve toprak artık ayrı kampanyalar değil, ortak bir hayatın parçası."
+
+[[focus]]
+id = "ANA_left_defend_the_revolution"
+x = 86
+y = 36
+cost = "medium"
+prerequisites = [["ANA_left_peoples_defense"], ["ANA_left_comrades_abroad"]]
+icon = "anarchist_green"
+filters = ["FOCUS_FILTER_ARMY_XP"]
+reward = """
+add_war_support = 0.05
+army_experience = 30
+add_doctrine_cost_reduction = {
+	name = CAT_land_doctrine
+	cost_reduction = 0.5
+	uses = 1
+	category = land_doctrine
+}
+"""
+ai = 10
+name_en = "Defend the Revolution"
+desc_en = "The states around us will not leave a stateless Anatolia in peace. The militias and the brigades drill together, and a defence plan is drawn up that needs no general to carry it out."
+name_tr = "Devrimi Savun"
+desc_tr = "Çevremizdeki devletler devletsiz bir Anadolu'yu rahat bırakmayacak. Milisler ve tugaylar birlikte talim yapıyor; uygulamak için hiçbir generale ihtiyaç duymayan bir savunma planı hazırlanıyor."
+
+[[focus]]
+id = "ANA_left_free_anatolia"
+x = 83
+y = 37
+cost = "large"
+prerequisites = [["ANA_left_confederal_congress"], ["ANA_left_industrial_federations"], ["ANA_left_defend_the_revolution"]]
+icon = "anarchist_reds"
+filters = ["FOCUS_FILTER_POLITICAL"]
+reward = """
+swap_ideas = { remove_idea = ANA_left_confederation add_idea = ANA_left_free_anatolia_idea }
+remove_ideas = ANA_left_land_commons
+add_political_power = 150
+add_stability = 0.05
+"""
+ai = 10
+name_en = "The Free Anatolian Confederation"
+desc_en = "From Edirne to Hakkari the communes stand as one free confederation without masters. The world called it a utopia; now it has an anthem, a congress and millions of people living it every day."
+name_tr = "Özgür Anadolu Konfederasyonu"
+desc_tr = "Edirne'den Hakkari'ye komünler efendisiz, özgür tek bir konfederasyon olarak ayakta. Dünya buna ütopya dedi; artık bir marşı, bir kongresi ve onu her gün yaşayan milyonlarca insanı var."

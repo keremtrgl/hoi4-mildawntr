@@ -451,7 +451,7 @@ increase_policing_budget = yes
 
 
 		available = {
-		 controls_state = 934
+		 controls_state = 1244
 		 }
 		 
 		search_filters = {FOCUS_FILTER_POLITICAL}
@@ -464,13 +464,13 @@ increase_policing_budget = yes
 		add_political_power = -50
 		subtract_from_variable = { TUR_building_resistancy = -3}
 			custom_effect_tooltip = HOUSING_INCREASE_3
-			934 = { 
+			1244 = { 
 				add_building_construction = {
 					type = infrastructure
 					instant_build = yes
 					level = -3
 				} }
-			934 = { 
+			1244 = { 
 				add_extra_state_shared_building_slots = 1
 				add_building_construction = {
 					type = industrial_complex
@@ -492,7 +492,7 @@ increase_policing_budget = yes
 
 
 		available = {
-		 controls_state = 934
+		 controls_state = 1244
 		 }
 
 		search_filters = {FOCUS_FILTER_STABILITY}
@@ -501,7 +501,7 @@ increase_policing_budget = yes
 		
 		completion_reward = {
 		    add_stability = 0.02
-			934 = { 
+			1244 = { 
 				add_building_construction = {
 					type = infrastructure
 					instant_build = yes
@@ -1439,7 +1439,7 @@ add_ideas =	media_opinion_towards_bad_3_right_left_neutral_wing_sad
 
 
 		available = {
-		 controls_state = 934
+		 controls_state = 1244
 		 }
 
 		search_filters = {FOCUS_FILTER_STABILITY}
@@ -1447,7 +1447,7 @@ add_ideas =	media_opinion_towards_bad_3_right_left_neutral_wing_sad
 		search_filters = {FOCUS_FILTER_INDUSTRY}
 		
 		completion_reward = {
-			934 = { 
+			1244 = { 
 				add_building_construction = {
 					type = air_base
 					instant_build = yes

@@ -307,13 +307,13 @@ reverse_add_opinion_modifier = { target = USA modifier = economic_union }
 		search_filters = {FOCUS_FILTER_EXPENDITURE}	
 
 		available = {
-		controls_state = 934
+		controls_state = 1244
 		}
 		
 	completion_reward = {
 			subtract_from_variable = { treasury = 10.0 }
 			custom_effect_tooltip = 10_billion_expense_tt
- 			934 = { 
+ 			1244 = { 
 				add_building_construction = {
 					type = infrastructure
 					instant_build = yes
@@ -676,7 +676,7 @@ search_filters = {FOCUS_FILTER_POLITICAL}
 search_filters = {FOCUS_FILTER_RESEARCH}
 
 	completion_reward = {
-			set_capital = { state = 934 }
+			set_capital = { state = 1244 }
       }
 		ai_will_do = { base = 14 }
 	}
