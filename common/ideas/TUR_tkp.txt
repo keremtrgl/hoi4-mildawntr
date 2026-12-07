@@ -1,0 +1,40 @@
+# TUR.20: spirits of the new TKP (tools/focus_specs/tkp_left.toml) branches.
+ideas = {
+	country = {
+		TKF_labour_republic_idea = {
+			picture = FIN_socialist_welfare
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.06
+				production_factory_max_efficiency_factor = 0.03
+			}
+		}
+		TKF_planned_economy_idea = {
+			picture = man_five_year_plan_industry
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_buildings_factor = 0.08
+				industrial_capacity_factory = 0.05
+			}
+		}
+		TKF_village_institutes_idea = {
+			picture = AFG_communist_graduates
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.04
+			}
+		}
+		TKF_independent_turkey_idea = {
+			picture = tur_legacy_of_ataturk
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.08
+				war_support_factor = 0.05
+			}
+		}
+	}
+}

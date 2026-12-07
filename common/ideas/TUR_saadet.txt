@@ -1,0 +1,42 @@
+# TUR.20: spirits of the new Saadet (tools/focus_specs/saadet_milli_gorus.toml) branches.
+ideas = {
+	country = {
+		MSNL_interest_free_idea = {
+			picture = tur_etatism
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				tax_gain_multiplier_modifier = -0.02
+				stability_factor = 0.02
+			}
+		}
+		MSNL_just_economic_order_idea = {
+			picture = man_five_year_plan_industry
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				production_factory_max_efficiency_factor = 0.05
+				tax_gain_multiplier_modifier = 0.03
+			}
+		}
+		MSNL_milli_gorus_power_idea = {
+			picture = sunni1
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.1
+				stability_factor = 0.05
+			}
+		}
+		MSNL_islamic_union_idea = {
+			picture = PER_islamic_traditions_ns
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.05
+				trade_opinion_factor = 0.1
+			}
+		}
+	}
+}

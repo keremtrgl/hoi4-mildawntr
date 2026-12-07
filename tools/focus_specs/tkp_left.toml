@@ -1,0 +1,592 @@
+# TUR.20 TKP (tools/plans/2.0.3-TUR.20-yollar-plan.md section 5): three ten-focus branches after the Communist Military
+# Congress, in the empty left side of the tree (rows 14-19): labour (x 4-6), the public economy (x 10-12) and culture and
+# foreign policy (x 16-18). No armed groups or violence as focus topics.
+tree_file = "common/national_focus/MD_TUR_TKF.txt"
+marker = "TUR.20 TKP labour and the republic"
+
+[[focus]]
+id = "TKF_rebuild_disk"
+x = 5
+y = 14
+cost = "medium"
+icon = "Focus_Socialist_Worker"
+filters = ["FOCUS_FILTER_POLITICAL"]
+available = """
+has_completed_focus = TKF_main_congress
+"""
+reward = """
+add_political_power = 50
+add_popularity = { ideology = communism popularity = 0.02 }
+"""
+ai = 10
+name_en = "Rebuild DISK"
+desc_en = "The Confederation of Revolutionary Trade Unions was founded in 1967 and banned by the 1980 junta. It gets back its buildings, its archives and its place at every negotiating table."
+name_tr = "DİSK'i Yeniden Güçlendir"
+desc_tr = "Devrimci İşçi Sendikaları Konfederasyonu 1967'de kuruldu, 1980 cuntası tarafından kapatıldı. Binalarına, arşivlerine ve her pazarlık masasındaki yerine yeniden kavuşuyor."
+
+[[focus]]
+id = "TKF_june_15_16"
+x = 4
+y = 15
+cost = "small"
+prerequisites = [["TKF_rebuild_disk"]]
+icon = "Generic_Workers_Democracy"
+filters = ["FOCUS_FILTER_POLITICAL"]
+reward = """
+add_stability = 0.02
+add_popularity = { ideology = communism popularity = 0.02 }
+"""
+ai = 10
+name_en = "The Spirit of 15-16 June"
+desc_en = "In June 1970 a hundred thousand workers marched on Istanbul against a law that would have broken DISK. The anniversary becomes a day of remembrance."
+name_tr = "15-16 Haziran Ruhu"
+desc_tr = "Haziran 1970'te yüz bin işçi, DİSK'i dağıtacak bir yasaya karşı İstanbul'a yürüdü. Yıldönümü bir anma günü oluyor."
+
+[[focus]]
+id = "TKF_may_day_taksim"
+x = 6
+y = 15
+cost = "small"
+prerequisites = [["TKF_rebuild_disk"]]
+icon = "Generic_Working_Class_Family"
+filters = ["FOCUS_FILTER_POLITICAL"]
+reward = """
+add_stability = 0.02
+add_popularity = { ideology = communism popularity = 0.02 }
+"""
+ai = 10
+name_en = "May Day in Taksim"
+desc_en = "Taksim Square was closed to May Day after the massacre of 1977. Unions march there again, every year, with the state's blessing."
+name_tr = "Taksim'de 1 Mayıs"
+desc_tr = "Taksim Meydanı 1977 katliamından sonra 1 Mayıs'a kapatıldı. Sendikalar devletin onayıyla her yıl yeniden orada yürüyor."
+
+[[focus]]
+id = "TKF_tekel_workers"
+x = 4
+y = 16
+cost = "medium"
+prerequisites = [["TKF_june_15_16"]]
+icon = "Generic_Socialist_Industry"
+filters = ["FOCUS_FILTER_STABILITY"]
+reward = """
+add_stability = 0.03
+"""
+ai = 10
+name_en = "Justice for the Tekel Workers"
+desc_en = "In the winter of 2009 the workers of the privatized tobacco monopoly camped for 78 days in Ankara against the 4-C contracts. Those contracts are abolished, and the workers return with full rights."
+name_tr = "Tekel İşçilerinin Hakkı"
+desc_tr = "2009 kışında özelleştirilen Tekel'in işçileri 4-C sözleşmelerine karşı Ankara'da 78 gün çadır kurdu. Bu sözleşmeler kaldırılıyor, işçiler tam haklarıyla işlerine dönüyor."
+
+[[focus]]
+id = "TKF_end_subcontracting"
+x = 6
+y = 16
+cost = "medium"
+prerequisites = [["TKF_may_day_taksim"]]
+icon = "Focus_Socialist_Worker2"
+filters = ["FOCUS_FILTER_STABILITY"]
+reward = """
+add_stability = 0.03
+add_political_power = -25
+"""
+ai = 10
+name_en = "End Subcontracting"
+desc_en = "Hundreds of thousands work in public hospitals, mines and municipalities through subcontractors, with lower pay and no security. They become permanent staff."
+name_tr = "Taşeronu Kaldır"
+desc_tr = "Yüz binlerce kişi kamu hastanelerinde, madenlerde ve belediyelerde daha düşük ücretle ve güvencesiz biçimde taşeron üzerinden çalışıyor. Kadroya alınıyorlar."
+
+[[focus]]
+id = "TKF_severance_pay"
+x = 4
+y = 17
+cost = "small"
+prerequisites = [["TKF_tekel_workers"]]
+icon = "Generic_Working_Women"
+filters = ["FOCUS_FILTER_STABILITY"]
+reward = """
+add_stability = 0.02
+add_popularity = { ideology = communism popularity = 0.01 }
+"""
+ai = 10
+name_en = "Protect Severance Pay"
+desc_en = "Every government since 2003 has tried to turn severance pay into a fund. The law now guarantees a month's pay for every year worked."
+name_tr = "Kıdem Tazminatını Koru"
+desc_tr = "2003'ten beri her hükümet kıdem tazminatını bir fona dönüştürmeye çalıştı. Yasa artık çalışılan her yıl için bir aylık ücreti güvenceye alıyor."
+
+[[focus]]
+id = "TKF_safety_law"
+x = 6
+y = 17
+cost = "medium"
+prerequisites = [["TKF_end_subcontracting"]]
+icon = "Generic_Barricade"
+filters = ["FOCUS_FILTER_STABILITY"]
+reward = """
+add_stability = 0.03
+add_manpower = 2000
+"""
+ai = 10
+name_en = "A Workplace Safety Law"
+desc_en = "301 miners died at Soma in May 2014. Mines and building sites now answer to independent inspectors, and employers who cut corners answer to the courts."
+name_tr = "İş Güvenliği Kanunu"
+desc_tr = "Mayıs 2014'te Soma'da 301 madenci hayatını kaybetti. Madenler ve şantiyeler artık bağımsız müfettişlere, kuralları çiğneyen işverenler de mahkemelere hesap veriyor."
+
+[[focus]]
+id = "TKF_lift_strike_bans"
+x = 4
+y = 18
+cost = "medium"
+prerequisites = [["TKF_severance_pay"]]
+icon = "Generic_Enough"
+filters = ["FOCUS_FILTER_POLITICAL"]
+reward = """
+add_stability = -0.02
+add_popularity = { ideology = communism popularity = 0.03 }
+"""
+ai = 10
+name_en = "Lift the Strike Bans"
+desc_en = "Governments have postponed strikes in glass, metal and banking by decree, calling them a threat to national security. The right to strike is restored without exceptions."
+name_tr = "Grev Yasaklarını Kaldır"
+desc_tr = "Hükümetler cam, metal ve bankacılıktaki grevleri millî güvenliğe tehdit sayıp kararnameyle erteledi. Grev hakkı istisnasız geri veriliyor."
+
+[[focus]]
+id = "TKF_living_wage"
+x = 6
+y = 18
+cost = "medium"
+prerequisites = [["TKF_safety_law"]]
+icon = "Generic_Loadsamoney"
+filters = ["FOCUS_FILTER_STABILITY"]
+reward = """
+add_stability = 0.04
+add_political_power = -25
+"""
+ai = 10
+name_en = "A Living Wage"
+desc_en = "The minimum wage is set by an independent commission at the level a family of four needs to live, and adjusted twice a year for inflation."
+name_tr = "İnsanca Yaşam Ücreti"
+desc_tr = "Asgari ücret bağımsız bir komisyon tarafından dört kişilik bir ailenin geçinebileceği düzeyde belirleniyor ve yılda iki kez enflasyona göre güncelleniyor."
+
+[[focus]]
+id = "TKF_labour_republic"
+x = 5
+y = 19
+cost = "large"
+prerequisites = [["TKF_lift_strike_bans"], ["TKF_living_wage"]]
+icon = "Generic_Socialist_Man"
+filters = ["FOCUS_FILTER_POLITICAL"]
+reward = """
+add_ideas = TKF_labour_republic_idea
+add_popularity = { ideology = communism popularity = 0.03 }
+"""
+ai = 10
+name_en = "The Republic of Labour"
+desc_en = "The unions sit in Parliament's committees, workers elect half of every state company's board, and the working day is eight hours in fact as well as on paper."
+name_tr = "Emeğin Cumhuriyeti"
+desc_tr = "Sendikalar Meclis komisyonlarında yer alıyor, işçiler her kamu şirketinin yönetim kurulunun yarısını seçiyor ve iş günü kâğıtta olduğu gibi gerçekte de sekiz saat."
+
+[[focus]]
+id = "TKF_reverse_privatization"
+x = 11
+y = 14
+cost = "medium"
+icon = "Generic_State_Socialism"
+filters = ["FOCUS_FILTER_TURKISH_ECONOMY"]
+available = """
+has_completed_focus = TKF_main_congress
+"""
+reward = """
+add_political_power = -50
+random_owned_controlled_state = {
+	limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_popularity = { ideology = communism popularity = 0.02 }
+"""
+ai = 10
+name_en = "Reverse the Privatizations"
+desc_en = "SEKA, Tupras, Turk Telekom and the sugar factories were sold off one by one. The state buys back what it can and takes back what was sold below value."
+name_tr = "Özelleştirmeleri Geri Al"
+desc_tr = "SEKA, Tüpraş, Türk Telekom ve şeker fabrikaları tek tek satıldı. Devlet geri alabildiklerini satın alıyor, değerinin altında satılanları geri alıyor."
+
+[[focus]]
+id = "TKF_public_banking"
+x = 10
+y = 15
+cost = "medium"
+prerequisites = [["TKF_reverse_privatization"]]
+icon = "generic_banks"
+filters = ["FOCUS_FILTER_TURKISH_ECONOMY"]
+reward = """
+add_political_power = 50
+add_stability = 0.01
+"""
+ai = 10
+name_en = "Public Banking"
+desc_en = "Ziraat, Halkbank and Vakifbank are turned from tools of patronage into development banks lending to cooperatives and public industry."
+name_tr = "Kamu Bankacılığı"
+desc_tr = "Ziraat, Halkbank ve Vakıfbank bir kayırma aracı olmaktan çıkarılıp kooperatiflere ve kamu sanayisine kredi veren kalkınma bankalarına dönüştürülüyor."
+
+[[focus]]
+id = "TKF_land_reform"
+x = 12
+y = 15
+cost = "medium"
+prerequisites = [["TKF_reverse_privatization"]]
+icon = "agriculture2"
+filters = ["FOCUS_FILTER_TURKISH_ECONOMY"]
+reward = """
+add_stability = 0.03
+add_popularity = { ideology = communism popularity = 0.02 }
+"""
+ai = 10
+name_en = "Land Reform"
+desc_en = "In the southeast a few families still own entire villages. Their land beyond a fixed limit is distributed to the peasants who work it."
+name_tr = "Toprak Reformu"
+desc_tr = "Güneydoğuda hâlâ birkaç aile koca köylerin sahibi. Belirli bir sınırın üzerindeki toprakları, onu işleyen köylülere dağıtılıyor."
+
+[[focus]]
+id = "TKF_public_energy"
+x = 10
+y = 16
+cost = "medium"
+prerequisites = [["TKF_public_banking"]]
+icon = "powerplant"
+filters = ["FOCUS_FILTER_INDUSTRY"]
+reward = """
+random_owned_controlled_state = {
+	limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_stability = 0.01
+"""
+ai = 10
+name_en = "Public Energy"
+desc_en = "Electricity distribution and the large dams return to public hands, and prices are set by need instead of by the market."
+name_tr = "Kamusal Enerji"
+desc_tr = "Elektrik dağıtımı ve büyük barajlar yeniden kamuya geçiyor; fiyatları piyasa değil ihtiyaç belirliyor."
+
+[[focus]]
+id = "TKF_village_coops"
+x = 12
+y = 16
+cost = "medium"
+prerequisites = [["TKF_land_reform"]]
+icon = "GEO_Industrialize_the_Countryside"
+filters = ["FOCUS_FILTER_TURKISH_ECONOMY"]
+reward = """
+add_stability = 0.02
+add_political_power = 25
+"""
+ai = 10
+name_en = "Village Cooperatives"
+desc_en = "Farmers pool their machines, their seed and their sales in cooperatives backed by Ziraat Bank, so the middlemen no longer set the price of the harvest."
+name_tr = "Köy Kooperatifleri"
+desc_tr = "Çiftçiler makinelerini, tohumlarını ve satışlarını Ziraat Bankası'nın desteklediği kooperatiflerde birleştiriyor; hasadın fiyatını artık aracılar belirlemiyor."
+
+[[focus]]
+id = "TKF_free_healthcare"
+x = 10
+y = 17
+cost = "medium"
+prerequisites = [["TKF_public_energy"]]
+icon = "Generic_Red_Crescent"
+filters = ["FOCUS_FILTER_STABILITY"]
+reward = """
+increase_healthcare_budget = yes
+add_stability = 0.03
+"""
+ai = 10
+name_en = "Free Public Healthcare"
+desc_en = "Contribution fees and private hospital surcharges are abolished. Every citizen is treated in public hospitals free of charge."
+name_tr = "Parasız Kamusal Sağlık"
+desc_tr = "Katkı payları ve özel hastane fark ücretleri kaldırılıyor. Her yurttaş kamu hastanelerinde ücretsiz tedavi ediliyor."
+
+[[focus]]
+id = "TKF_free_education"
+x = 12
+y = 17
+cost = "medium"
+prerequisites = [["TKF_village_coops"]]
+icon = "free_higher_education"
+filters = ["FOCUS_FILTER_STABILITY"]
+reward = """
+increase_education_budget = yes
+add_stability = 0.02
+"""
+ai = 10
+name_en = "Free Education"
+desc_en = "Schools stop asking families for donations, universities stop charging fees, and every student gets a free lunch."
+name_tr = "Parasız Eğitim"
+desc_tr = "Okullar ailelerden bağış istemiyor, üniversiteler harç almıyor ve her öğrenciye ücretsiz öğle yemeği veriliyor."
+
+[[focus]]
+id = "TKF_right_to_housing"
+x = 10
+y = 18
+cost = "medium"
+prerequisites = [["TKF_free_healthcare"]]
+icon = "Generic_Major_City"
+filters = ["FOCUS_FILTER_INDUSTRY"]
+reward = """
+random_owned_controlled_state = {
+	limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+add_stability = 0.02
+"""
+ai = 10
+name_en = "The Right to Housing"
+desc_en = "Housing cooperatives build on public land at cost, and rents in the big cities are capped."
+name_tr = "Barınma Hakkı"
+desc_tr = "Konut kooperatifleri kamu arazisinde maliyetine ev yapıyor, büyük şehirlerde kiralara tavan getiriliyor."
+
+[[focus]]
+id = "TKF_protect_nature"
+x = 12
+y = 18
+cost = "small"
+prerequisites = [["TKF_free_education"]]
+icon = "green_biomass_plant"
+filters = ["FOCUS_FILTER_STABILITY"]
+reward = """
+add_stability = 0.02
+add_popularity = { ideology = communism popularity = 0.01 }
+"""
+ai = 10
+name_en = "From Bergama to Kaz Daglari"
+desc_en = "Villagers in Bergama fought cyanide gold mining for twenty years, and thousands camped on the Kaz Mountains to save its forests. Mining licences in protected areas are revoked."
+name_tr = "Bergama'dan Kaz Dağları'na: Doğayı Koru"
+desc_tr = "Bergama köylüleri siyanürlü altın madenciliğine karşı yirmi yıl direndi; binlerce kişi Kaz Dağları'nın ormanlarını kurtarmak için kamp kurdu. Koruma alanlarındaki maden ruhsatları iptal ediliyor."
+
+[[focus]]
+id = "TKF_planned_economy"
+x = 11
+y = 19
+cost = "large"
+prerequisites = [["TKF_right_to_housing"], ["TKF_protect_nature"]]
+icon = "five_year_plan3"
+filters = ["FOCUS_FILTER_TURKISH_ECONOMY"]
+reward = """
+add_ideas = TKF_planned_economy_idea
+"""
+ai = 10
+name_en = "A Planned Economy"
+desc_en = "Public banks, energy, land and industry now follow one five-year plan drawn up by elected councils instead of by the market."
+name_tr = "Planlı Ekonomi"
+desc_tr = "Kamu bankaları, enerji, toprak ve sanayi artık piyasa yerine seçilmiş kurulların hazırladığı tek bir beş yıllık plana göre işliyor."
+
+[[focus]]
+id = "TKF_nazim_hikmet"
+x = 17
+y = 14
+cost = "small"
+icon = "film_industry"
+filters = ["FOCUS_FILTER_POLITICAL"]
+available = """
+has_completed_focus = TKF_main_congress
+"""
+reward = """
+add_political_power = 25
+add_popularity = { ideology = communism popularity = 0.02 }
+"""
+ai = 10
+name_en = "The Legacy of Nazim Hikmet"
+desc_en = "The poet died in exile in Moscow in 1963 and was stripped of his citizenship. His remains come home to be buried in Anatolia, as he asked in his poem."
+name_tr = "Nâzım Hikmet'in Mirası"
+desc_tr = "Şair 1963'te Moskova'da sürgünde öldü ve vatandaşlıktan çıkarılmıştı. Naaşı, şiirinde istediği gibi Anadolu'da toprağa verilmek üzere eve dönüyor."
+
+[[focus]]
+id = "TKF_village_institutes"
+x = 16
+y = 15
+cost = "medium"
+prerequisites = [["TKF_nazim_hikmet"]]
+icon = "university"
+filters = ["FOCUS_FILTER_STABILITY"]
+reward = """
+add_ideas = TKF_village_institutes_idea
+"""
+ai = 10
+name_en = "Reopen the Village Institutes"
+desc_en = "From 1940 to 1954 the Village Institutes trained peasant children as teachers who built their own schools. They open again in every region."
+name_tr = "Köy Enstitülerini Aç"
+desc_tr = "1940'tan 1954'e kadar Köy Enstitüleri köy çocuklarını kendi okullarını yapan öğretmenler olarak yetiştirdi. Her bölgede yeniden açılıyorlar."
+
+[[focus]]
+id = "TKF_peoples_houses"
+x = 18
+y = 15
+cost = "small"
+prerequisites = [["TKF_nazim_hikmet"]]
+icon = "Generic_Socialist_Propaganda"
+filters = ["FOCUS_FILTER_STABILITY"]
+reward = """
+add_stability = 0.02
+add_popularity = { ideology = communism popularity = 0.01 }
+"""
+ai = 10
+name_en = "The People's Houses"
+desc_en = "The People's Houses of the 1930s gave every town a library, a theatre and a stage for debate. They come back as public cultural centres."
+name_tr = "Halkevleri"
+desc_tr = "1930'ların Halkevleri her kasabaya bir kütüphane, bir tiyatro ve bir tartışma kürsüsü vermişti. Kamusal kültür merkezleri olarak geri dönüyorlar."
+
+[[focus]]
+id = "TKF_tip_legacy"
+x = 16
+y = 16
+cost = "small"
+prerequisites = [["TKF_village_institutes"]]
+icon = "parliament_box"
+filters = ["FOCUS_FILTER_POLITICAL"]
+reward = """
+add_political_power = 50
+add_popularity = { ideology = communism popularity = 0.02 }
+"""
+ai = 10
+name_en = "The Legacy of the Workers' Party"
+desc_en = "In 1965 the Workers' Party of Turkey, led by Mehmet Ali Aybar and Behice Boran, entered Parliament with fifteen deputies. Their speeches are taught as the start of a parliamentary left."
+name_tr = "TİP'in Mirası: Aybar ve Boran"
+desc_tr = "1965'te Mehmet Ali Aybar ve Behice Boran'ın önderlik ettiği Türkiye İşçi Partisi on beş milletvekiliyle Meclis'e girdi. Konuşmaları parlamenter solun başlangıcı olarak okutuluyor."
+
+[[focus]]
+id = "TKF_peace_and_brotherhood"
+x = 18
+y = 16
+cost = "medium"
+prerequisites = [["TKF_peoples_houses"]]
+icon = "Generic_Liberation"
+filters = ["FOCUS_FILTER_STABILITY"]
+reward = """
+add_stability = 0.03
+if = {
+	limit = { NOT = { has_country_flag = TUR_PKK_tamed } }
+	custom_effect_tooltip = AU_pkk_aggro_down5_tt
+	add_to_variable = { TUR_PKK_aggro = -5 }
+}
+"""
+ai = 10
+name_en = "Peace and Brotherhood"
+desc_en = "The Kurdish question gets a political answer: education in the mother tongue, elected local government and an end to the trustees."
+name_tr = "Barış ve Kardeşlik"
+desc_tr = "Kürt meselesine siyasi bir cevap veriliyor: anadilde eğitim, seçilmiş yerel yönetimler ve kayyumlara son."
+
+[[focus]]
+id = "TKF_cuba_solidarity"
+x = 16
+y = 17
+cost = "small"
+prerequisites = [["TKF_tip_legacy"]]
+icon = "Fight_for_Freedom"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
+reward = """
+add_political_power = 25
+if = {
+	limit = { country_exists = CUB }
+	CUB = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+	add_opinion_modifier = { target = CUB modifier = new_embassies }
+}
+"""
+ai = 10
+name_en = "Solidarity with Cuba"
+desc_en = "Turkish doctors train in Havana, Cuban doctors come to Anatolia's villages, and Turkey votes every year against the embargo."
+name_tr = "Küba ile Dayanışma"
+desc_tr = "Türk doktorlar Havana'da eğitim alıyor, Kübalı doktorlar Anadolu köylerine geliyor ve Türkiye her yıl ambargoya karşı oy veriyor."
+
+[[focus]]
+id = "TKF_latin_america"
+x = 18
+y = 17
+cost = "medium"
+prerequisites = [["TKF_peace_and_brotherhood"]]
+icon = "a_new_international"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
+reward = """
+add_political_power = 50
+if = {
+	limit = { country_exists = VEN }
+	VEN = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+}
+if = {
+	limit = { country_exists = BOL }
+	BOL = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+}
+if = {
+	limit = { country_exists = BRA }
+	BRA = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+}
+"""
+ai = 10
+name_en = "Closer to Latin America"
+desc_en = "Ankara opens embassies and trade offices across Latin America and joins its left-wing governments in calling for a fairer world economy."
+name_tr = "Latin Amerika ile Yakınlaşma"
+desc_tr = "Ankara Latin Amerika'nın dört bir yanında büyükelçilik ve ticaret ofisi açıyor, oranın sol hükümetleriyle birlikte daha adil bir dünya ekonomisi istiyor."
+
+[[focus]]
+id = "TKF_nato_referendum"
+x = 16
+y = 18
+cost = "medium"
+prerequisites = [["TKF_cuba_solidarity"]]
+icon = "renounce_nato"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
+reward = """
+add_stability = 0.02
+add_war_support = 0.02
+set_country_flag = TKF_nato_referendum_held
+if = {
+	limit = { country_exists = USA }
+	USA = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+}
+"""
+ai = 10
+name_en = "A NATO Referendum"
+desc_en = "Turkey joined NATO in 1952 without asking anyone. The people are asked now, and the campaign alone shakes Washington."
+name_tr = "NATO Referandumu"
+desc_tr = "Türkiye 1952'de NATO'ya kimseye sormadan girdi. Şimdi halka soruluyor; kampanya bile Washington'u sarsmaya yetiyor."
+
+[[focus]]
+id = "TKF_neither_us_nor_eu"
+x = 18
+y = 18
+cost = "medium"
+prerequisites = [["TKF_latin_america"]]
+icon = "end_of_nato"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
+reward = """
+add_political_power = 75
+if = {
+	limit = { country_exists = USA }
+	USA = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+}
+if = {
+	limit = { country_exists = GER }
+	GER = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+}
+"""
+ai = 10
+name_en = "Neither the US nor the EU"
+desc_en = "Turkey stops asking Brussels for membership and Washington for permission. Trade with everyone, alliances with no one."
+name_tr = "Ne ABD Ne AB"
+desc_tr = "Türkiye Brüksel'den üyelik, Washington'dan izin istemeyi bırakıyor. Herkesle ticaret, kimseyle ittifak yok."
+
+[[focus]]
+id = "TKF_independent_turkey"
+x = 17
+y = 19
+cost = "large"
+prerequisites = [["TKF_nato_referendum"], ["TKF_neither_us_nor_eu"]]
+icon = "Focus_Liberationist"
+filters = ["FOCUS_FILTER_POLITICAL"]
+reward = """
+add_ideas = TKF_independent_turkey_idea
+add_popularity = { ideology = communism popularity = 0.02 }
+"""
+ai = 10
+name_en = "An Independent Turkey"
+desc_en = "Fully independent, as the founders of the Republic promised: no foreign bases, no foreign debt and a foreign policy made in Ankara alone."
+name_tr = "Bağımsız Türkiye"
+desc_tr = "Cumhuriyet'in kurucularının vaat ettiği gibi tam bağımsız: yabancı üs yok, dış borç yok ve yalnızca Ankara'da yapılan bir dış politika."
