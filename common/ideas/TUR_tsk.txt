@@ -1,0 +1,61 @@
+# TUR.20: spirits of the TSK junta depth branches (tools/focus_specs/tsk_junta.toml).
+ideas = {
+	country = {
+		TAK_state_planning_idea = {
+			picture = man_five_year_plan_industry
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_buildings_factor = 0.08
+				production_factory_max_efficiency_factor = 0.03
+			}
+		}
+		TAK_mobilization_economy_idea = {
+			picture = generic_military_industry
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.05
+				production_factory_max_efficiency_factor = 0.05
+				war_support_factor = 0.03
+				consumer_goods_factor = 0.02
+			}
+		}
+		TAK_yok_idea = {
+			picture = jap_supremacy_of_technology
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.03
+				stability_factor = -0.02
+			}
+		}
+		TAK_mgk_secretariat_idea = {
+			picture = professional_officer_corps_spirit
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.1
+			}
+		}
+		TAK_guided_democracy_idea = {
+			picture = Presidential_republic
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.08
+				political_power_factor = -0.05
+			}
+		}
+		TAK_national_security_state_idea = {
+			picture = joint_forces_of_military
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.1
+				army_morale_factor = 0.05
+				stability_factor = -0.05
+			}
+		}
+	}
+}

@@ -1,0 +1,423 @@
+# TUR.20 TSK junta depth (tools/plans/2.0.3-TUR.20-yollar-plan.md section 2): an economy branch under Economic
+# Powerhouse (x 25-29, rows 6-8), foreign policy under the four NATO leaves (x 34-40, rows 4-5) and the end of the
+# junta (x 17-21, rows 15-19), which opens after the National Stabilization Act and splits into a guided democracy or a
+# permanent regime.
+tree_file = "common/national_focus/MD_TUR_TSK.txt"
+marker = "TUR.20 TSK junta depth"
+
+[[focus]]
+id = "TAK_grow_oyak"
+x = 25
+y = 6
+cost = "medium"
+prerequisites = [["TAK_economic_forge"]]
+icon = "industrial_complexes"
+filters = ["FOCUS_FILTER_INDUSTRY"]
+reward = """
+add_political_power = 50
+random_owned_controlled_state = {
+	limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+ai = 10
+name_en = "Expand OYAK"
+desc_en = "The Armed Forces Pension Fund already owns carmakers, cement and steel. Under the junta it becomes the state's favourite investor: every officer is a shareholder, and every new plant is a reason to keep the army in charge."
+name_tr = "OYAK'ı Büyüt"
+desc_tr = "Ordu Yardımlaşma Kurumu zaten otomobil, çimento ve çelik fabrikalarının sahibi. Cunta döneminde devletin gözde yatırımcısı oluyor: her subay bir hissedar, her yeni fabrika da ordunun yönetimde kalması için bir sebep."
+
+[[focus]]
+id = "TAK_rebuild_mke"
+x = 27
+y = 6
+cost = "medium"
+prerequisites = [["TAK_economic_forge"]]
+icon = "MKE"
+filters = ["FOCUS_FILTER_INDUSTRY"]
+reward = """
+random_owned_controlled_state = {
+	limit = { is_core_of = ROOT free_building_slots = { building = arms_factory size > 0 include_locked = yes } }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+add_tech_bonus = { name = TAK_rebuild_mke bonus = 0.5 uses = 1 category = CAT_infantry_weapons }
+"""
+ai = 10
+name_en = "Rebuild MKE"
+desc_en = "The Mechanical and Chemical Industry Corporation in Kirikkale once made every rifle and shell the army used. We give it back its budget, its engineers and its old role as the arsenal of the Republic."
+name_tr = "MKE'yi Yeniden Kur"
+desc_tr = "Makine ve Kimya Endüstrisi Kurumu bir zamanlar ordunun kullandığı her tüfeği ve mermiyi Kırıkkale'de üretirdi. Bütçesini, mühendislerini ve Cumhuriyet'in cephaneliği olma görevini ona geri veriyoruz."
+
+[[focus]]
+id = "TAK_aselsan_roketsan"
+x = 29
+y = 6
+cost = "medium"
+prerequisites = [["TAK_economic_forge"]]
+icon = "rocketry"
+filters = ["FOCUS_FILTER_INDUSTRY"]
+reward = """
+add_tech_bonus = { name = TAK_aselsan_roketsan bonus = 0.5 uses = 2 category = CAT_military_electronics }
+add_tech_bonus = { name = TAK_aselsan_roketsan bonus = 0.5 uses = 1 category = CAT_missiles }
+"""
+ai = 10
+name_en = "ASELSAN and ROKETSAN"
+desc_en = "Both firms were founded by the army's own foundations, ASELSAN after the 1974 embargo taught us what depending on others costs. Their order books are now filled by the General Staff, not by tenders."
+name_tr = "ASELSAN ve ROKETSAN"
+desc_tr = "İki şirketi de ordunun vakıfları kurdu; ASELSAN, 1974 ambargosu başkasına muhtaç olmanın bedelini öğrettikten sonra doğdu. Sipariş defterlerini artık ihaleler değil Genelkurmay dolduruyor."
+
+[[focus]]
+id = "TAK_state_planning"
+x = 25
+y = 7
+cost = "medium"
+prerequisites = [["TAK_grow_oyak"]]
+icon = "five_year_plan3"
+filters = ["FOCUS_FILTER_INDUSTRY"]
+reward = """
+add_timed_idea = { idea = TAK_state_planning_idea days = 730 }
+"""
+ai = 10
+name_en = "State Planning Organization"
+desc_en = "The 1960 junta created the State Planning Organization so that the economy would follow a plan, not a party. We give the planners the last word again and draw up a five-year plan for the whole country."
+name_tr = "Devlet Planlama Teşkilatı"
+desc_tr = "1960 cuntası Devlet Planlama Teşkilatı'nı ekonomi bir partiye değil bir plana uysun diye kurmuştu. Son sözü yeniden planlamacılara veriyor ve bütün ülke için bir beş yıllık plan hazırlıyoruz."
+
+[[focus]]
+id = "TAK_strategic_stockpiles"
+x = 27
+y = 7
+cost = "medium"
+prerequisites = [["TAK_rebuild_mke"]]
+icon = "ARM_seize_stockpiles"
+filters = ["FOCUS_FILTER_INDUSTRY"]
+reward = """
+add_equipment_to_stockpile = { type = infantry_weapons_type amount = 3000 producer = TUR }
+add_manpower = 10000
+"""
+ai = 10
+name_en = "Strategic Stockpiles"
+desc_en = "Fuel, grain, ammunition and spare parts are stored in depots across Anatolia, enough to fight for months without a single foreign shipment."
+name_tr = "Stratejik Stoklar"
+desc_tr = "Akaryakıt, tahıl, cephane ve yedek parça Anadolu'nun dört bir yanındaki depolara konuyor; dışarıdan tek bir sevkiyat gelmeden aylarca savaşmaya yetecek kadar."
+
+[[focus]]
+id = "TAK_mobilization_economy"
+x = 29
+y = 8
+cost = "large"
+prerequisites = [["TAK_state_planning"], ["TAK_strategic_stockpiles"], ["TAK_aselsan_roketsan"]]
+icon = "mobilization_plan"
+filters = ["FOCUS_FILTER_INDUSTRY"]
+reward = """
+add_ideas = TAK_mobilization_economy_idea
+random_owned_controlled_state = {
+	limit = { is_core_of = ROOT free_building_slots = { building = arms_factory size > 0 include_locked = yes } }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+"""
+ai = 10
+name_en = "Mobilization Economy"
+desc_en = "Factories, railways and depots now answer to one plan drawn up by the General Staff. In peace they build the country; in war they can switch to the front within weeks."
+name_tr = "Seferberlik Ekonomisi"
+desc_tr = "Fabrikalar, demiryolları ve depolar artık Genelkurmay'ın hazırladığı tek bir plana bağlı. Barışta ülkeyi kuruyor, savaşta birkaç hafta içinde cepheye dönebiliyorlar."
+
+[[focus]]
+id = "TAK_shanghai_cooperation"
+x = 34
+y = 4
+cost = "medium"
+prerequisites = [["TAK_draw_closer_ties_with_russia"]]
+icon = "align_to_china"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
+reward = """
+add_political_power = 50
+if = {
+	limit = { country_exists = SOV }
+	SOV = { add_opinion_modifier = { target = ROOT modifier = military_cooperation } }
+}
+if = {
+	limit = { country_exists = CHI }
+	CHI = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+	add_opinion_modifier = { target = CHI modifier = new_embassies }
+}
+if = {
+	limit = { country_exists = USA }
+	USA = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+}
+"""
+ai = 10
+name_en = "Shanghai Cooperation Organisation"
+desc_en = "In 2002 the Secretary General of the National Security Council said Turkey should look to Russia and Iran instead of the EU. We follow his advice and ask for a seat at the Shanghai table."
+name_tr = "Şanghay İşbirliği Örgütü"
+desc_tr = "2002'de Millî Güvenlik Kurulu Genel Sekreteri, Türkiye'nin AB yerine Rusya ve İran'a yönelmesi gerektiğini söylemişti. Bu tavsiyeye uyuyor ve Şanghay masasında bir sandalye istiyoruz."
+
+[[focus]]
+id = "TAK_buy_s400"
+x = 34
+y = 5
+cost = "medium"
+prerequisites = [["TAK_shanghai_cooperation"]]
+icon = "air_defense"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
+reward = """
+add_tech_bonus = { name = TAK_buy_s400 bonus = 1.0 uses = 1 category = CAT_surface_to_air_missiles }
+if = {
+	limit = { country_exists = SOV }
+	SOV = { add_opinion_modifier = { target = ROOT modifier = military_cooperation } }
+}
+if = {
+	limit = { country_exists = USA }
+	USA = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+}
+"""
+ai = 10
+name_en = "Buy the S-400"
+desc_en = "Washington would not sell us Patriots on our terms, so Moscow will sell us the S-400. The batteries guard Ankara, and the Americans can protest as much as they like."
+name_tr = "S-400 Al"
+desc_tr = "Washington bize Patriot'u bizim şartlarımızla satmadı, Moskova da S-400'ü satacak. Bataryalar Ankara'yı koruyor; Amerikalılar istediği kadar itiraz edebilir."
+
+[[focus]]
+id = "TAK_regional_security_pact"
+x = 36
+y = 4
+cost = "medium"
+prerequisites = [["TAK_guard_the_iran"]]
+icon = "align_to_iran"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
+reward = """
+add_political_power = 50
+add_stability = 0.02
+if = {
+	limit = { country_exists = PER }
+	PER = { add_opinion_modifier = { target = ROOT modifier = military_cooperation } }
+	add_opinion_modifier = { target = PER modifier = military_cooperation }
+}
+"""
+ai = 10
+name_en = "Regional Security Pact"
+desc_en = "The protection treaties with Iran grow into a standing pact: shared intelligence on the border, joint patrols against smugglers and a hotline between the two general staffs."
+name_tr = "Bölgesel Güvenlik Paktı"
+desc_tr = "İran'la koruma antlaşmaları kalıcı bir pakta dönüşüyor: sınırda ortak istihbarat, kaçakçılara karşı ortak devriyeler ve iki genelkurmay arasında doğrudan bir hat."
+
+[[focus]]
+id = "TAK_balkan_peace_force"
+x = 38
+y = 4
+cost = "medium"
+prerequisites = [["TAK_guard_the_balkans"]]
+icon = "align_to_bosnia"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
+reward = """
+army_experience = 10
+if = {
+	limit = { country_exists = BOS }
+	BOS = { add_opinion_modifier = { target = ROOT modifier = military_cooperation } }
+}
+if = {
+	limit = { country_exists = ALB }
+	ALB = { add_opinion_modifier = { target = ROOT modifier = military_cooperation } }
+}
+if = {
+	limit = { country_exists = BUL }
+	BUL = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+}
+"""
+ai = 10
+name_en = "Balkan Peace Force"
+desc_en = "Turkish battalions served in Bosnia and Kosovo under foreign flags. Now the Balkans get a peace force led from Ankara, trained by our officers and welcome in Sarajevo and Tirana."
+name_tr = "Balkan Barış Gücü"
+desc_tr = "Türk taburları Bosna'da ve Kosova'da başkalarının bayrağı altında görev yaptı. Şimdi Balkanlar'ın Ankara'dan yönetilen, subaylarımızın eğittiği, Saraybosna'da ve Tiran'da kapısı açık bir barış gücü var."
+
+[[focus]]
+id = "TAK_incirlik_bargain"
+x = 40
+y = 4
+cost = "medium"
+prerequisites = [["TAK_nato_military_competitions"]]
+icon = "military_bases"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
+reward = """
+add_political_power = 75
+add_equipment_to_stockpile = { type = infantry_weapons_type amount = 2000 producer = USA }
+if = {
+	limit = { country_exists = USA }
+	USA = { add_opinion_modifier = { target = ROOT modifier = military_cooperation } }
+}
+"""
+ai = 10
+name_en = "The Incirlik Bargain"
+desc_en = "The Americans need Incirlik more than they admit. The base stays open, but every year of lease now has a price: weapons, credit and silence about our internal affairs."
+name_tr = "İncirlik Pazarlığı"
+desc_tr = "Amerikalıların İncirlik'e ihtiyacı itiraf ettiklerinden fazla. Üs açık kalıyor, ama her kira yılının artık bir bedeli var: silah, kredi ve iç işlerimiz hakkında sessizlik."
+
+[[focus]]
+id = "TAK_nato_command"
+x = 40
+y = 5
+cost = "large"
+prerequisites = [["TAK_incirlik_bargain"]]
+icon = "nato_standards"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
+reward = """
+army_experience = 20
+add_tech_bonus = { name = TAK_nato_command bonus = 0.5 uses = 1 category = land_doctrine }
+"""
+ai = 10
+name_en = "Demand a NATO Command"
+desc_en = "The second largest army in NATO commands little in it. We demand a major allied command for a Turkish general, and with it a say in every plan that touches our region."
+name_tr = "NATO'da Komuta Talebi"
+desc_tr = "NATO'nun en büyük ikinci ordusu ittifakta pek az şeye komuta ediyor. Bir Türk generali için önemli bir müttefik komutanlığı, onunla birlikte de bölgemizi ilgilendiren her planda söz hakkı istiyoruz."
+
+[[focus]]
+id = "TAK_consultative_assembly"
+x = 19
+y = 15
+cost = "medium"
+icon = "parliament_box"
+filters = ["FOCUS_FILTER_POLITICAL"]
+available = "has_completed_focus = TAK_national_stabilization"
+reward = """
+add_political_power = 75
+add_stability = 0.02
+"""
+ai = 10
+name_en = "Consultative Assembly"
+desc_en = "In 1981 the junta appointed a Consultative Assembly to write the new order. We do the same: a hall of hand-picked jurists, professors and retired officers who draft what the generals will sign."
+name_tr = "Danışma Meclisi"
+desc_tr = "1981'de cunta yeni düzeni yazsın diye bir Danışma Meclisi atamıştı. Biz de aynısını yapıyoruz: generallerin imzalayacağı metni hazırlayan, özenle seçilmiş hukukçular, profesörler ve emekli subaylardan oluşan bir meclis."
+
+[[focus]]
+id = "TAK_found_yok"
+x = 17
+y = 16
+cost = "medium"
+prerequisites = [["TAK_consultative_assembly"]]
+icon = "university"
+filters = ["FOCUS_FILTER_POLITICAL"]
+reward = """
+add_ideas = TAK_yok_idea
+"""
+ai = 10
+name_en = "Council of Higher Education"
+desc_en = "Campuses were battlefields before the coup. The Council of Higher Education puts every university under one board in Ankara: research money flows, and students learn to keep quiet."
+name_tr = "YÖK'ü Kur"
+desc_tr = "Darbeden önce kampüsler savaş alanıydı. Yükseköğretim Kurulu bütün üniversiteleri Ankara'daki tek bir kurula bağlıyor: araştırma parası akıyor, öğrenciler de susmayı öğreniyor."
+
+[[focus]]
+id = "TAK_strengthen_mgk"
+x = 21
+y = 16
+cost = "medium"
+prerequisites = [["TAK_consultative_assembly"]]
+icon = "focus_generic_national_security"
+filters = ["FOCUS_FILTER_POLITICAL"]
+reward = """
+add_ideas = TAK_mgk_secretariat_idea
+"""
+ai = 10
+name_en = "Strengthen the MGK Secretariat"
+desc_en = "The National Security Council is no longer an advisory body. Its secretariat drafts the security doctrine, reads every ministry's files and tells the cabinet what the red book requires."
+name_tr = "MGK Genel Sekreterliğini Güçlendir"
+desc_tr = "Millî Güvenlik Kurulu artık bir danışma organı değil. Genel Sekreterliği güvenlik belgesini yazıyor, her bakanlığın dosyasını okuyor ve kabineye kırmızı kitabın neyi gerektirdiğini söylüyor."
+
+[[focus]]
+id = "TAK_constitutional_referendum"
+x = 19
+y = 17
+cost = "large"
+prerequisites = [["TAK_found_yok"], ["TAK_strengthen_mgk"]]
+icon = "adopt_the_peoples_constitution"
+filters = ["FOCUS_FILTER_POLITICAL"]
+reward = """
+add_stability = 0.05
+add_political_power = 50
+set_temp_variable = { party_index = 22 } set_temp_variable = { party_popularity_increase = 5 } set_temp_variable = { temp_outlook_increase = 5 } change_relative_party_popularity = yes
+"""
+ai = 10
+name_en = "Constitutional Referendum"
+desc_en = "The new constitution goes to the people with a single question and a single answer on the posters. A yes vote also makes the head of the junta president for seven years."
+name_tr = "Anayasa Referandumu"
+desc_tr = "Yeni anayasa tek bir soruyla halka gidiyor; afişlerde tek bir cevap var. Evet oyu aynı zamanda cuntanın başını yedi yıllığına cumhurbaşkanı yapıyor."
+
+[[focus]]
+id = "TAK_return_to_barracks"
+x = 17
+y = 18
+cost = "medium"
+prerequisites = [["TAK_constitutional_referendum"]]
+mutually_exclusive = ["TAK_national_security_state"]
+icon = "elections4"
+filters = ["FOCUS_FILTER_POLITICAL"]
+reward = """
+add_stability = 0.05
+add_war_support = -0.02
+set_temp_variable = { party_index = 1 } set_temp_variable = { party_popularity_increase = 5 } set_temp_variable = { temp_outlook_increase = 5 } change_relative_party_popularity = yes
+set_temp_variable = { party_index = 22 } set_temp_variable = { party_popularity_increase = -5 } set_temp_variable = { temp_outlook_increase = -5 } change_relative_party_popularity = yes
+"""
+ai = 10
+name_en = "Return to the Barracks"
+desc_en = "The army has done its duty. Party bans are lifted one by one, the generals take off their uniforms, and the country is promised elections, though the new parties must be approved by the National Security Council."
+name_tr = "Kışlaya Dönüş"
+desc_tr = "Ordu görevini yaptı. Parti yasakları birer birer kalkıyor, generaller üniformalarını çıkarıyor ve ülkeye seçim sözü veriliyor; ama yeni partilerin Millî Güvenlik Kurulu'ndan onay alması gerekiyor."
+
+[[focus]]
+id = "TAK_national_security_state"
+x = 21
+y = 18
+cost = "medium"
+prerequisites = [["TAK_constitutional_referendum"]]
+mutually_exclusive = ["TAK_return_to_barracks"]
+icon = "TUR_military_regime"
+filters = ["FOCUS_FILTER_POLITICAL"]
+reward = """
+add_political_power = 100
+army_experience = 15
+add_stability = -0.03
+set_temp_variable = { party_index = 22 } set_temp_variable = { party_popularity_increase = 5 } set_temp_variable = { temp_outlook_increase = 5 } change_relative_party_popularity = yes
+"""
+ai = 10
+name_en = "National Security State"
+desc_en = "Why hand power back to the parties that caused the chaos? The junta stays. Every ministry gets a military adviser, and the National Security Council becomes the real cabinet."
+name_tr = "Millî Güvenlik Devleti"
+desc_tr = "Gücü kaosa sebep olan partilere neden geri verelim? Cunta kalıyor. Her bakanlığa bir askerî danışman atanıyor ve Millî Güvenlik Kurulu gerçek kabine oluyor."
+
+[[focus]]
+id = "TAK_guided_democracy"
+x = 17
+y = 19
+cost = "large"
+prerequisites = [["TAK_return_to_barracks"]]
+icon = "Election"
+filters = ["FOCUS_FILTER_POLITICAL"]
+reward = """
+if = { limit = { has_idea = end_of_the_turkish_democracy } remove_ideas = end_of_the_turkish_democracy }
+if = { limit = { has_idea = controlled_press } remove_ideas = controlled_press }
+add_ideas = TAK_guided_democracy_idea
+set_temp_variable = { party_index = 1 } set_temp_variable = { party_popularity_increase = 5 } set_temp_variable = { temp_outlook_increase = 5 } change_relative_party_popularity = yes
+"""
+ai = 10
+name_en = "Guided Democracy"
+desc_en = "Elections are held as in 1983, but only three parties may run and the generals watch from the presidential palace and the National Security Council. The press is freer, the street is calmer, and the army keeps the last word."
+name_tr = "Vesayetli Demokrasi"
+desc_tr = "1983'teki gibi seçim yapılıyor, ama yalnızca üç parti yarışabiliyor ve generaller her şeyi Çankaya'dan ve Millî Güvenlik Kurulu'ndan izliyor. Basın daha özgür, sokak daha sakin, son söz yine ordunun."
+
+[[focus]]
+id = "TAK_permanent_regime"
+x = 21
+y = 19
+cost = "large"
+prerequisites = [["TAK_national_security_state"]]
+icon = "focus_generic_military_dictatorship"
+filters = ["FOCUS_FILTER_POLITICAL"]
+reward = """
+add_ideas = TAK_national_security_state_idea
+set_temp_variable = { party_index = 22 } set_temp_variable = { party_popularity_increase = 10 } set_temp_variable = { temp_outlook_increase = 10 } change_relative_party_popularity = yes
+"""
+ai = 10
+name_en = "The Permanent Regime"
+desc_en = "The emergency is never declared over. Courts, universities, unions and the press answer to the generals, and the army is rewarded with the best of everything the state can give."
+name_tr = "Kalıcı Rejim"
+desc_tr = "Olağanüstü hâlin bittiği hiçbir zaman ilan edilmiyor. Mahkemeler, üniversiteler, sendikalar ve basın generallere hesap veriyor; ordu da devletin verebileceği her şeyin en iyisiyle ödüllendiriliyor."
