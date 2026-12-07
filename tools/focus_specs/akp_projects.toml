@@ -1,0 +1,305 @@
+# TUR.20 P2.2: the AKP big projects, in the empty block right of the AKP spine (x 32-44, rows 18-24).
+# The root hangs off TUR_AKP_victory through `available`, so no line crosses the spine.
+# Istanbul is state 1244. The Istanbul Airport focus is bypassed if the older TUR_construction_of_istabul_airport
+# is done, and Kanal Istanbul is closed if TUR_block_canal_istanbul_project is done. Spirits: common/ideas/TUR_akp_projects.txt.
+tree_file = "common/national_focus/MD_TUR_DEM.txt"
+marker = "TUR.20 AKP big projects"
+
+[[focus]]
+id = "TUR_akp_megaprojects"
+x = 38
+y = 18
+cost = "medium"
+icon = "construction3"
+filters = ["FOCUS_FILTER_INDUSTRY", "FOCUS_FILTER_EXPENDITURE"]
+available = """
+has_completed_focus = TUR_AKP_victory
+"""
+reward = """
+add_political_power = 50
+add_stability = 0.02
+"""
+ai = 12
+name_en = "The Crazy Projects"
+desc_en = "Bridges over the Bosphorus, tunnels under it, a canal beside it and the largest airport in Europe. The government calls them the crazy projects, and it means to build every one of them."
+name_tr = "Çılgın Projeler"
+desc_tr = "Boğaz'ın üzerinde köprüler, altında tüneller, yanında bir kanal ve Avrupa'nın en büyük havalimanı. Hükümet bunlara çılgın projeler diyor ve hepsini yapmaya kararlı."
+
+[[focus]]
+id = "TUR_akp_eurasia_tunnel"
+x = 32
+y = 20
+cost = "medium"
+prerequisites = [["TUR_akp_megaprojects"]]
+icon = "construct_infrastructure"
+filters = ["FOCUS_FILTER_INDUSTRY", "FOCUS_FILTER_EXPENDITURE"]
+reward = """
+1244 = {
+if = {
+limit = { is_controlled_by = ROOT }
+add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+}
+}
+add_stability = 0.02
+if = {
+limit = { has_completed_focus = TUR_marmaray }
+add_political_power = 50
+}
+subtract_from_variable = { treasury = 10.0 }
+custom_effect_tooltip = 10_billion_expense_tt
+"""
+ai = 10
+name_en = "The Eurasia Tunnel"
+desc_en = "A road tunnel under the Bosphorus will join Europe and Asia beside the Marmaray rail line. If Marmaray is already running, Istanbul will have two ways under the strait."
+name_tr = "Avrasya Tüneli"
+desc_tr = "Boğaz'ın altından geçen bir karayolu tüneli, Marmaray'ın yanında Avrupa ile Asya'yı birleştirecek. Marmaray zaten çalışıyorsa İstanbul'un boğazın altından iki yolu olacak."
+
+[[focus]]
+id = "TUR_akp_yss_bridge"
+x = 35
+y = 20
+cost = "medium"
+prerequisites = [["TUR_akp_megaprojects"]]
+icon = "strait_messina_bridge"
+filters = ["FOCUS_FILTER_INDUSTRY", "FOCUS_FILTER_EXPENDITURE"]
+reward = """
+1244 = {
+if = {
+limit = { is_controlled_by = ROOT }
+add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+}
+}
+add_stability = 0.02
+subtract_from_variable = { treasury = 15.0 }
+custom_effect_tooltip = 15_billion_expense_tt
+"""
+ai = 10
+name_en = "The Yavuz Sultan Selim Bridge"
+desc_en = "A third bridge at the northern mouth of the Bosphorus will carry the motorway and a railway around the city, so that trucks no longer cross through the middle of Istanbul."
+name_tr = "Yavuz Sultan Selim Köprüsü"
+desc_tr = "Boğaz'ın kuzey ağzındaki üçüncü köprü, otoyolu ve demiryolunu şehrin etrafından geçirecek; tırlar artık İstanbul'un ortasından geçmeyecek."
+
+[[focus]]
+id = "TUR_akp_osmangazi"
+x = 38
+y = 20
+cost = "medium"
+prerequisites = [["TUR_akp_megaprojects"]]
+icon = "infrastructure_investments"
+filters = ["FOCUS_FILTER_INDUSTRY", "FOCUS_FILTER_EXPENDITURE"]
+reward = """
+155 = {
+if = {
+limit = { is_controlled_by = ROOT }
+add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+}
+}
+156 = {
+if = {
+limit = { is_controlled_by = ROOT }
+add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+}
+}
+subtract_from_variable = { treasury = 12.0 }
+custom_effect_tooltip = 12_billion_expense_tt
+"""
+ai = 10
+name_en = "The Osmangazi Bridge"
+desc_en = "A suspension bridge over the Gulf of Izmit and a new motorway will bring Bursa and Izmir within a few hours of Istanbul."
+name_tr = "Osmangazi Köprüsü"
+desc_tr = "İzmit Körfezi üzerindeki asma köprü ve yeni otoyol, Bursa ile İzmir'i İstanbul'a birkaç saat mesafeye getirecek."
+
+[[focus]]
+id = "TUR_akp_high_speed_rail"
+x = 41
+y = 20
+cost = "medium"
+prerequisites = [["TUR_akp_megaprojects"]]
+icon = "Generic_Railroads"
+filters = ["FOCUS_FILTER_INDUSTRY", "FOCUS_FILTER_EXPENDITURE"]
+reward = """
+build_railway = {
+level = 2
+fallback = yes
+start_state = 1244
+target_state = 159
+}
+build_railway = {
+level = 2
+fallback = yes
+start_state = 159
+target_state = 1246
+}
+add_stability = 0.02
+subtract_from_variable = { treasury = 20.0 }
+custom_effect_tooltip = 20_billion_expense_tt
+"""
+ai = 10
+name_en = "High-Speed Rail"
+desc_en = "High-speed trains will run from Istanbul to Ankara and on to Konya, turning a day on the road into a few hours in a quiet carriage."
+name_tr = "Yüksek Hızlı Tren"
+desc_tr = "Yüksek hızlı trenler İstanbul'dan Ankara'ya ve oradan Konya'ya koşacak; yolda geçen bir gün, sessiz bir vagonda birkaç saate inecek."
+
+[[focus]]
+id = "TUR_akp_city_hospitals"
+x = 44
+y = 20
+cost = "medium"
+prerequisites = [["TUR_akp_megaprojects"]]
+icon = "generic_hospital"
+filters = ["FOCUS_FILTER_STABILITY", "FOCUS_FILTER_EXPENDITURE"]
+reward = """
+add_ideas = TUR_akp_city_hospitals_idea
+subtract_from_variable = { treasury = 20.0 }
+custom_effect_tooltip = 20_billion_expense_tt
+"""
+ai = 10
+name_en = "City Hospitals"
+desc_en = "Huge city hospitals built and run with private partners will replace the old state hospitals of our largest cities."
+name_tr = "Şehir Hastaneleri"
+desc_tr = "Özel ortaklarla yapılıp işletilen dev şehir hastaneleri, büyük şehirlerimizin eski devlet hastanelerinin yerini alacak."
+
+[[focus]]
+id = "TUR_akp_istanbul_airport"
+x = 36
+y = 22
+cost = "large"
+prerequisites = [["TUR_akp_yss_bridge", "TUR_akp_osmangazi"]]
+icon = "build_new_airports"
+filters = ["FOCUS_FILTER_INDUSTRY", "FOCUS_FILTER_EXPENDITURE"]
+bypass = """
+has_completed_focus = TUR_construction_of_istabul_airport
+"""
+reward = """
+1244 = {
+if = {
+limit = { is_controlled_by = ROOT }
+add_building_construction = { type = air_base level = 3 instant_build = yes }
+}
+}
+add_ideas = TUR_akp_aviation_hub
+subtract_from_variable = { treasury = 20.0 }
+custom_effect_tooltip = 20_billion_expense_tt
+"""
+ai = 10
+name_en = "Istanbul Airport"
+desc_en = "North of the city, on old mines and forest, the largest airport in Europe will turn Istanbul into the crossroads of the world's air routes."
+name_tr = "İstanbul Havalimanı"
+desc_tr = "Şehrin kuzeyinde, eski maden ocakları ve ormanlık alan üzerinde kurulacak Avrupa'nın en büyük havalimanı, İstanbul'u dünyanın hava yollarının kavşağı yapacak."
+
+[[focus]]
+id = "TUR_akp_togg"
+x = 41
+y = 22
+cost = "medium"
+prerequisites = [["TUR_akp_high_speed_rail"]]
+icon = "electric_car"
+filters = ["FOCUS_FILTER_INDUSTRY", "FOCUS_FILTER_RESEARCH"]
+available = """
+date > 2017.1.1
+"""
+reward = """
+155 = {
+if = {
+limit = { is_controlled_by = ROOT }
+add_extra_state_shared_building_slots = 2
+add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+}
+}
+add_tech_bonus = {
+name = TUR_akp_togg
+bonus = 0.5
+uses = 1
+category = CAT_industry
+}
+subtract_from_variable = { treasury = 10.0 }
+custom_effect_tooltip = 10_billion_expense_tt
+"""
+ai = 10
+name_en = "TOGG: A National Car"
+desc_en = "Five Turkish companies will build the country's own electric car at a new plant in Gemlik, near Bursa."
+name_tr = "TOGG: Yerli Otomobil"
+desc_tr = "Beş Türk şirketi, ülkenin kendi elektrikli otomobilini Bursa yakınlarında, Gemlik'teki yeni fabrikada üretecek."
+
+[[focus]]
+id = "TUR_akp_health_transformation"
+x = 44
+y = 22
+cost = "medium"
+prerequisites = [["TUR_akp_city_hospitals"]]
+icon = "health_care_reform"
+filters = ["FOCUS_FILTER_STABILITY", "FOCUS_FILTER_EXPENDITURE"]
+reward = """
+if = {
+limit = { has_idea = TUR_akp_city_hospitals_idea }
+swap_ideas = { remove_idea = TUR_akp_city_hospitals_idea add_idea = TUR_akp_health_transformation_idea }
+}
+else = { add_ideas = TUR_akp_health_transformation_idea }
+subtract_from_variable = { treasury = 10.0 }
+custom_effect_tooltip = 10_billion_expense_tt
+"""
+ai = 10
+name_en = "The Health Transformation Programme"
+desc_en = "One social security system, a family doctor for every household and hospitals that no longer turn the poor away."
+name_tr = "Sağlıkta Dönüşüm Programı"
+desc_tr = "Tek bir sosyal güvenlik sistemi, her haneye bir aile hekimi ve artık yoksulu kapıdan çevirmeyen hastaneler."
+
+[[focus]]
+id = "TUR_akp_canakkale_1915"
+x = 34
+y = 24
+cost = "medium"
+prerequisites = [["TUR_akp_istanbul_airport"]]
+icon = "infrastructure"
+filters = ["FOCUS_FILTER_INDUSTRY", "FOCUS_FILTER_EXPENDITURE"]
+reward = """
+1245 = {
+if = {
+limit = { is_controlled_by = ROOT }
+add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+}
+}
+934 = {
+if = {
+limit = { is_controlled_by = ROOT }
+add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+}
+}
+add_stability = 0.03
+subtract_from_variable = { treasury = 15.0 }
+custom_effect_tooltip = 15_billion_expense_tt
+"""
+ai = 10
+name_en = "The 1915 Canakkale Bridge"
+desc_en = "The longest suspension bridge in the world will cross the Dardanelles, where the Republic's founders held the line in 1915."
+name_tr = "1915 Çanakkale Köprüsü"
+desc_tr = "Dünyanın en uzun asma köprüsü, Cumhuriyet'in kurucularının 1915'te cepheyi tuttuğu Çanakkale Boğazı'nı geçecek."
+
+[[focus]]
+id = "TUR_akp_kanal_istanbul"
+x = 38
+y = 24
+cost = "large"
+prerequisites = [["TUR_akp_istanbul_airport"]]
+icon = "suez_canal_project"
+filters = ["FOCUS_FILTER_INDUSTRY", "FOCUS_FILTER_EXPENDITURE"]
+available = """
+NOT = { has_completed_focus = TUR_block_canal_istanbul_project }
+"""
+reward = """
+1244 = {
+if = {
+limit = { is_controlled_by = ROOT }
+add_extra_state_shared_building_slots = 2
+add_building_construction = { type = dockyard level = 1 instant_build = yes }
+}
+}
+add_ideas = TUR_akp_kanal_istanbul_idea
+subtract_from_variable = { treasury = 60.0 }
+custom_effect_tooltip = 60_billion_expense_tt
+"""
+ai = 6
+name_en = "Kanal Istanbul"
+desc_en = "A second strait, dug west of the city, will take the tankers off the Bosphorus. Its critics call it a disaster for the water and the treasury. The government calls it the project of the century."
+name_tr = "Kanal İstanbul"
+desc_tr = "Şehrin batısında insan eliyle kazılacak ikinci bir boğaz, tankerleri İstanbul Boğazı'ndan alacak. Eleştirenler onu suya ve hazineye bir felaket sayıyor. Hükümet ise ona asrın projesi diyor."

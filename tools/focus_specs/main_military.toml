@@ -1,0 +1,171 @@
+# TUR.20 P3: additions to the main-tree military branch, in the empty rows under it (x 1-11, rows 12-18).
+# Open to every government. The root hangs off TUR_modernization_of_armed_forces through `available`.
+# NATO's Afghanistan mission already exists (TUR_NATO_mission_in_afganistan), so the exercise focus is Anatolian Eagle.
+# Spirits: common/ideas/TUR_akp_projects.txt.
+tree_file = "common/national_focus/MD_TUR_DEM.txt"
+marker = "TUR.20 main military additions"
+
+[[focus]]
+id = "TUR_mil_professional_army"
+x = 6
+y = 12
+cost = "medium"
+icon = "army_reform"
+filters = ["FOCUS_FILTER_TURKISH_ARMS", "FOCUS_FILTER_MANPOWER"]
+available = """
+has_completed_focus = TUR_modernization_of_armed_forces
+"""
+reward = """
+add_ideas = TUR_mil_professional_army_idea
+army_experience = 15
+"""
+ai = 10
+name_en = "A Professional Army"
+desc_en = "Conscripts serve a few months and go home. Contracted professional soldiers will form the core of every brigade and stay long enough to master their weapons."
+name_tr = "Profesyonel Ordu"
+desc_tr = "Yükümlü askerler birkaç ay hizmet edip evlerine dönüyor. Sözleşmeli profesyonel askerler her tugayın çekirdeğini oluşturacak ve silahlarında usta olacak kadar uzun kalacak."
+
+[[focus]]
+id = "TUR_mil_anatolian_eagle"
+x = 1
+y = 14
+cost = "small"
+prerequisites = [["TUR_mil_professional_army"]]
+icon = "exercise_keen_sword"
+filters = ["FOCUS_FILTER_AIRCRAFT"]
+reward = """
+air_experience = 25
+add_doctrine_cost_reduction = {
+name = TUR_mil_anatolian_eagle
+cost_reduction = 0.5
+uses = 1
+category = air_doctrine
+}
+"""
+ai = 8
+name_en = "Exercise Anatolian Eagle"
+desc_en = "Every year the air forces of our allies come to Konya to fly against ours. What our pilots learn there no simulator can teach."
+name_tr = "Anadolu Kartalı Tatbikatı"
+desc_tr = "Her yıl müttefiklerimizin hava kuvvetleri bizimkilere karşı uçmak için Konya'ya geliyor. Pilotlarımızın orada öğrendiğini hiçbir simülatör öğretemez."
+
+[[focus]]
+id = "TUR_mil_f16_upgrade"
+x = 4
+y = 14
+cost = "medium"
+prerequisites = [["TUR_mil_professional_army"]]
+icon = "F16"
+filters = ["FOCUS_FILTER_AIRCRAFT", "FOCUS_FILTER_RESEARCH"]
+reward = """
+add_tech_bonus = {
+name = TUR_mil_f16_upgrade
+bonus = 0.5
+uses = 2
+category = CAT_avionics
+}
+air_experience = 10
+"""
+ai = 8
+name_en = "Modernise the F-16 Fleet"
+desc_en = "Our F-16s are the backbone of the air force. Turkish engineers will fit them with new radars, avionics and weapons so that they can fly for another twenty years."
+name_tr = "F-16 Filosunu Modernize Et"
+desc_tr = "F-16'larımız hava kuvvetlerinin bel kemiği. Türk mühendisler onlara yeni radarlar, aviyonik ve silahlar takacak, böylece yirmi yıl daha uçabilecekler."
+
+[[focus]]
+id = "TUR_mil_leopard_upgrade"
+x = 8
+y = 14
+cost = "medium"
+prerequisites = [["TUR_mil_professional_army"]]
+icon = "Generic_Refit_Tanks"
+filters = ["FOCUS_FILTER_RESEARCH", "FOCUS_FILTER_TURKISH_ARMS"]
+reward = """
+add_tech_bonus = {
+name = TUR_mil_leopard_upgrade
+bonus = 0.75
+uses = 1
+category = CAT_tank_armor
+}
+add_tech_bonus = {
+name = TUR_mil_leopard_upgrade
+bonus = 0.75
+uses = 1
+category = CAT_tank_computer_systems
+}
+army_experience = 10
+"""
+ai = 8
+name_en = "Upgrade the Leopards"
+desc_en = "The lessons of Syria showed how vulnerable our old Leopard tanks are. New armour and modern fire control will keep them in service until the Altay arrives."
+name_tr = "Leopard'ları Yükselt"
+desc_tr = "Suriye'nin dersleri eski Leopard tanklarımızın ne kadar savunmasız olduğunu gösterdi. Yeni zırh ve modern atış kontrolü onları Altay gelene kadar hizmette tutacak."
+
+[[focus]]
+id = "TUR_mil_special_forces"
+x = 11
+y = 14
+cost = "medium"
+prerequisites = [["TUR_mil_professional_army"]]
+icon = "special_air_service"
+filters = ["FOCUS_FILTER_TURKISH_ARMS", "FOCUS_FILTER_RESEARCH"]
+available = """
+has_completed_focus = TUR_special_armed_forces
+"""
+reward = """
+add_tech_bonus = {
+name = TUR_mil_special_forces
+bonus = 0.75
+uses = 2
+category = CAT_special_forces_equipment
+}
+army_experience = 15
+"""
+ai = 8
+name_en = "Expand the Special Forces"
+desc_en = "The maroon berets have proven themselves on every front. They will get more men, better equipment and their own training centres."
+name_tr = "Özel Kuvvetleri Genişlet"
+desc_tr = "Bordo bereliler her cephede kendini kanıtladı. Daha fazla personel, daha iyi teçhizat ve kendi eğitim merkezlerini alacaklar."
+
+[[focus]]
+id = "TUR_mil_defence_university"
+x = 3
+y = 16
+cost = "medium"
+prerequisites = [["TUR_mil_anatolian_eagle", "TUR_mil_f16_upgrade"]]
+icon = "military_academy"
+filters = ["FOCUS_FILTER_TURKISH_ARMS", "FOCUS_FILTER_INTERNAL_FACTION"]
+available = """
+OR = {
+date > 2016.7.15
+has_completed_focus = TUR_coup_attempt
+}
+"""
+reward = """
+set_temp_variable = { temp_opinion = 10 }
+change_the_military_opinion = yes
+add_stability = 0.03
+army_experience = 10
+"""
+ai = 8
+name_en = "The National Defence University"
+desc_en = "After the night of 15 July, the war academies will be joined into one National Defence University. Officers will be trained to serve the state, not a network within it."
+name_tr = "Millî Savunma Üniversitesi"
+desc_tr = "15 Temmuz gecesinden sonra harp okulları tek bir Millî Savunma Üniversitesi'nde birleşecek. Subaylar devlete, onun içindeki bir yapıya değil, hizmet etmek için yetişecek."
+
+[[focus]]
+id = "TUR_mil_joint_command"
+x = 6
+y = 18
+cost = "large"
+prerequisites = [["TUR_mil_defence_university"], ["TUR_mil_leopard_upgrade", "TUR_mil_special_forces"]]
+icon = "Generic_Command_Power"
+filters = ["FOCUS_FILTER_TURKISH_ARMS"]
+reward = """
+add_ideas = TUR_mil_joint_command_idea
+add_command_power = 25
+"""
+ai = 10
+name_en = "A Joint Command"
+desc_en = "Land, sea and air forces still plan their wars apart. A joint command will make them fight as one."
+name_tr = "Birleşik Komuta"
+desc_tr = "Kara, deniz ve hava kuvvetleri savaşlarını hâlâ ayrı ayrı planlıyor. Birleşik bir komuta onları tek vücut hâlinde savaştıracak."

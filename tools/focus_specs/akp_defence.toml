@@ -1,0 +1,232 @@
+# TUR.20 P2.4: the AKP defence industry, in the empty block right of the tree (x 61-70, rows 17-23).
+# The root hangs off TUR_AKP_victory through `available`. MILGEM already exists (TUR_turkish_destroyers), so the
+# naval focus is the Reis-class submarines instead. The drone and Altay focuses build on the older TUR_turkish_drones
+# and TUR_altay_tank_project when those are done. Spirits: common/ideas/TUR_akp_projects.txt.
+tree_file = "common/national_focus/MD_TUR_DEM.txt"
+marker = "TUR.20 AKP defence industry"
+
+[[focus]]
+id = "TUR_akp_ssb"
+x = 65
+y = 17
+cost = "medium"
+icon = "army_military_industryy"
+filters = ["FOCUS_FILTER_INDUSTRY", "FOCUS_FILTER_TURKISH_ARMS"]
+available = """
+has_completed_focus = TUR_AKP_victory
+"""
+reward = """
+add_ideas = TUR_akp_ssb_idea
+159 = {
+if = {
+limit = { is_controlled_by = ROOT }
+add_extra_state_shared_building_slots = 1
+add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+}
+subtract_from_variable = { treasury = 10.0 }
+custom_effect_tooltip = 10_billion_expense_tt
+"""
+ai = 12
+name_en = "The Presidency of Defence Industries"
+desc_en = "One office will decide what the armed forces buy, and it will buy Turkish whenever it can. The aim is an army that no foreign embargo can disarm."
+name_tr = "Savunma Sanayii Başkanlığı"
+desc_tr = "Silahlı kuvvetlerin ne alacağına tek bir makam karar verecek ve mümkün olan her yerde yerli alacak. Hedef, hiçbir yabancı ambargonun silahsız bırakamayacağı bir ordu."
+
+[[focus]]
+id = "TUR_akp_uav_program"
+x = 61
+y = 19
+cost = "medium"
+prerequisites = [["TUR_akp_ssb"]]
+icon = "army_uav"
+filters = ["FOCUS_FILTER_AIRCRAFT", "FOCUS_FILTER_RESEARCH"]
+reward = """
+if = {
+limit = { OR = { has_idea = turkish_drone_sector has_idea = turkish_drone_sector_buffed } }
+add_tech_bonus = {
+name = TUR_akp_uav_program
+bonus = 1.0
+uses = 2
+category = CAT_air_drones
+}
+add_tech_bonus = {
+name = TUR_akp_uav_program
+bonus = 1.0
+uses = 1
+category = CAT_land_drones
+}
+}
+else = {
+add_ideas = turkish_drone_sector
+add_tech_bonus = {
+name = TUR_akp_uav_program
+bonus = 0.5
+uses = 2
+category = CAT_air_drones
+}
+}
+subtract_from_variable = { treasury = 5.0 }
+custom_effect_tooltip = 5_billion_expense_tt
+"""
+ai = 12
+name_en = "The Armed Drone Programme"
+desc_en = "The armed drones of a small family company near Istanbul will become the pride of the army. If our drone sector already exists, the programme takes it further."
+name_tr = "SİHA Programı"
+desc_tr = "İstanbul yakınlarındaki küçük bir aile şirketinin silahlı insansız hava araçları ordunun gururu olacak. Drone sektörümüz zaten varsa program onu daha da ileri taşıyacak."
+
+[[focus]]
+id = "TUR_akp_aselsan"
+x = 64
+y = 19
+cost = "medium"
+prerequisites = [["TUR_akp_ssb"]]
+icon = "army_radar"
+filters = ["FOCUS_FILTER_RESEARCH", "FOCUS_FILTER_TURKISH_ARMS"]
+reward = """
+add_tech_bonus = {
+name = TUR_akp_aselsan
+bonus = 0.5
+uses = 2
+category = CAT_military_electronics
+}
+add_tech_bonus = {
+name = TUR_akp_aselsan
+bonus = 0.5
+uses = 1
+category = CAT_naval_electronics
+}
+subtract_from_variable = { treasury = 5.0 }
+custom_effect_tooltip = 5_billion_expense_tt
+"""
+ai = 10
+name_en = "Invest in ASELSAN"
+desc_en = "Radios, radars, fire control and electronic warfare: ASELSAN in Ankara will supply the electronics that every other national weapon needs."
+name_tr = "ASELSAN Yatırımı"
+desc_tr = "Telsizler, radarlar, atış kontrolü ve elektronik harp: Ankara'daki ASELSAN, diğer bütün millî silahların ihtiyaç duyduğu elektroniği sağlayacak."
+
+[[focus]]
+id = "TUR_akp_roketsan"
+x = 67
+y = 19
+cost = "medium"
+prerequisites = [["TUR_akp_ssb"]]
+icon = "rocketry"
+filters = ["FOCUS_FILTER_RESEARCH", "FOCUS_FILTER_TURKISH_ARMS"]
+reward = """
+add_tech_bonus = {
+name = TUR_akp_roketsan
+bonus = 0.5
+uses = 2
+category = CAT_missiles
+}
+add_tech_bonus = {
+name = TUR_akp_roketsan
+bonus = 0.5
+uses = 1
+category = CAT_surface_to_air_missiles
+}
+subtract_from_variable = { treasury = 5.0 }
+custom_effect_tooltip = 5_billion_expense_tt
+"""
+ai = 10
+name_en = "Invest in ROKETSAN"
+desc_en = "From artillery rockets to anti-ship and air defence missiles, ROKETSAN will give the army the long arm it has always had to buy abroad."
+name_tr = "ROKETSAN Yatırımı"
+desc_tr = "Topçu roketlerinden gemisavar ve hava savunma füzelerine, ROKETSAN orduya hep yurt dışından almak zorunda kaldığı uzun kolu verecek."
+
+[[focus]]
+id = "TUR_akp_reis_submarines"
+x = 70
+y = 19
+cost = "medium"
+prerequisites = [["TUR_akp_ssb"]]
+icon = "Generic_Submarine2"
+filters = ["FOCUS_FILTER_NAVY", "FOCUS_FILTER_RESEARCH"]
+reward = """
+add_tech_bonus = {
+name = TUR_akp_reis_submarines
+bonus = 0.5
+uses = 2
+category = CAT_submarines
+}
+navy_experience = 15
+subtract_from_variable = { treasury = 10.0 }
+custom_effect_tooltip = 10_billion_expense_tt
+"""
+ai = 8
+name_en = "Reis-Class Submarines"
+desc_en = "Six air-independent submarines will be built at the Golcuk shipyard, each named after a great admiral of the Ottoman fleet."
+name_tr = "Reis Sınıfı Denizaltılar"
+desc_tr = "Gölcük Tersanesi'nde, her biri Osmanlı donanmasının büyük bir amiralinin adını taşıyan altı havadan bağımsız denizaltı inşa edilecek."
+
+[[focus]]
+id = "TUR_akp_altay"
+x = 63
+y = 21
+cost = "medium"
+prerequisites = [["TUR_akp_aselsan"]]
+icon = "army_tank_industry"
+filters = ["FOCUS_FILTER_RESEARCH", "FOCUS_FILTER_TURKISH_ARMS"]
+reward = """
+if = {
+limit = { has_completed_focus = TUR_altay_tank_project }
+add_tech_bonus = {
+name = TUR_akp_altay
+bonus = 1.0
+uses = 2
+category = CAT_main_battle_tanks
+}
+}
+else = {
+add_tech_bonus = {
+name = TUR_akp_altay
+bonus = 0.5
+uses = 2
+category = CAT_main_battle_tanks
+}
+}
+army_experience = 10
+subtract_from_variable = { treasury = 10.0 }
+custom_effect_tooltip = 10_billion_expense_tt
+"""
+ai = 10
+name_en = "Put the Altay into Production"
+desc_en = "The Altay has been on the drawing board long enough. With ASELSAN's fire control it will finally roll off the line. If the Altay project is already done, the tank is ready sooner."
+name_tr = "Altay'ı Seri Üretime Al"
+desc_tr = "Altay yeterince uzun süre çizim masasında kaldı. ASELSAN'ın atış kontrolüyle sonunda üretim hattından çıkacak. Altay projesi zaten tamamlandıysa tank daha erken hazır olacak."
+
+[[focus]]
+id = "TUR_akp_native_engine"
+x = 65
+y = 23
+cost = "large"
+prerequisites = [["TUR_akp_altay"], ["TUR_akp_roketsan"]]
+icon = "URA_turbine"
+filters = ["FOCUS_FILTER_RESEARCH", "FOCUS_FILTER_INDUSTRY"]
+reward = """
+if = {
+limit = { has_idea = TUR_akp_ssb_idea }
+swap_ideas = { remove_idea = TUR_akp_ssb_idea add_idea = TUR_akp_ssb_idea_2 }
+}
+else = { add_ideas = TUR_akp_ssb_idea_2 }
+add_tech_bonus = {
+name = TUR_akp_native_engine
+bonus = 1.0
+uses = 1
+category = CAT_tank_engines
+}
+add_tech_bonus = {
+name = TUR_akp_native_engine
+bonus = 1.0
+uses = 1
+category = CAT_air_engines
+}
+subtract_from_variable = { treasury = 15.0 }
+custom_effect_tooltip = 15_billion_expense_tt
+"""
+ai = 10
+name_en = "A National Engine"
+desc_en = "Our tanks wait for German engines and our jets for American ones. A national engine programme will end the last dependence of the defence industry."
+name_tr = "Millî Motor Programı"
+desc_tr = "Tanklarımız Alman motorlarını, jetlerimiz Amerikan motorlarını bekliyor. Millî motor programı savunma sanayinin son bağımlılığını bitirecek."

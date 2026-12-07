@@ -1,0 +1,91 @@
+# TUR.20 P2.2, P2.4 and P3: spirits of the AKP big projects (tools/focus_specs/akp_projects.toml),
+# the AKP defence industry (akp_defence.toml) and the main-tree military additions (main_military.toml).
+ideas = {
+	country = {
+		TUR_akp_aviation_hub = {
+			picture = generic_infrastructure
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				population_tax_income_multiplier_modifier = 0.03
+				stability_factor = 0.02
+			}
+		}
+		TUR_akp_kanal_istanbul_idea = {
+			picture = mass_constructionism
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				population_tax_income_multiplier_modifier = 0.05
+				productivity_growth_modifier = 0.02
+				stability_factor = -0.02
+			}
+		}
+		TUR_akp_city_hospitals_idea = {
+			picture = generic_healthcare
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				health_cost_multiplier_modifier = -0.05
+				stability_factor = 0.02
+			}
+		}
+		TUR_akp_health_transformation_idea = {
+			picture = health_03
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				health_cost_multiplier_modifier = -0.10
+				stability_factor = 0.03
+				monthly_population = 0.03
+			}
+		}
+		TUR_akp_ssb_idea = {
+			picture = generic_military_industry
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_arms_factory_factor = 0.10
+				production_factory_efficiency_gain_factor = 0.03
+			}
+		}
+		TUR_akp_ssb_idea_2 = {
+			picture = fifth_generation_military_industries
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_arms_factory_factor = 0.15
+				production_factory_efficiency_gain_factor = 0.05
+				research_speed_factor = 0.03
+			}
+		}
+		TUR_mil_professional_army_idea = {
+			picture = professional_officer_corps_spirit
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				training_time_factor = -0.10
+				army_org_factor = 0.03
+				personnel_cost_multiplier_modifier = 0.05
+			}
+		}
+		TUR_mil_joint_command_idea = {
+			picture = joint_forces_of_military
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				command_power_gain_mult = 0.10
+				max_command_power = 20
+				experience_gain_army_factor = 0.05
+			}
+		}
+	}
+}
