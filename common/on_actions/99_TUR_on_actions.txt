@@ -179,6 +179,12 @@ on_actions = {
 	on_monthly_TUR = {
 		#Forced events
 		effect = {
+			# Saves from before 2.0.3-TUR.20 may still carry Millennium Dawn's 2008 refugee spirit (TUR_flavor_event.6),
+			# which nothing in the submod removes; the submod's own migration spirits replace it.
+			if = {
+				limit = { has_idea = large_refugee_population }
+				remove_ideas = large_refugee_population
+			}
 			if = {
 				limit = { country_exists = TUR }
 				TUR_parties_random = yes

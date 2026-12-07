@@ -98,6 +98,10 @@ TUR_get_rid_of_pkk = {
 				OR = {
 					check_variable = { var = TUR_PKK_strength value = 15 compare = less_than_or_equals }
 					check_variable = { var = TUR_PKK_strength value = TUR_PKK_min_strength compare = less_than_or_equals }
+					AND = {
+						has_country_flag = TUR_pkk_campaign_started
+						check_variable = { var = pkk_presence value = pkk_presence_min compare = less_than_or_equals }
+					}
 				}
 			}
 			check_variable = { var = TUR_PKK_aggro value = 45 compare = less_than_or_equals }

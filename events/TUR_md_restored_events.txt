@@ -14,6 +14,9 @@ country_event = { #2001 Economic Crash
 	desc = TUR_flavor_event.1.d
 	picture = GFX_economy_crisis
 	is_triggered_only = yes
+	# Millennium Dawn's yearly effects fire this in 2001, but the submod's own crash (Turkey.3, turkish_2001_crisis
+	# and its TMSF reforms) already covers 2001. Letting it through stacked TUR_no_economic_plan on top of it.
+	trigger = { always = no }
 
 	option = { # Okay
 		name = TUR_flavor_event.1.a
@@ -154,6 +157,9 @@ country_event = { #2008 Refugee Crisis
 	desc = TUR_flavor_event.6.d
 	picture = GFX_refugees_turkey
 	is_triggered_only = yes
+	# Millennium Dawn's yearly effects fire this in 2008. The submod runs migration through its own spirits
+	# (syrian_immigration, afghan_immigration and their focuses); large_refugee_population had no way out here.
+	trigger = { always = no }
 
 	option = { #Damn
 		name = TUR_flavor_event.6.a
