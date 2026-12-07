@@ -29,8 +29,9 @@ ideas = {
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
 			modifier = {
-				health_cost_multiplier_modifier = -0.05
-				stability_factor = 0.02
+				health_cost_multiplier_modifier = -0.10
+				stability_factor = 0.03
+				monthly_population = 0.03
 			}
 		}
 		TUR_akp_health_transformation_idea = {
@@ -39,9 +40,8 @@ ideas = {
 			allowed_civil_war = { always = yes }
 			removal_cost = -1
 			modifier = {
-				health_cost_multiplier_modifier = -0.10
-				stability_factor = 0.03
-				monthly_population = 0.03
+				health_cost_multiplier_modifier = -0.05
+				stability_factor = 0.02
 			}
 		}
 		TUR_akp_ssb_idea = {
@@ -85,6 +85,15 @@ ideas = {
 				command_power_gain_mult = 0.10
 				max_command_power = 20
 				experience_gain_army_factor = 0.05
+			}
+		}
+			TUR_akp_ppp_guarantees = {
+			picture = temporary_debt_restructuring_idea
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				tax_gain_multiplier_modifier = -0.02
 			}
 		}
 	}

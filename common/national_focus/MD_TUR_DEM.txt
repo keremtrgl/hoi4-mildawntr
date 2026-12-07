@@ -42,9 +42,9 @@ focus_tree = {
 		search_filters = {FOCUS_FILTER_POLITICAL}
 		
 		completion_reward = {
-			decrease_corruption = yes
-		add_stability = 0.05
+		add_stability = 0.03
 		add_political_power = 25
+		army_experience = 5
 		}
 		ai_will_do = { base = 10 }
 	}
@@ -3698,12 +3698,12 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		y = 15
 
         available = {
-		USA = { has_war_with = IRQ }
+		date > 2002.11.18
         }
 
 
     bypass = {
-	date > 2003.6.6
+	date > 2003.3.20
 	} 
 
 		search_filters = {FOCUS_FILTER_POLITICAL}
@@ -3726,15 +3726,19 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		y = 16
 
         available = {
-		NOT = {
-		USA = { has_war_with = IRQ }
-		 }
+		date > 2003.2.25
         }
 
 		search_filters = {FOCUS_FILTER_POLITICAL}
 		
 	completion_reward = {
-            add_political_power = 100
+            add_political_power = 25
+			add_stability = 0.02
+			if = {
+				limit = { country_exists = USA }
+				USA = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+			}
+			set_country_flag = TUR_iraq_motion_rejected
 			}
 		ai_will_do = { base = 8 }
 	}
@@ -4020,7 +4024,7 @@ TUR_2001_crisis_to_reforms = yes
 		y = 20
 
         available = {
-        date > 2007.6.22
+        date > 2007.7.21
         }
 		search_filters = {FOCUS_FILTER_POLITICAL}		
 		completion_reward = {
@@ -4043,15 +4047,15 @@ TUR_2001_crisis_to_reforms = yes
 			elections_allowed = yes
 			}
     ### Grand National Assembly
-	set_variable = { var = TUR_par_akp value = 327 }
-	set_variable = { var = TUR_par_chp value = 135 }
+	set_variable = { var = TUR_par_akp value = 341 }
+	set_variable = { var = TUR_par_chp value = 112 }
 	set_variable = { var = TUR_par_dp value = 0 }
 	set_variable = { var = TUR_par_hdp value = 0 }
-	set_variable = { var = TUR_par_mhp value = 53 }
+	set_variable = { var = TUR_par_mhp value = 71 }
 	set_variable = { var = TUR_par_tkp value = 0 }
 	set_variable = { var = TUR_par_good value = 0 }
 	set_variable = { var = TUR_par_green value = 0 }
-	set_variable = { var = TUR_par_independent value = 0 }
+	set_variable = { var = TUR_par_independent value = 26 }
 	set_variable = { var = TUR_par_empty value = 0 }
 	set_variable = { var = TUR_par_total value = 550 }
 	set_variable = { var = TUR_par_fp value = 0 }
@@ -4175,7 +4179,7 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
 
 	completion_reward = {
-       add_timed_idea = { idea = shot_down_youtube  days = 30 }
+add_timed_idea = { idea = shot_down_youtube  days = 600 }
       }
 		ai_will_do = { base = 8 }
 	}
@@ -4290,6 +4294,12 @@ has_global_flag = TUR_false_removed
 		
 	completion_reward = {
 	        add_stability = 0.02
+			if = {
+				limit = { NOT = { has_country_flag = TUR_PKK_tamed } }
+				custom_effect_tooltip = AU_pkk_aggro_down5_tt
+				add_to_variable = { TUR_PKK_aggro = -5 }
+			}
+			set_temp_variable = { party_index = 20 } set_temp_variable = { party_popularity_increase = -0.01 } set_temp_variable = { temp_outlook_increase = -0.01 } change_relative_party_popularity = yes
 			}
 		ai_will_do = { base = 10 }
 	}
@@ -4446,6 +4456,8 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 
 	completion_reward = {
        add_stability = 0.03
+	   add_political_power = 75
+	   set_temp_variable = { party_index = 12 } set_temp_variable = { party_popularity_increase = 0.03 } set_temp_variable = { temp_outlook_increase = 0.03 } change_relative_party_popularity = yes
 	   add_ideas = CHP_constitution_TUR
 	   custom_effect_tooltip = CHANGE_CONS_INFO
       }
@@ -4657,11 +4669,14 @@ TUR_2001_crisis_to_reformss = yes
 		search_filters = {FOCUS_FILTER_POLITICAL}		
 		completion_reward = {
 		hidden_effect = {
- add_ideas = risen_FETO_alliance
- }
+			if = {
+				limit = { NOT = { has_idea = risen_FETO_alliance } NOT = { has_idea = betrayal_from_FETO } }
+				add_ideas = risen_FETO_alliance
+			}
+		}
 				set_politics = {
 					ruling_party = neutrality
-				last_election = "2014.8.10" #to give correct future elections
+				last_election = "2014.8.10"#to give correct future elections
 					election_frequency = 60
 					elections_allowed = yes
 				}
@@ -4896,6 +4911,9 @@ swap_ideas = {
 		
 	completion_reward = {
 	        add_war_support = 0.1
+			add_stability = 0.03
+			add_command_power = -25
+			set_country_flag = TUR_akp_mhp_rapprochement
 			subtract_from_variable = { treasury = 50.0 }
 			custom_effect_tooltip = 50_billion_expense_tt
       }
@@ -5050,7 +5068,10 @@ add_ideas =	media_opinion_towards_good_happy_everyone
 		search_filters = {FOCUS_FILTER_POLITICAL}
 		
 		available = {
-		      has_global_flag = TUR_AKP_2016_AMEDMENT  
+		      has_global_flag = TUR_AKP_2016_AMEDMENT
+		}
+		bypass = {
+			has_idea = new_constitution_TUR
 		}
 
 		completion_reward = {
@@ -5164,7 +5185,7 @@ block_defence_decrease = yes
 	set_global_flag = event_elections_2018
 				set_politics = {
 					ruling_party = neutrality
-				last_election = "2018.6.4" #to give correct future elections
+last_election = "2018.6.24"#to give correct future elections
 					election_frequency = 60
 					elections_allowed = yes
 				}
@@ -5283,6 +5304,8 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 
 		completion_reward = {
         add_stability = 0.05
+		set_country_flag = TUR_cumhur_alliance
+		set_temp_variable = { party_index = 20 } set_temp_variable = { party_popularity_increase = 0.02 } set_temp_variable = { temp_outlook_increase = 0.02 } change_relative_party_popularity = yes
 		}
 		ai_will_do = { base = 10 }
 	}
@@ -5315,7 +5338,11 @@ add_ideas = laws_of_bin
 
         available = {
         controls_state = 1244
+		date > 2018.10.1
         }
+		bypass = {
+			has_completed_focus = TUR_akp_istanbul_airport
+		}
 	
 		search_filters = {FOCUS_FILTER_STABILITY}
 				search_filters = {FOCUS_FILTER_EXPENDITURE}		
@@ -5879,10 +5906,12 @@ swap_ideas = {
 		 }
         }
     bypass = {
+	OR = {
     NOT = {
 	country_exists = GNA
 	 }
-	} 
+	has_completed_focus = TUR_akp_libya
+	} }
 		search_filters = {FOCUS_FILTER_FOREIGN_POLICY}		
 		
 	completion_reward = {
@@ -5911,10 +5940,12 @@ swap_ideas = {
 		 }
         }
     bypass = {
+	OR = {
     NOT = {
 	country_exists = SYR
 	 }
-	} 
+	has_completed_focus = TUR_akp_back_opposition
+	} }
 		search_filters = {FOCUS_FILTER_FOREIGN_POLICY}		
 		
 	completion_reward = {
@@ -5977,6 +6008,9 @@ swap_ideas = {
 
 		search_filters = {FOCUS_FILTER_EXPENDITURE}		
 		
+	bypass = {
+		has_completed_focus = TUR_akp_city_hospitals
+	}
 	completion_reward = {
 increase_healthcare_budget = yes 
 			subtract_from_variable = { treasury = 20.0 }
@@ -6005,8 +6039,10 @@ increase_healthcare_budget = yes
 	has_war_with = SYR
     NOT = {
 	country_exists = SYR
-	 } }
-	} 
+	 }
+	has_idea = syrian_immigration
+	has_idea = syrian_immigration_acted
+	} }
 
 		search_filters = {FOCUS_FILTER_MIGRANT_CRISIS}	
 		search_filters = {FOCUS_FILTER_STABILITY}
@@ -6383,13 +6419,7 @@ has_idea = pr_erdogan
 	completion_reward = {
 	add_stability = 0.05
 	country_event = Turkey.105
-	create_country_leader = {
-		name = "Ahmet Davutoğlu"
-		picture = "davutoglu.dds"
-		ideology = Neutral_Muslim_Brotherhood
-		traits = {
-			neutrality_Neutral_Muslim_Brotherhood
-		} } 
+	set_country_flag = TUR_davutoglu_pm
 		custom_effect_tooltip = erdogan_davutoglu_cooperation
 		}
 		ai_will_do = { base = 10 }
@@ -6449,9 +6479,8 @@ has_idea = pr_erdogan
 		search_filters = {FOCUS_FILTER_CORRUPTION}
 		
 		completion_reward = {
-		custom_effect_tooltip = TUR_kick_corruption
-			decrease_corruption = yes
-		add_political_power = -25
+		add_political_power = 50
+		add_stability = -0.02
 		}
 		ai_will_do = { base = 8 }
 	}
@@ -6521,11 +6550,8 @@ has_idea = pr_erdogan
         }		
 		
 		bypass = {
-		date > 2021.8.30
-		NOT = {
-		has_global_flag = TURKEY_STAYS_IN_AFG
-		} }
-		
+			date > 2021.8.15
+		}
 			completion_reward = {
 			        add_command_power = 35
 					add_political_power = 75
@@ -6608,12 +6634,15 @@ add_ideas =	media_opinion_towards_bad_2_neutral_left_wing_sad
 
         available = {
         country_exists = USA
+		date > 2016.10.7
         }
-
         bypass = {
+		OR = {
 		NOT = {
         country_exists = USA
-        } }
+        }
+		has_completed_focus = TUR_akp_2018_currency
+		} }
 		
 		search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -7560,12 +7589,11 @@ search_filters = {FOCUS_FILTER_POLITICAL}
 				has_global_flag = TUR_2023_winner_erdogan
 				AND = {
 					NOT = { has_global_flag = TUR_2023_decided }
-					date > 2023.7.1
+					date > 2023.5.29
 				}
 			}
 		}
 	}
-
 	completion_reward = {
 		add_political_power = -50
 		custom_effect_tooltip = AKP_2023_R
@@ -10002,652 +10030,6 @@ shared_focus = POTEF001
 ############################
 ### End of EU Focus Tree ###
 ############################
-	# >>> gen_focus: TUR.20 AKP big projects (generated by tools/gen_focus.py, edit the spec)
-	focus = {
-		id = TUR_akp_megaprojects
-		icon = construction3
-		cost = 6.43
-		x = 38
-		y = 18
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		search_filters = { FOCUS_FILTER_EXPENDITURE }
-		available = {
-			has_completed_focus = TUR_AKP_victory
-		}
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_megaprojects"
-			add_political_power = 50
-			add_stability = 0.02
-		}
-		ai_will_do = { base = 12 }
-	}
-	focus = {
-		id = TUR_akp_eurasia_tunnel
-		icon = construct_infrastructure
-		cost = 6.43
-		prerequisite = { focus = TUR_akp_megaprojects }
-		x = 32
-		y = 20
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		search_filters = { FOCUS_FILTER_EXPENDITURE }
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_eurasia_tunnel"
-			1244 = {
-				if = {
-					limit = { is_controlled_by = ROOT }
-					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
-				}
-			}
-			add_stability = 0.02
-			if = {
-				limit = { has_completed_focus = TUR_marmaray }
-				add_political_power = 50
-			}
-			subtract_from_variable = { treasury = 10.0 }
-			custom_effect_tooltip = 10_billion_expense_tt
-		}
-		ai_will_do = { base = 10 }
-	}
-	focus = {
-		id = TUR_akp_yss_bridge
-		icon = strait_messina_bridge
-		cost = 6.43
-		prerequisite = { focus = TUR_akp_megaprojects }
-		x = 35
-		y = 20
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		search_filters = { FOCUS_FILTER_EXPENDITURE }
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_yss_bridge"
-			1244 = {
-				if = {
-					limit = { is_controlled_by = ROOT }
-					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
-				}
-			}
-			add_stability = 0.02
-			subtract_from_variable = { treasury = 15.0 }
-			custom_effect_tooltip = 15_billion_expense_tt
-		}
-		ai_will_do = { base = 10 }
-	}
-	focus = {
-		id = TUR_akp_osmangazi
-		icon = infrastructure_investments
-		cost = 6.43
-		prerequisite = { focus = TUR_akp_megaprojects }
-		x = 38
-		y = 20
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		search_filters = { FOCUS_FILTER_EXPENDITURE }
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_osmangazi"
-			155 = {
-				if = {
-					limit = { is_controlled_by = ROOT }
-					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
-				}
-			}
-			156 = {
-				if = {
-					limit = { is_controlled_by = ROOT }
-					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
-				}
-			}
-			subtract_from_variable = { treasury = 12.0 }
-			custom_effect_tooltip = 12_billion_expense_tt
-		}
-		ai_will_do = { base = 10 }
-	}
-	focus = {
-		id = TUR_akp_high_speed_rail
-		icon = Generic_Railroads
-		cost = 6.43
-		prerequisite = { focus = TUR_akp_megaprojects }
-		x = 41
-		y = 20
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		search_filters = { FOCUS_FILTER_EXPENDITURE }
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_high_speed_rail"
-			build_railway = {
-				level = 2
-				fallback = yes
-				start_state = 1244
-				target_state = 159
-			}
-			build_railway = {
-				level = 2
-				fallback = yes
-				start_state = 159
-				target_state = 1246
-			}
-			add_stability = 0.02
-			subtract_from_variable = { treasury = 20.0 }
-			custom_effect_tooltip = 20_billion_expense_tt
-		}
-		ai_will_do = { base = 10 }
-	}
-	focus = {
-		id = TUR_akp_city_hospitals
-		icon = generic_hospital
-		cost = 6.43
-		prerequisite = { focus = TUR_akp_megaprojects }
-		x = 44
-		y = 20
-		search_filters = { FOCUS_FILTER_STABILITY }
-		search_filters = { FOCUS_FILTER_EXPENDITURE }
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_city_hospitals"
-			add_ideas = TUR_akp_city_hospitals_idea
-			subtract_from_variable = { treasury = 20.0 }
-			custom_effect_tooltip = 20_billion_expense_tt
-		}
-		ai_will_do = { base = 10 }
-	}
-	focus = {
-		id = TUR_akp_istanbul_airport
-		icon = build_new_airports
-		cost = 7.86
-		prerequisite = { focus = TUR_akp_yss_bridge focus = TUR_akp_osmangazi }
-		x = 36
-		y = 22
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		search_filters = { FOCUS_FILTER_EXPENDITURE }
-		bypass = {
-			has_completed_focus = TUR_construction_of_istabul_airport
-		}
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_istanbul_airport"
-			1244 = {
-				if = {
-					limit = { is_controlled_by = ROOT }
-					add_building_construction = { type = air_base level = 3 instant_build = yes }
-				}
-			}
-			add_ideas = TUR_akp_aviation_hub
-			subtract_from_variable = { treasury = 20.0 }
-			custom_effect_tooltip = 20_billion_expense_tt
-		}
-		ai_will_do = { base = 10 }
-	}
-	focus = {
-		id = TUR_akp_togg
-		icon = electric_car
-		cost = 6.43
-		prerequisite = { focus = TUR_akp_high_speed_rail }
-		x = 41
-		y = 22
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		search_filters = { FOCUS_FILTER_RESEARCH }
-		available = {
-			date > 2017.1.1
-		}
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_togg"
-			155 = {
-				if = {
-					limit = { is_controlled_by = ROOT }
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
-				}
-			}
-			add_tech_bonus = {
-				name = TUR_akp_togg
-				bonus = 0.5
-				uses = 1
-				category = CAT_industry
-			}
-			subtract_from_variable = { treasury = 10.0 }
-			custom_effect_tooltip = 10_billion_expense_tt
-		}
-		ai_will_do = { base = 10 }
-	}
-	focus = {
-		id = TUR_akp_health_transformation
-		icon = health_care_reform
-		cost = 6.43
-		prerequisite = { focus = TUR_akp_city_hospitals }
-		x = 44
-		y = 22
-		search_filters = { FOCUS_FILTER_STABILITY }
-		search_filters = { FOCUS_FILTER_EXPENDITURE }
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_health_transformation"
-			if = {
-				limit = { has_idea = TUR_akp_city_hospitals_idea }
-				swap_ideas = { remove_idea = TUR_akp_city_hospitals_idea add_idea = TUR_akp_health_transformation_idea }
-			}
-			else = { add_ideas = TUR_akp_health_transformation_idea }
-			subtract_from_variable = { treasury = 10.0 }
-			custom_effect_tooltip = 10_billion_expense_tt
-		}
-		ai_will_do = { base = 10 }
-	}
-	focus = {
-		id = TUR_akp_canakkale_1915
-		icon = infrastructure
-		cost = 6.43
-		prerequisite = { focus = TUR_akp_istanbul_airport }
-		x = 34
-		y = 24
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		search_filters = { FOCUS_FILTER_EXPENDITURE }
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_canakkale_1915"
-			1245 = {
-				if = {
-					limit = { is_controlled_by = ROOT }
-					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
-				}
-			}
-			934 = {
-				if = {
-					limit = { is_controlled_by = ROOT }
-					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
-				}
-			}
-			add_stability = 0.03
-			subtract_from_variable = { treasury = 15.0 }
-			custom_effect_tooltip = 15_billion_expense_tt
-		}
-		ai_will_do = { base = 10 }
-	}
-	focus = {
-		id = TUR_akp_kanal_istanbul
-		icon = suez_canal_project
-		cost = 7.86
-		prerequisite = { focus = TUR_akp_istanbul_airport }
-		x = 38
-		y = 24
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		search_filters = { FOCUS_FILTER_EXPENDITURE }
-		available = {
-			NOT = { has_completed_focus = TUR_block_canal_istanbul_project }
-		}
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_kanal_istanbul"
-			1244 = {
-				if = {
-					limit = { is_controlled_by = ROOT }
-					add_extra_state_shared_building_slots = 2
-					add_building_construction = { type = dockyard level = 1 instant_build = yes }
-				}
-			}
-			add_ideas = TUR_akp_kanal_istanbul_idea
-			subtract_from_variable = { treasury = 60.0 }
-			custom_effect_tooltip = 60_billion_expense_tt
-		}
-		ai_will_do = { base = 6 }
-	}
-	# <<< gen_focus: TUR.20 AKP big projects
-	# >>> gen_focus: TUR.20 AKP defence industry (generated by tools/gen_focus.py, edit the spec)
-	focus = {
-		id = TUR_akp_ssb
-		icon = army_military_industryy
-		cost = 6.43
-		x = 65
-		y = 17
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
-		available = {
-			has_completed_focus = TUR_AKP_victory
-		}
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_ssb"
-			add_ideas = TUR_akp_ssb_idea
-			159 = {
-				if = {
-					limit = { is_controlled_by = ROOT }
-					add_extra_state_shared_building_slots = 1
-					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
-				}
-			}
-			subtract_from_variable = { treasury = 10.0 }
-			custom_effect_tooltip = 10_billion_expense_tt
-		}
-		ai_will_do = { base = 12 }
-	}
-	focus = {
-		id = TUR_akp_uav_program
-		icon = army_uav
-		cost = 6.43
-		prerequisite = { focus = TUR_akp_ssb }
-		x = 61
-		y = 19
-		search_filters = { FOCUS_FILTER_AIRCRAFT }
-		search_filters = { FOCUS_FILTER_RESEARCH }
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_uav_program"
-			if = {
-				limit = { OR = { has_idea = turkish_drone_sector has_idea = turkish_drone_sector_buffed } }
-				add_tech_bonus = {
-					name = TUR_akp_uav_program
-					bonus = 1.0
-					uses = 2
-					category = CAT_air_drones
-				}
-				add_tech_bonus = {
-					name = TUR_akp_uav_program
-					bonus = 1.0
-					uses = 1
-					category = CAT_land_drones
-				}
-			}
-			else = {
-				add_ideas = turkish_drone_sector
-				add_tech_bonus = {
-					name = TUR_akp_uav_program
-					bonus = 0.5
-					uses = 2
-					category = CAT_air_drones
-				}
-			}
-			subtract_from_variable = { treasury = 5.0 }
-			custom_effect_tooltip = 5_billion_expense_tt
-		}
-		ai_will_do = { base = 12 }
-	}
-	focus = {
-		id = TUR_akp_aselsan
-		icon = army_radar
-		cost = 6.43
-		prerequisite = { focus = TUR_akp_ssb }
-		x = 64
-		y = 19
-		search_filters = { FOCUS_FILTER_RESEARCH }
-		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_aselsan"
-			add_tech_bonus = {
-				name = TUR_akp_aselsan
-				bonus = 0.5
-				uses = 2
-				category = CAT_military_electronics
-			}
-			add_tech_bonus = {
-				name = TUR_akp_aselsan
-				bonus = 0.5
-				uses = 1
-				category = CAT_naval_electronics
-			}
-			subtract_from_variable = { treasury = 5.0 }
-			custom_effect_tooltip = 5_billion_expense_tt
-		}
-		ai_will_do = { base = 10 }
-	}
-	focus = {
-		id = TUR_akp_roketsan
-		icon = rocketry
-		cost = 6.43
-		prerequisite = { focus = TUR_akp_ssb }
-		x = 67
-		y = 19
-		search_filters = { FOCUS_FILTER_RESEARCH }
-		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_roketsan"
-			add_tech_bonus = {
-				name = TUR_akp_roketsan
-				bonus = 0.5
-				uses = 2
-				category = CAT_missiles
-			}
-			add_tech_bonus = {
-				name = TUR_akp_roketsan
-				bonus = 0.5
-				uses = 1
-				category = CAT_surface_to_air_missiles
-			}
-			subtract_from_variable = { treasury = 5.0 }
-			custom_effect_tooltip = 5_billion_expense_tt
-		}
-		ai_will_do = { base = 10 }
-	}
-	focus = {
-		id = TUR_akp_reis_submarines
-		icon = Generic_Submarine2
-		cost = 6.43
-		prerequisite = { focus = TUR_akp_ssb }
-		x = 70
-		y = 19
-		search_filters = { FOCUS_FILTER_NAVY }
-		search_filters = { FOCUS_FILTER_RESEARCH }
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_reis_submarines"
-			add_tech_bonus = {
-				name = TUR_akp_reis_submarines
-				bonus = 0.5
-				uses = 2
-				category = CAT_submarines
-			}
-			navy_experience = 15
-			subtract_from_variable = { treasury = 10.0 }
-			custom_effect_tooltip = 10_billion_expense_tt
-		}
-		ai_will_do = { base = 8 }
-	}
-	focus = {
-		id = TUR_akp_altay
-		icon = army_tank_industry
-		cost = 6.43
-		prerequisite = { focus = TUR_akp_aselsan }
-		x = 63
-		y = 21
-		search_filters = { FOCUS_FILTER_RESEARCH }
-		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_altay"
-			if = {
-				limit = { has_completed_focus = TUR_altay_tank_project }
-				add_tech_bonus = {
-					name = TUR_akp_altay
-					bonus = 1.0
-					uses = 2
-					category = CAT_main_battle_tanks
-				}
-			}
-			else = {
-				add_tech_bonus = {
-					name = TUR_akp_altay
-					bonus = 0.5
-					uses = 2
-					category = CAT_main_battle_tanks
-				}
-			}
-			army_experience = 10
-			subtract_from_variable = { treasury = 10.0 }
-			custom_effect_tooltip = 10_billion_expense_tt
-		}
-		ai_will_do = { base = 10 }
-	}
-	focus = {
-		id = TUR_akp_native_engine
-		icon = URA_turbine
-		cost = 7.86
-		prerequisite = { focus = TUR_akp_altay }
-		prerequisite = { focus = TUR_akp_roketsan }
-		x = 65
-		y = 23
-		search_filters = { FOCUS_FILTER_RESEARCH }
-		search_filters = { FOCUS_FILTER_INDUSTRY }
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_native_engine"
-			if = {
-				limit = { has_idea = TUR_akp_ssb_idea }
-				swap_ideas = { remove_idea = TUR_akp_ssb_idea add_idea = TUR_akp_ssb_idea_2 }
-			}
-			else = { add_ideas = TUR_akp_ssb_idea_2 }
-			add_tech_bonus = {
-				name = TUR_akp_native_engine
-				bonus = 1.0
-				uses = 1
-				category = CAT_tank_engines
-			}
-			add_tech_bonus = {
-				name = TUR_akp_native_engine
-				bonus = 1.0
-				uses = 1
-				category = CAT_air_engines
-			}
-			subtract_from_variable = { treasury = 15.0 }
-			custom_effect_tooltip = 15_billion_expense_tt
-		}
-		ai_will_do = { base = 10 }
-	}
-	# <<< gen_focus: TUR.20 AKP defence industry
-	# >>> gen_focus: TUR.20 main military additions (generated by tools/gen_focus.py, edit the spec)
-	focus = {
-		id = TUR_mil_professional_army
-		icon = army_reform
-		cost = 6.43
-		x = 6
-		y = 12
-		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
-		search_filters = { FOCUS_FILTER_MANPOWER }
-		available = {
-			has_completed_focus = TUR_modernization_of_armed_forces
-		}
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus TUR_mil_professional_army"
-			add_ideas = TUR_mil_professional_army_idea
-			army_experience = 15
-		}
-		ai_will_do = { base = 10 }
-	}
-	focus = {
-		id = TUR_mil_anatolian_eagle
-		icon = exercise_keen_sword
-		cost = 5.00
-		prerequisite = { focus = TUR_mil_professional_army }
-		x = 1
-		y = 14
-		search_filters = { FOCUS_FILTER_AIRCRAFT }
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus TUR_mil_anatolian_eagle"
-			air_experience = 25
-			add_doctrine_cost_reduction = {
-				name = TUR_mil_anatolian_eagle
-				cost_reduction = 0.5
-				uses = 1
-				category = air_doctrine
-			}
-		}
-		ai_will_do = { base = 8 }
-	}
-	focus = {
-		id = TUR_mil_f16_upgrade
-		icon = F16
-		cost = 6.43
-		prerequisite = { focus = TUR_mil_professional_army }
-		x = 4
-		y = 14
-		search_filters = { FOCUS_FILTER_AIRCRAFT }
-		search_filters = { FOCUS_FILTER_RESEARCH }
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus TUR_mil_f16_upgrade"
-			add_tech_bonus = {
-				name = TUR_mil_f16_upgrade
-				bonus = 0.5
-				uses = 2
-				category = CAT_avionics
-			}
-			air_experience = 10
-		}
-		ai_will_do = { base = 8 }
-	}
-	focus = {
-		id = TUR_mil_leopard_upgrade
-		icon = Generic_Refit_Tanks
-		cost = 6.43
-		prerequisite = { focus = TUR_mil_professional_army }
-		x = 8
-		y = 14
-		search_filters = { FOCUS_FILTER_RESEARCH }
-		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus TUR_mil_leopard_upgrade"
-			add_tech_bonus = {
-				name = TUR_mil_leopard_upgrade
-				bonus = 0.75
-				uses = 1
-				category = CAT_tank_armor
-			}
-			add_tech_bonus = {
-				name = TUR_mil_leopard_upgrade
-				bonus = 0.75
-				uses = 1
-				category = CAT_tank_computer_systems
-			}
-			army_experience = 10
-		}
-		ai_will_do = { base = 8 }
-	}
-	focus = {
-		id = TUR_mil_special_forces
-		icon = special_air_service
-		cost = 6.43
-		prerequisite = { focus = TUR_mil_professional_army }
-		x = 11
-		y = 14
-		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
-		search_filters = { FOCUS_FILTER_RESEARCH }
-		available = {
-			has_completed_focus = TUR_special_armed_forces
-		}
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus TUR_mil_special_forces"
-			add_tech_bonus = {
-				name = TUR_mil_special_forces
-				bonus = 0.75
-				uses = 2
-				category = CAT_special_forces_equipment
-			}
-			army_experience = 15
-		}
-		ai_will_do = { base = 8 }
-	}
-	focus = {
-		id = TUR_mil_defence_university
-		icon = military_academy
-		cost = 6.43
-		prerequisite = { focus = TUR_mil_anatolian_eagle focus = TUR_mil_f16_upgrade }
-		x = 3
-		y = 16
-		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
-		search_filters = { FOCUS_FILTER_INTERNAL_FACTION }
-		available = {
-			OR = {
-				date > 2016.7.15
-				has_completed_focus = TUR_coup_attempt
-			}
-		}
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus TUR_mil_defence_university"
-			set_temp_variable = { temp_opinion = 10 }
-			change_the_military_opinion = yes
-			add_stability = 0.03
-			army_experience = 10
-		}
-		ai_will_do = { base = 8 }
-	}
-	focus = {
-		id = TUR_mil_joint_command
-		icon = Generic_Command_Power
-		cost = 7.86
-		prerequisite = { focus = TUR_mil_defence_university }
-		prerequisite = { focus = TUR_mil_leopard_upgrade focus = TUR_mil_special_forces }
-		x = 6
-		y = 18
-		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
-		completion_reward = {
-			log = "[GetDateText]: [Root.GetName]: Focus TUR_mil_joint_command"
-			add_ideas = TUR_mil_joint_command_idea
-			add_command_power = 25
-		}
-		ai_will_do = { base = 10 }
-	}
-	# <<< gen_focus: TUR.20 main military additions
 	# >>> gen_focus: TUR.20 AKP domestic politics (generated by tools/gen_focus.py, edit the spec)
 	focus = {
 		id = TUR_akp_2010_referendum
@@ -10857,6 +10239,14 @@ shared_focus = POTEF001
 			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_presidential_system"
 			add_ideas = TUR_akp_presidential_system_idea
 			add_political_power = 100
+			if = {
+				limit = { has_idea = TUR_akp_eu_accession }
+				remove_ideas = TUR_akp_eu_accession
+			}
+			if = {
+				limit = { has_idea = CHP_constitution_TUR }
+				swap_ideas = { remove_idea = CHP_constitution_TUR add_idea = new_constitution_TUR }
+			}
 		}
 		ai_will_do = { base = 12 }
 	}
@@ -10895,7 +10285,11 @@ shared_focus = POTEF001
 		completion_reward = {
 			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_2018_currency"
 			add_timed_idea = { idea = TUR_akp_currency_crisis days = 365 }
-			add_political_power = 150
+			add_political_power = 75
+			if = {
+				limit = { country_exists = USA }
+				USA = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+			}
 			add_war_support = 0.05
 		}
 		ai_will_do = { base = 8 }
@@ -10922,6 +10316,7 @@ shared_focus = POTEF001
 		id = TUR_akp_2019_istanbul
 		icon = ekrem_imamoglu
 		cost = 5.00
+		prerequisite = { focus = TUR_akp_2019_annul }
 		x = 56
 		y = 30
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -10942,6 +10337,529 @@ shared_focus = POTEF001
 		ai_will_do = { base = 6 }
 	}
 	# <<< gen_focus: TUR.20 AKP domestic politics
+	# >>> gen_focus: TUR.20 AKP big projects (generated by tools/gen_focus.py, edit the spec)
+	focus = {
+		id = TUR_akp_megaprojects
+		icon = construction3
+		cost = 6.43
+		x = 38
+		y = 18
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		search_filters = { FOCUS_FILTER_EXPENDITURE }
+		available = {
+			has_completed_focus = TUR_AKP_victory
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_megaprojects"
+			add_political_power = 50
+			add_stability = 0.02
+			add_timed_idea = { idea = TUR_akp_ppp_guarantees days = 3650 }
+		}
+		ai_will_do = { base = 12 }
+	}
+	focus = {
+		id = TUR_akp_eurasia_tunnel
+		icon = construct_infrastructure
+		cost = 6.43
+		prerequisite = { focus = TUR_akp_megaprojects }
+		x = 32
+		y = 20
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		search_filters = { FOCUS_FILTER_EXPENDITURE }
+		available = {
+			date > 2016.12.1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_eurasia_tunnel"
+			1244 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+			}
+			add_stability = 0.02
+			if = {
+				limit = { has_completed_focus = TUR_marmaray }
+				add_political_power = 50
+			}
+			subtract_from_variable = { treasury = 10.0 }
+			custom_effect_tooltip = 10_billion_expense_tt
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_yss_bridge
+		icon = strait_messina_bridge
+		cost = 6.43
+		prerequisite = { focus = TUR_akp_megaprojects }
+		x = 35
+		y = 20
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		search_filters = { FOCUS_FILTER_EXPENDITURE }
+		available = {
+			date > 2016.8.1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_yss_bridge"
+			1244 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+			}
+			add_stability = 0.02
+			subtract_from_variable = { treasury = 15.0 }
+			custom_effect_tooltip = 15_billion_expense_tt
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_osmangazi
+		icon = infrastructure_investments
+		cost = 6.43
+		prerequisite = { focus = TUR_akp_megaprojects }
+		x = 38
+		y = 20
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		search_filters = { FOCUS_FILTER_EXPENDITURE }
+		available = {
+			date > 2016.6.1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_osmangazi"
+			155 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+			}
+			156 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+			}
+			subtract_from_variable = { treasury = 12.0 }
+			custom_effect_tooltip = 12_billion_expense_tt
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_high_speed_rail
+		icon = Generic_Railroads
+		cost = 6.43
+		prerequisite = { focus = TUR_akp_megaprojects }
+		x = 41
+		y = 20
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		search_filters = { FOCUS_FILTER_EXPENDITURE }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_high_speed_rail"
+			build_railway = {
+				level = 2
+				fallback = yes
+				start_state = 1244
+				target_state = 159
+			}
+			build_railway = {
+				level = 2
+				fallback = yes
+				start_state = 159
+				target_state = 1246
+			}
+			add_stability = 0.02
+			subtract_from_variable = { treasury = 20.0 }
+			custom_effect_tooltip = 20_billion_expense_tt
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_city_hospitals
+		icon = generic_hospital
+		cost = 6.43
+		prerequisite = { focus = TUR_akp_health_transformation }
+		x = 44
+		y = 22
+		search_filters = { FOCUS_FILTER_STABILITY }
+		search_filters = { FOCUS_FILTER_EXPENDITURE }
+		available = {
+			date > 2017.4.1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_city_hospitals"
+			if = {
+				limit = { has_idea = TUR_akp_health_transformation_idea }
+				swap_ideas = { remove_idea = TUR_akp_health_transformation_idea add_idea = TUR_akp_city_hospitals_idea }
+			}
+			else = { add_ideas = TUR_akp_city_hospitals_idea }
+			subtract_from_variable = { treasury = 20.0 }
+			custom_effect_tooltip = 20_billion_expense_tt
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_istanbul_airport
+		icon = build_new_airports
+		cost = 7.86
+		prerequisite = { focus = TUR_akp_yss_bridge focus = TUR_akp_osmangazi }
+		x = 36
+		y = 22
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		search_filters = { FOCUS_FILTER_EXPENDITURE }
+		available = {
+			date > 2018.10.1
+		}
+		bypass = {
+			has_completed_focus = TUR_construction_of_istabul_airport
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_istanbul_airport"
+			1244 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = { type = air_base level = 3 instant_build = yes }
+				}
+			}
+			add_ideas = TUR_akp_aviation_hub
+			subtract_from_variable = { treasury = 20.0 }
+			custom_effect_tooltip = 20_billion_expense_tt
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_togg
+		icon = electric_car
+		cost = 6.43
+		prerequisite = { focus = TUR_akp_high_speed_rail }
+		x = 41
+		y = 22
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		available = {
+			date > 2018.6.1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_togg"
+			155 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+				}
+			}
+			add_tech_bonus = {
+				name = TUR_akp_togg
+				bonus = 0.5
+				uses = 1
+				category = CAT_industry
+			}
+			subtract_from_variable = { treasury = 10.0 }
+			custom_effect_tooltip = 10_billion_expense_tt
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_health_transformation
+		icon = health_care_reform
+		cost = 6.43
+		x = 44
+		y = 20
+		search_filters = { FOCUS_FILTER_STABILITY }
+		search_filters = { FOCUS_FILTER_EXPENDITURE }
+		available = {
+			has_completed_focus = TUR_AKP_victory
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_health_transformation"
+			add_ideas = TUR_akp_health_transformation_idea
+			subtract_from_variable = { treasury = 10.0 }
+			custom_effect_tooltip = 10_billion_expense_tt
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_canakkale_1915
+		icon = infrastructure
+		cost = 6.43
+		prerequisite = { focus = TUR_akp_istanbul_airport }
+		x = 34
+		y = 24
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		search_filters = { FOCUS_FILTER_EXPENDITURE }
+		available = {
+			date > 2022.3.1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_canakkale_1915"
+			1245 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+			}
+			934 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+			}
+			add_stability = 0.03
+			subtract_from_variable = { treasury = 15.0 }
+			custom_effect_tooltip = 15_billion_expense_tt
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_kanal_istanbul
+		icon = suez_canal_project
+		cost = 7.86
+		prerequisite = { focus = TUR_akp_istanbul_airport }
+		x = 38
+		y = 24
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		search_filters = { FOCUS_FILTER_EXPENDITURE }
+		available = {
+			NOT = { has_completed_focus = TUR_block_canal_istanbul_project }
+			date > 2021.6.1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_kanal_istanbul"
+			1244 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = { type = dockyard level = 1 instant_build = yes }
+				}
+			}
+			add_ideas = TUR_akp_kanal_istanbul_idea
+			subtract_from_variable = { treasury = 60.0 }
+			custom_effect_tooltip = 60_billion_expense_tt
+		}
+		ai_will_do = { base = 6 }
+	}
+	# <<< gen_focus: TUR.20 AKP big projects
+	# >>> gen_focus: TUR.20 AKP defence industry (generated by tools/gen_focus.py, edit the spec)
+	focus = {
+		id = TUR_akp_ssb
+		icon = army_military_industryy
+		cost = 6.43
+		x = 65
+		y = 17
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
+		available = {
+			has_completed_focus = TUR_AKP_victory
+			date > 2017.12.24
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_ssb"
+			add_ideas = TUR_akp_ssb_idea
+			159 = {
+				if = {
+					limit = { is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
+			}
+			subtract_from_variable = { treasury = 10.0 }
+			custom_effect_tooltip = 10_billion_expense_tt
+		}
+		ai_will_do = { base = 12 }
+	}
+	focus = {
+		id = TUR_akp_uav_program
+		icon = army_uav
+		cost = 6.43
+		prerequisite = { focus = TUR_akp_ssb }
+		x = 61
+		y = 19
+		search_filters = { FOCUS_FILTER_AIRCRAFT }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_uav_program"
+			if = {
+				limit = { OR = { has_idea = turkish_drone_sector has_idea = turkish_drone_sector_buffed } }
+				add_tech_bonus = {
+					name = TUR_akp_uav_program
+					bonus = 1.0
+					uses = 2
+					category = CAT_air_drones
+				}
+				add_tech_bonus = {
+					name = TUR_akp_uav_program
+					bonus = 1.0
+					uses = 1
+					category = CAT_land_drones
+				}
+			}
+			else = {
+				add_ideas = turkish_drone_sector
+				add_tech_bonus = {
+					name = TUR_akp_uav_program
+					bonus = 0.5
+					uses = 2
+					category = CAT_air_drones
+				}
+			}
+			subtract_from_variable = { treasury = 5.0 }
+			custom_effect_tooltip = 5_billion_expense_tt
+		}
+		ai_will_do = { base = 12 }
+	}
+	focus = {
+		id = TUR_akp_aselsan
+		icon = army_radar
+		cost = 6.43
+		prerequisite = { focus = TUR_akp_ssb }
+		x = 64
+		y = 19
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_aselsan"
+			add_tech_bonus = {
+				name = TUR_akp_aselsan
+				bonus = 0.5
+				uses = 2
+				category = CAT_military_electronics
+			}
+			add_tech_bonus = {
+				name = TUR_akp_aselsan
+				bonus = 0.5
+				uses = 1
+				category = CAT_naval_electronics
+			}
+			subtract_from_variable = { treasury = 5.0 }
+			custom_effect_tooltip = 5_billion_expense_tt
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_roketsan
+		icon = rocketry
+		cost = 6.43
+		prerequisite = { focus = TUR_akp_ssb }
+		x = 67
+		y = 19
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_roketsan"
+			add_tech_bonus = {
+				name = TUR_akp_roketsan
+				bonus = 0.5
+				uses = 2
+				category = CAT_missiles
+			}
+			add_tech_bonus = {
+				name = TUR_akp_roketsan
+				bonus = 0.5
+				uses = 1
+				category = CAT_surface_to_air_missiles
+			}
+			subtract_from_variable = { treasury = 5.0 }
+			custom_effect_tooltip = 5_billion_expense_tt
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_reis_submarines
+		icon = Generic_Submarine2
+		cost = 6.43
+		prerequisite = { focus = TUR_akp_ssb }
+		x = 70
+		y = 19
+		search_filters = { FOCUS_FILTER_NAVY }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		available = {
+			date > 2024.8.1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_reis_submarines"
+			add_tech_bonus = {
+				name = TUR_akp_reis_submarines
+				bonus = 0.5
+				uses = 2
+				category = CAT_submarines
+			}
+			navy_experience = 15
+			subtract_from_variable = { treasury = 10.0 }
+			custom_effect_tooltip = 10_billion_expense_tt
+		}
+		ai_will_do = { base = 8 }
+	}
+	focus = {
+		id = TUR_akp_altay
+		icon = army_tank_industry
+		cost = 6.43
+		prerequisite = { focus = TUR_akp_aselsan }
+		x = 63
+		y = 21
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
+		available = {
+			date > 2025.1.1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_altay"
+			if = {
+				limit = { has_completed_focus = TUR_altay_tank_project }
+				add_tech_bonus = {
+					name = TUR_akp_altay
+					bonus = 1.0
+					uses = 2
+					category = CAT_main_battle_tanks
+				}
+			}
+			else = {
+				add_tech_bonus = {
+					name = TUR_akp_altay
+					bonus = 0.5
+					uses = 2
+					category = CAT_main_battle_tanks
+				}
+			}
+			army_experience = 10
+			subtract_from_variable = { treasury = 10.0 }
+			custom_effect_tooltip = 10_billion_expense_tt
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_native_engine
+		icon = URA_turbine
+		cost = 7.86
+		prerequisite = { focus = TUR_akp_altay }
+		prerequisite = { focus = TUR_akp_roketsan }
+		x = 65
+		y = 23
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_native_engine"
+			if = {
+				limit = { has_idea = TUR_akp_ssb_idea }
+				swap_ideas = { remove_idea = TUR_akp_ssb_idea add_idea = TUR_akp_ssb_idea_2 }
+			}
+			else = { add_ideas = TUR_akp_ssb_idea_2 }
+			add_tech_bonus = {
+				name = TUR_akp_native_engine
+				bonus = 1.0
+				uses = 1
+				category = CAT_tank_engines
+			}
+			add_tech_bonus = {
+				name = TUR_akp_native_engine
+				bonus = 1.0
+				uses = 1
+				category = CAT_air_engines
+			}
+			subtract_from_variable = { treasury = 15.0 }
+			custom_effect_tooltip = 15_billion_expense_tt
+		}
+		ai_will_do = { base = 10 }
+	}
+	# <<< gen_focus: TUR.20 AKP defence industry
 	# >>> gen_focus: TUR.20 AKP foreign policy (generated by tools/gen_focus.py, edit the spec)
 	focus = {
 		id = TUR_akp_strategic_depth
@@ -11107,6 +11025,12 @@ shared_focus = POTEF001
 			set_temp_variable = { party_popularity_increase = 0.02 }
 			set_temp_variable = { temp_outlook_increase = 0.02 }
 			change_relative_party_popularity = yes
+			set_country_flag = TUR_akp_israel_rupture
+			if = {
+				limit = { country_exists = ISR }
+				ISR = { add_opinion_modifier = { target = ROOT modifier = diplomatic_insults } }
+				add_opinion_modifier = { target = ISR modifier = diplomatic_insults }
+			}
 		}
 		ai_will_do = { base = 10 }
 	}
@@ -11334,8 +11258,1221 @@ shared_focus = POTEF001
 				add_equipment_to_stockpile = { type = Air_UAV1 amount = -12 }
 				AZE = { add_equipment_to_stockpile = { type = Air_UAV1 amount = 12 producer = TUR } }
 			}
+			set_country_flag = TUR_akp_karabakh_won
+			if = {
+				limit = { country_exists = AZE }
+				AZE = { add_opinion_modifier = { target = ROOT modifier = military_cooperation } }
+			}
 		}
 		ai_will_do = { base = 10 }
 	}
 	# <<< gen_focus: TUR.20 AKP foreign policy
+	# >>> gen_focus: TUR.20 AKP history (generated by tools/gen_focus.py, edit the spec)
+	focus = {
+		id = TUR_akp_2007_referendum
+		icon = parliament_box
+		cost = 5.00
+		x = 47
+		y = 34
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_completed_focus = TUR_another_elections
+			date > 2007.10.20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_2007_referendum"
+			add_political_power = 50
+			add_stability = 0.02
+			set_temp_variable = { party_index = 12 } set_temp_variable = { party_popularity_increase = 0.01 } set_temp_variable = { temp_outlook_increase = 0.01 } change_relative_party_popularity = yes
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_june_2015
+		icon = election2
+		cost = 5.00
+		prerequisite = { focus = TUR_akp_2007_referendum }
+		x = 47
+		y = 35
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			date > 2015.6.7
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_june_2015"
+			add_political_power = -50
+			add_stability = -0.03
+			set_temp_variable = { party_index = 12 } set_temp_variable = { party_popularity_increase = -0.03 } set_temp_variable = { temp_outlook_increase = -0.03 } change_relative_party_popularity = yes
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_november_2015
+		icon = election3
+		cost = 5.00
+		prerequisite = { focus = TUR_akp_june_2015 }
+		x = 47
+		y = 36
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			date > 2015.11.1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_november_2015"
+			add_political_power = 50
+			add_stability = 0.03
+			set_temp_variable = { party_index = 12 } set_temp_variable = { party_popularity_increase = 0.04 } set_temp_variable = { temp_outlook_increase = 0.04 } change_relative_party_popularity = yes
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_pelican
+		icon = Generic_Ripping_Papers
+		cost = 3.00
+		prerequisite = { focus = TUR_akp_november_2015 }
+		x = 47
+		y = 37
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			date > 2016.5.1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_pelican"
+			add_political_power = 75
+			add_stability = -0.02
+			clr_country_flag = TUR_davutoglu_pm
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_2024_local
+		icon = elections4
+		cost = 5.00
+		prerequisite = { focus = TUR_akp_pelican }
+		x = 47
+		y = 38
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			date > 2024.3.31
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_2024_local"
+			add_stability = -0.02
+			add_political_power = -25
+			set_temp_variable = { party_index = 12 } set_temp_variable = { party_popularity_increase = -0.03 } set_temp_variable = { temp_outlook_increase = -0.03 } change_relative_party_popularity = yes
+			set_temp_variable = { party_index = 3 } set_temp_variable = { party_popularity_increase = 0.03 } set_temp_variable = { temp_outlook_increase = 0.03 } change_relative_party_popularity = yes
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_imamoglu_case
+		icon = control_judiciary
+		cost = 6.43
+		prerequisite = { focus = TUR_akp_2024_local }
+		x = 47
+		y = 39
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			date > 2025.3.19
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_imamoglu_case"
+			add_political_power = 50
+			add_stability = -0.05
+			set_temp_variable = { party_index = 3 } set_temp_variable = { party_popularity_increase = 0.02 } set_temp_variable = { temp_outlook_increase = 0.02 } change_relative_party_popularity = yes
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_4_4_4
+		icon = education_reform
+		cost = 6.43
+		x = 51
+		y = 34
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		search_filters = { FOCUS_FILTER_EXPENDITURE }
+		available = {
+			has_completed_focus = TUR_AKP_victory
+			date > 2012.3.30
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_4_4_4"
+			add_political_power = 25
+			set_temp_variable = { party_index = 12 } set_temp_variable = { party_popularity_increase = 0.02 } set_temp_variable = { temp_outlook_increase = 0.02 } change_relative_party_popularity = yes
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_democratization_package
+		icon = Generic_Religious_Unity
+		cost = 6.43
+		prerequisite = { focus = TUR_akp_4_4_4 }
+		x = 51
+		y = 35
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		available = {
+			date > 2013.9.30
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_democratization_package"
+			add_stability = 0.03
+			set_temp_variable = { party_index = 12 } set_temp_variable = { party_popularity_increase = 0.01 } set_temp_variable = { temp_outlook_increase = 0.01 } change_relative_party_popularity = yes
+			if = {
+				limit = { NOT = { has_country_flag = TUR_PKK_tamed } }
+				custom_effect_tooltip = AU_pkk_aggro_down5_tt
+				add_to_variable = { TUR_PKK_aggro = -5 }
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_close_dershanes
+		icon = Generic_Tear_Paper
+		cost = 5.00
+		prerequisite = { focus = TUR_akp_democratization_package }
+		x = 51
+		y = 36
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			date > 2014.3.1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_close_dershanes"
+			add_political_power = 50
+			add_stability = -0.02
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_hagia_sophia
+		icon = Generic_Piety
+		cost = 3.00
+		prerequisite = { focus = TUR_akp_close_dershanes }
+		x = 51
+		y = 37
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			date > 2020.7.10
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_hagia_sophia"
+			add_war_support = 0.02
+			set_temp_variable = { party_index = 12 } set_temp_variable = { party_popularity_increase = 0.02 } set_temp_variable = { temp_outlook_increase = 0.02 } change_relative_party_popularity = yes
+			if = {
+				limit = { country_exists = GRE }
+				GRE = { add_opinion_modifier = { target = ROOT modifier = diplomatic_insults } }
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_istanbul_convention_exit
+		icon = Generic_Ripping_Papers
+		cost = 5.00
+		prerequisite = { focus = TUR_akp_hagia_sophia }
+		x = 51
+		y = 38
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			date > 2021.3.20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_istanbul_convention_exit"
+			add_political_power = 25
+			add_stability = -0.02
+			set_temp_variable = { party_index = 12 } set_temp_variable = { party_popularity_increase = 0.01 } set_temp_variable = { temp_outlook_increase = 0.01 } change_relative_party_popularity = yes
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_gezi_step_back
+		icon = Generic_Liberalism
+		cost = 3.00
+		mutually_exclusive = { focus = TUR_akp_gezi_crackdown }
+		x = 49
+		y = 40
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		available = {
+			has_completed_focus = TUR_destroy_gezi_park
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_gezi_step_back"
+			add_stability = 0.03
+			add_political_power = -50
+			set_temp_variable = { party_index = 12 } set_temp_variable = { party_popularity_increase = -0.01 } set_temp_variable = { temp_outlook_increase = -0.01 } change_relative_party_popularity = yes
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_gezi_crackdown
+		icon = Generic_Policeman
+		cost = 3.00
+		mutually_exclusive = { focus = TUR_akp_gezi_step_back }
+		x = 53
+		y = 40
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		available = {
+			has_completed_focus = TUR_destroy_gezi_park
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_gezi_crackdown"
+			add_stability = -0.03
+			add_political_power = 50
+			set_temp_variable = { party_index = 12 } set_temp_variable = { party_popularity_increase = 0.01 } set_temp_variable = { temp_outlook_increase = 0.01 } change_relative_party_popularity = yes
+			set_temp_variable = { party_index = 3 } set_temp_variable = { party_popularity_increase = 0.02 } set_temp_variable = { temp_outlook_increase = 0.02 } change_relative_party_popularity = yes
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_2019_annul
+		icon = elections_rigged
+		cost = 3.00
+		x = 56
+		y = 29
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_completed_focus = TUR_elections_of_2018
+			date > 2019.5.6
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_2019_annul"
+			add_political_power = 50
+			add_stability = -0.03
+			set_temp_variable = { party_index = 12 } set_temp_variable = { party_popularity_increase = -0.01 } set_temp_variable = { temp_outlook_increase = -0.01 } change_relative_party_popularity = yes
+			set_temp_variable = { party_index = 3 } set_temp_variable = { party_popularity_increase = 0.02 } set_temp_variable = { temp_outlook_increase = 0.02 } change_relative_party_popularity = yes
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_trench_operations
+		icon = Generic_Barricade
+		cost = 6.43
+		prerequisite = { focus = TUR_akp_process_end }
+		x = 58
+		y = 30
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		available = {
+			date > 2015.8.1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_trench_operations"
+			add_stability = -0.03
+			army_experience = 10
+			if = {
+				limit = { NOT = { has_country_flag = TUR_PKK_tamed } }
+				custom_effect_tooltip = AU_pkk_strength_down_tt
+				add_to_variable = { TUR_PKK_strength = -5 }
+				TUR_pkk_clamp_strength = yes
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_trustees
+		icon = Generic_Political_Purge
+		cost = 6.43
+		prerequisite = { focus = TUR_akp_trench_operations }
+		x = 58
+		y = 31
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			date > 2016.9.11
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_trustees"
+			add_political_power = 75
+			add_stability = -0.03
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_terror_free_turkey
+		icon = Generic_Secret_Meeting
+		cost = 6.43
+		x = 56
+		y = 34
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		available = {
+			has_completed_focus = TUR_victory_of_erdogan
+			date > 2024.10.22
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_terror_free_turkey"
+			if = {
+				limit = { NOT = { has_country_flag = TUR_PKK_tamed } }
+				custom_effect_tooltip = AU_pkk_aggro_down_tt
+				add_to_variable = { TUR_PKK_aggro = -15 }
+				add_to_variable = { TUR_PKK_strength = -10 }
+				TUR_pkk_clamp_strength = yes
+			}
+			set_temp_variable = { party_index = 20 } set_temp_variable = { party_popularity_increase = 0.01 } set_temp_variable = { temp_outlook_increase = 0.01 } change_relative_party_popularity = yes
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_pkk_dissolves
+		icon = Generic_Liberation
+		cost = 7.86
+		prerequisite = { focus = TUR_akp_terror_free_turkey }
+		x = 56
+		y = 35
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		available = {
+			date > 2025.5.12
+		}
+		bypass = {
+			has_country_flag = TUR_PKK_tamed
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_pkk_dissolves"
+			add_stability = 0.05
+			if = {
+				limit = { NOT = { has_country_flag = TUR_PKK_tamed } }
+				TUR_remove_pkk = yes
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_peace_commission
+		icon = parliament_box
+		cost = 6.43
+		prerequisite = { focus = TUR_akp_pkk_dissolves }
+		x = 56
+		y = 36
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			date > 2025.8.5
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_peace_commission"
+			add_stability = 0.03
+			add_political_power = 50
+		}
+		ai_will_do = { base = 10 }
+	}
+	# <<< gen_focus: TUR.20 AKP history
+	# >>> gen_focus: TUR.20 main military additions (generated by tools/gen_focus.py, edit the spec)
+	focus = {
+		id = TUR_mil_professional_army
+		icon = army_reform
+		cost = 6.43
+		x = 6
+		y = 12
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		available = {
+			has_completed_focus = TUR_modernization_of_armed_forces
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_mil_professional_army"
+			add_ideas = TUR_mil_professional_army_idea
+			army_experience = 15
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_mil_anatolian_eagle
+		icon = exercise_keen_sword
+		cost = 3.00
+		prerequisite = { focus = TUR_mil_professional_army }
+		x = 1
+		y = 14
+		search_filters = { FOCUS_FILTER_AIRCRAFT }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_mil_anatolian_eagle"
+			air_experience = 25
+			add_doctrine_cost_reduction = {
+				name = TUR_mil_anatolian_eagle
+				cost_reduction = 0.5
+				uses = 1
+				category = air_doctrine
+			}
+		}
+		ai_will_do = { base = 8 }
+	}
+	focus = {
+		id = TUR_mil_f16_upgrade
+		icon = F16
+		cost = 6.43
+		prerequisite = { focus = TUR_mil_professional_army }
+		x = 4
+		y = 14
+		search_filters = { FOCUS_FILTER_AIRCRAFT }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_mil_f16_upgrade"
+			add_tech_bonus = {
+				name = TUR_mil_f16_upgrade
+				bonus = 0.5
+				uses = 2
+				category = CAT_avionics
+			}
+			air_experience = 10
+		}
+		ai_will_do = { base = 8 }
+	}
+	focus = {
+		id = TUR_mil_leopard_upgrade
+		icon = Generic_Refit_Tanks
+		cost = 6.43
+		prerequisite = { focus = TUR_mil_professional_army }
+		x = 8
+		y = 14
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_mil_leopard_upgrade"
+			add_tech_bonus = {
+				name = TUR_mil_leopard_upgrade
+				bonus = 0.75
+				uses = 1
+				category = CAT_tank_armor
+			}
+			add_tech_bonus = {
+				name = TUR_mil_leopard_upgrade
+				bonus = 0.75
+				uses = 1
+				category = CAT_tank_computer_systems
+			}
+			army_experience = 10
+		}
+		ai_will_do = { base = 8 }
+	}
+	focus = {
+		id = TUR_mil_special_forces
+		icon = special_air_service
+		cost = 6.43
+		prerequisite = { focus = TUR_mil_professional_army }
+		x = 11
+		y = 14
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		available = {
+			has_completed_focus = TUR_special_armed_forces
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_mil_special_forces"
+			add_tech_bonus = {
+				name = TUR_mil_special_forces
+				bonus = 0.75
+				uses = 2
+				category = CAT_special_forces_equipment
+			}
+			army_experience = 15
+		}
+		ai_will_do = { base = 8 }
+	}
+	focus = {
+		id = TUR_mil_defence_university
+		icon = military_academy
+		cost = 6.43
+		prerequisite = { focus = TUR_mil_anatolian_eagle focus = TUR_mil_f16_upgrade }
+		x = 3
+		y = 16
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
+		search_filters = { FOCUS_FILTER_INTERNAL_FACTION }
+		available = {
+			OR = {
+				date > 2016.7.15
+				has_completed_focus = TUR_coup_attempt
+			}
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_mil_defence_university"
+			set_temp_variable = { temp_opinion = 10 }
+			change_the_military_opinion = yes
+			add_stability = 0.03
+			army_experience = 10
+		}
+		ai_will_do = { base = 8 }
+	}
+	focus = {
+		id = TUR_mil_joint_command
+		icon = Generic_Command_Power
+		cost = 7.86
+		prerequisite = { focus = TUR_mil_defence_university }
+		prerequisite = { focus = TUR_mil_leopard_upgrade focus = TUR_mil_special_forces }
+		x = 6
+		y = 18
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_mil_joint_command"
+			add_ideas = TUR_mil_joint_command_idea
+			add_command_power = 25
+		}
+		ai_will_do = { base = 10 }
+	}
+	# <<< gen_focus: TUR.20 main military additions
+	# >>> gen_focus: TUR.20 AKP economy and energy (generated by tools/gen_focus.py, edit the spec)
+	focus = {
+		id = TUR_akp_2008_stimulus
+		icon = economic_prosperity
+		cost = 6.43
+		x = 32
+		y = 26
+		search_filters = { FOCUS_FILTER_TURKISH_ECONOMY }
+		available = {
+			has_completed_focus = TUR_AKP_victory
+			date > 2008.10.1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_2008_stimulus"
+			add_stability = 0.02
+			add_political_power = 25
+			subtract_from_variable = { treasury = 10.0 }
+			custom_effect_tooltip = 10_billion_expense_tt
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_2019_recession
+		icon = economic_crisis
+		cost = 5.00
+		x = 32
+		y = 28
+		search_filters = { FOCUS_FILTER_TURKISH_ECONOMY }
+		available = {
+			has_completed_focus = TUR_akp_currency_exit
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_2019_recession"
+			add_timed_idea = { idea = TUR_akp_2019_recession_idea days = 365 }
+			add_stability = -0.02
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_kkm
+		icon = generic_banks
+		cost = 6.43
+		prerequisite = { focus = TUR_akp_2019_recession }
+		x = 32
+		y = 29
+		search_filters = { FOCUS_FILTER_TURKISH_ECONOMY }
+		available = {
+			date > 2021.12.20
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_kkm"
+			add_stability = 0.03
+			add_timed_idea = { idea = TUR_akp_kkm_idea days = 730 }
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_simsek_program
+		icon = better_money
+		cost = 6.43
+		prerequisite = { focus = TUR_akp_kkm }
+		x = 32
+		y = 30
+		search_filters = { FOCUS_FILTER_TURKISH_ECONOMY }
+		available = {
+			date > 2023.6.3
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_simsek_program"
+			if = {
+				limit = { has_idea = TUR_akp_kkm_idea }
+				remove_ideas = TUR_akp_kkm_idea
+			}
+			add_timed_idea = { idea = TUR_akp_simsek_idea days = 730 }
+			add_stability = -0.02
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_earthquake_rebuild
+		icon = Generic_Public_Works
+		cost = 7.86
+		x = 36
+		y = 26
+		search_filters = { FOCUS_FILTER_STABILITY }
+		search_filters = { FOCUS_FILTER_EXPENDITURE }
+		available = {
+			has_completed_focus = TUR_AKP_victory
+			date > 2023.2.6
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_earthquake_rebuild"
+			add_stability = 0.02
+			add_timed_idea = { idea = TUR_akp_quake_zone days = 730 }
+			subtract_from_variable = { treasury = 20.0 }
+			custom_effect_tooltip = 20_billion_expense_tt
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_sakarya_gas
+		icon = oil_production2
+		cost = 6.43
+		x = 39
+		y = 26
+		search_filters = { FOCUS_FILTER_TURKISH_ECONOMY }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			has_completed_focus = TUR_search_oil
+			date > 2023.4.19
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_sakarya_gas"
+			add_stability = 0.02
+			add_ideas = TUR_akp_sakarya_gas_idea
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_akkuyu
+		icon = powerplant
+		cost = 6.43
+		x = 41
+		y = 26
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			has_completed_focus = TUR_AKP_victory
+			date > 2018.4.3
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_akkuyu"
+			add_tech_bonus = { name = TUR_akp_akkuyu bonus = 0.5 uses = 1 category = CAT_industry }
+			if = {
+				limit = { country_exists = SOV }
+				SOV = { add_opinion_modifier = { target = ROOT modifier = military_cooperation } }
+			}
+			subtract_from_variable = { treasury = 10.0 }
+			custom_effect_tooltip = 10_billion_expense_tt
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_tanap_turkstream
+		icon = trade_with_russia
+		cost = 6.43
+		x = 43
+		y = 26
+		search_filters = { FOCUS_FILTER_TURKISH_ECONOMY }
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+		available = {
+			has_completed_focus = TUR_AKP_victory
+			date > 2018.6.12
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_tanap_turkstream"
+			add_political_power = 50
+			if = {
+				limit = { country_exists = AZE }
+				AZE = { add_opinion_modifier = { target = ROOT modifier = joint_resource_projects } }
+			}
+			if = {
+				limit = { country_exists = SOV }
+				SOV = { add_opinion_modifier = { target = ROOT modifier = joint_resource_projects } }
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_baykar
+		icon = army_uav
+		cost = 6.43
+		prerequisite = { focus = TUR_akp_uav_program }
+		x = 61
+		y = 21
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
+		available = {
+			date > 2021.8.29
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_baykar"
+			add_tech_bonus = { name = TUR_akp_baykar bonus = 1.0 uses = 1 category = CAT_air_drones }
+			air_experience = 15
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_tcg_anadolu
+		icon = TUR_navy
+		cost = 6.43
+		prerequisite = { focus = TUR_akp_reis_submarines }
+		x = 70
+		y = 21
+		search_filters = { FOCUS_FILTER_TURKISH_ARMS }
+		available = {
+			date > 2023.4.10
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_tcg_anadolu"
+			add_tech_bonus = { name = TUR_akp_tcg_anadolu bonus = 0.5 uses = 1 category = CAT_aircraft }
+			navy_experience = 20
+		}
+		ai_will_do = { base = 10 }
+	}
+	# <<< gen_focus: TUR.20 AKP economy and energy
+	# >>> gen_focus: TUR.20 AKP world (generated by tools/gen_focus.py, edit the spec)
+	focus = {
+		id = TUR_akp_eu_protocol_crisis
+		icon = EU_TUR
+		cost = 3.00
+		prerequisite = { focus = TUR_akp_eu_talks }
+		x = 14
+		y = 23
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+		available = {
+			date > 2006.12.10
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_eu_protocol_crisis"
+			add_stability = -0.02
+			add_war_support = 0.01
+			if = {
+				limit = { country_exists = CYP }
+				CYP = { add_opinion_modifier = { target = ROOT modifier = diplomatic_insults } }
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_eu_refugee_deal
+		icon = EU_frontex
+		cost = 6.43
+		prerequisite = { focus = TUR_akp_eu_protocol_crisis }
+		x = 14
+		y = 25
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+		search_filters = { FOCUS_FILTER_MIGRANT_CRISIS }
+		available = {
+			date > 2016.3.18
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_eu_refugee_deal"
+			add_to_variable = { treasury = 6.0 }
+			custom_effect_tooltip = TUR_akp_eu_6bn_tt
+			if = {
+				limit = { has_idea = syrian_immigration }
+				swap_ideas = { remove_idea = syrian_immigration add_idea = syrian_immigration_acted }
+			}
+			if = {
+				limit = { country_exists = GER }
+				GER = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_pazarkule
+		icon = align_to_greece
+		cost = 5.00
+		prerequisite = { focus = TUR_akp_eu_refugee_deal }
+		x = 14
+		y = 27
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+		search_filters = { FOCUS_FILTER_MIGRANT_CRISIS }
+		available = {
+			date > 2020.2.27
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_pazarkule"
+			add_political_power = 50
+			add_stability = -0.02
+			if = {
+				limit = { country_exists = GRE }
+				GRE = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_armenia_protocols
+		icon = align_to_armenia
+		cost = 5.00
+		prerequisite = { focus = TUR_akp_zero_problems }
+		x = 2
+		y = 23
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+		available = {
+			date > 2009.10.10
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_armenia_protocols"
+			add_political_power = 25
+			if = {
+				limit = { country_exists = ARM }
+				ARM = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+			}
+			if = {
+				limit = { country_exists = AZE }
+				AZE = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_somalia
+		icon = Generic_Red_Crescent
+		cost = 6.43
+		x = 2
+		y = 35
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+		available = {
+			has_completed_focus = TUR_akp_strategic_depth
+			date > 2011.8.18
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_somalia"
+			add_political_power = 25
+			if = {
+				limit = { country_exists = SOM }
+				SOM = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+				add_opinion_modifier = { target = SOM modifier = new_embassies }
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_turksom
+		icon = military_bases
+		cost = 5.00
+		prerequisite = { focus = TUR_akp_somalia }
+		x = 2
+		y = 36
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+		available = {
+			date > 2017.9.29
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_turksom"
+			army_experience = 10
+			if = {
+				limit = { country_exists = SOM }
+				SOM = { add_opinion_modifier = { target = ROOT modifier = military_cooperation } }
+				add_opinion_modifier = { target = SOM modifier = military_cooperation }
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_qatar
+		icon = military_mission
+		cost = 6.43
+		x = 5
+		y = 35
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+		available = {
+			has_completed_focus = TUR_akp_strategic_depth
+			date > 2017.6.6
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_qatar"
+			add_political_power = 25
+			if = {
+				limit = { country_exists = QAT }
+				QAT = { add_opinion_modifier = { target = ROOT modifier = military_cooperation } }
+				add_opinion_modifier = { target = QAT modifier = military_cooperation }
+			}
+			if = {
+				limit = { country_exists = SAU }
+				SAU = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+			}
+			if = {
+				limit = { country_exists = UAE }
+				UAE = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_blue_homeland
+		icon = navy
+		cost = 6.43
+		x = 8
+		y = 35
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		available = {
+			has_completed_focus = TUR_akp_strategic_depth
+			date > 2019.2.26
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_blue_homeland"
+			navy_experience = 20
+			add_war_support = 0.02
+			if = {
+				limit = { country_exists = GRE }
+				GRE = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+			}
+			if = {
+				limit = { country_exists = CYP }
+				CYP = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_f35_removal
+		icon = air_defense
+		cost = 5.00
+		x = 11
+		y = 35
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+		available = {
+			has_completed_focus = TUR_akp_strategic_depth
+			date > 2019.7.16
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_f35_removal"
+			add_war_support = 0.02
+			add_stability = -0.01
+			if = {
+				limit = { country_exists = USA }
+				USA = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+			}
+			if = {
+				limit = { country_exists = SOV }
+				SOV = { add_opinion_modifier = { target = ROOT modifier = military_cooperation } }
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_caatsa
+		icon = embargo
+		cost = 5.00
+		prerequisite = { focus = TUR_akp_f35_removal }
+		x = 11
+		y = 36
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+		available = {
+			date > 2020.12.13
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_caatsa"
+			add_timed_idea = { idea = TUR_akp_caatsa_idea days = 730 }
+			add_war_support = 0.02
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_spring_shield
+		icon = army_uav
+		cost = 6.43
+		x = 14
+		y = 35
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		available = {
+			has_completed_focus = TUR_akp_euphrates_shield
+			date > 2020.2.27
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_spring_shield"
+			army_experience = 15
+			add_war_support = 0.03
+			if = {
+				limit = { country_exists = SOV }
+				SOV = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_claw
+		icon = Generic_Soldier_Aiming
+		cost = 6.43
+		x = 17
+		y = 35
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		available = {
+			has_completed_focus = TUR_akp_strategic_depth
+			date > 2019.5.27
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_claw"
+			army_experience = 10
+			if = {
+				limit = { NOT = { has_country_flag = TUR_PKK_tamed } }
+				custom_effect_tooltip = AU_pkk_strength_down_tt
+				add_to_variable = { TUR_PKK_strength = -5 }
+				TUR_pkk_clamp_strength = yes
+			}
+			if = {
+				limit = { country_exists = IRQ }
+				IRQ = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_normalization
+		icon = Trade_with_the_east
+		cost = 6.43
+		x = 2
+		y = 38
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+		available = {
+			has_completed_focus = TUR_akp_precious_loneliness
+			date > 2021.5.1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_normalization"
+			if = {
+				limit = { has_idea = TUR_akp_precious_loneliness_idea }
+				remove_ideas = TUR_akp_precious_loneliness_idea
+			}
+			clr_country_flag = TUR_akp_israel_rupture
+			add_political_power = 50
+			if = {
+				limit = { country_exists = UAE }
+				UAE = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+			}
+			if = {
+				limit = { country_exists = SAU }
+				SAU = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+			}
+			if = {
+				limit = { country_exists = EGY }
+				EGY = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+			}
+			if = {
+				limit = { country_exists = ISR }
+				ISR = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_gaza_trade_halt
+		icon = align_to_egypt
+		cost = 3.00
+		prerequisite = { focus = TUR_akp_normalization }
+		x = 2
+		y = 39
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+		available = {
+			date > 2024.5.1
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_gaza_trade_halt"
+			add_political_power = 25
+			set_temp_variable = { party_index = 12 } set_temp_variable = { party_popularity_increase = 0.01 } set_temp_variable = { temp_outlook_increase = 0.01 } change_relative_party_popularity = yes
+			if = {
+				limit = { country_exists = ISR }
+				ISR = { add_opinion_modifier = { target = ROOT modifier = diplomatic_insults } }
+				add_opinion_modifier = { target = ISR modifier = diplomatic_insults }
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_grain_corridor
+		icon = Trade_with_the_east
+		cost = 5.00
+		x = 5
+		y = 38
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+		available = {
+			has_completed_focus = TUR_akp_strategic_depth
+			date > 2022.7.21
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_grain_corridor"
+			add_political_power = 75
+			if = {
+				limit = { country_exists = UKR }
+				UKR = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+			}
+			if = {
+				limit = { country_exists = SOV }
+				SOV = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_montreux
+		icon = TUR_navy
+		cost = 3.00
+		x = 8
+		y = 38
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+		available = {
+			has_completed_focus = TUR_akp_strategic_depth
+			date > 2022.2.27
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_montreux"
+			add_political_power = 50
+			navy_experience = 5
+			if = {
+				limit = { country_exists = UKR }
+				UKR = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_nordic_nato
+		icon = nato
+		cost = 6.43
+		x = 11
+		y = 38
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+		available = {
+			has_idea = NATO_member
+			date > 2022.5.18
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_nordic_nato"
+			add_political_power = 75
+			if = {
+				limit = { country_exists = SWE }
+				SWE = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+			}
+			if = {
+				limit = { country_exists = FIN }
+				FIN = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+			}
+			if = {
+				limit = { country_exists = USA }
+				USA = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+	focus = {
+		id = TUR_akp_post_assad_syria
+		icon = align_to_syrian_rebels
+		cost = 6.43
+		x = 14
+		y = 38
+		search_filters = { FOCUS_FILTER_FOREIGN_POLICY }
+		search_filters = { FOCUS_FILTER_MIGRANT_CRISIS }
+		available = {
+			OR = {
+				has_completed_focus = TUR_akp_back_opposition
+				has_completed_focus = TUR_akp_deal_assad
+			}
+			date > 2024.12.8
+		}
+		completion_reward = {
+			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_post_assad_syria"
+			add_stability = 0.03
+			if = {
+				limit = { has_idea = syrian_immigration }
+				swap_ideas = { remove_idea = syrian_immigration add_idea = syrian_immigration_acted }
+			}
+			else_if = {
+				limit = { has_idea = syrian_immigration_acted }
+				remove_ideas = syrian_immigration_acted
+			}
+		}
+		ai_will_do = { base = 10 }
+	}
+	# <<< gen_focus: TUR.20 AKP world
 }

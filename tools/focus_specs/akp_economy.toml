@@ -1,0 +1,233 @@
+# TUR.20 AKP economy and energy (tools/plans/2.0.3-TUR.20-AKP-denetim.md, part B): crisis management (x 32), the earthquake
+# and energy roots (row 26, x 36-43), and two late defence projects under the drone and submarine focuses.
+tree_file = "common/national_focus/MD_TUR_DEM.txt"
+marker = "TUR.20 AKP economy and energy"
+
+[[focus]]
+id = "TUR_akp_2008_stimulus"
+x = 32
+y = 26
+cost = "medium"
+icon = "economic_prosperity"
+filters = ["FOCUS_FILTER_TURKISH_ECONOMY"]
+available = """
+has_completed_focus = TUR_AKP_victory
+date > 2008.10.1
+"""
+reward = """
+add_stability = 0.02
+add_political_power = 25
+subtract_from_variable = { treasury = 10.0 }
+custom_effect_tooltip = 10_billion_expense_tt
+"""
+ai = 10
+name_en = "The Crisis Grazes Us"
+desc_en = "The prime minister says the world crisis of 2008 will only graze Turkey. The economy shrinks anyway, so tax cuts on cars and white goods and cheap credit for small firms follow in March 2009."
+name_tr = "Kriz Teğet Geçer"
+desc_tr = "Başbakan 2008 dünya krizinin Türkiye'yi teğet geçeceğini söylüyor. Ekonomi yine de küçülüyor; Mart 2009'da otomobilde ve beyaz eşyada vergi indirimi ile küçük işletmelere ucuz kredi geliyor."
+
+[[focus]]
+id = "TUR_akp_2019_recession"
+x = 32
+y = 28
+cost = "small"
+icon = "economic_crisis"
+filters = ["FOCUS_FILTER_TURKISH_ECONOMY"]
+available = """
+has_completed_focus = TUR_akp_currency_exit
+"""
+reward = """
+add_timed_idea = { idea = TUR_akp_2019_recession_idea days = 365 }
+add_stability = -0.02
+"""
+ai = 10
+name_en = "The 2019 Recession"
+desc_en = "The currency shock leaves a hangover: two quarters of contraction, unemployment above 14 percent and builders who cannot sell their flats."
+name_tr = "2019 Durgunluğu"
+desc_tr = "Kur şoku ardında bir baş ağrısı bırakıyor: iki çeyrek üst üste küçülme, yüzde 14'ü aşan işsizlik ve dairelerini satamayan müteahhitler."
+
+[[focus]]
+id = "TUR_akp_kkm"
+x = 32
+y = 29
+cost = "medium"
+prerequisites = [["TUR_akp_2019_recession"]]
+icon = "generic_banks"
+filters = ["FOCUS_FILTER_TURKISH_ECONOMY"]
+available = """
+date > 2021.12.20
+"""
+reward = """
+add_stability = 0.03
+add_timed_idea = { idea = TUR_akp_kkm_idea days = 730 }
+"""
+ai = 10
+name_en = "Currency-Protected Deposits"
+desc_en = "After the lira loses 44 percent in 2021, the treasury promises to pay savers the difference if the dollar rises faster than interest. The run stops overnight; the bill comes later."
+name_tr = "Kur Korumalı Mevduat"
+desc_tr = "Lira 2021'de yüzde 44 değer kaybettikten sonra Hazine, dolar faizden hızlı yükselirse aradaki farkı mudiye ödeyeceğine söz veriyor. Kaçış bir gecede duruyor; fatura sonra gelecek."
+
+[[focus]]
+id = "TUR_akp_simsek_program"
+x = 32
+y = 30
+cost = "medium"
+prerequisites = [["TUR_akp_kkm"]]
+icon = "better_money"
+filters = ["FOCUS_FILTER_TURKISH_ECONOMY"]
+available = """
+date > 2023.6.3
+"""
+reward = """
+if = {
+	limit = { has_idea = TUR_akp_kkm_idea }
+	remove_ideas = TUR_akp_kkm_idea
+}
+add_timed_idea = { idea = TUR_akp_simsek_idea days = 730 }
+add_stability = -0.02
+"""
+ai = 10
+name_en = "Back to Orthodoxy"
+desc_en = "Mehmet Simsek returns as finance minister in June 2023. The policy rate climbs from 8.5 to 50 percent, the deposit scheme is wound down, and foreign investors are invited back."
+name_tr = "Rasyonel Zemine Dönüş"
+desc_tr = "Mehmet Şimşek Haziran 2023'te Hazine ve Maliye Bakanı olarak geri dönüyor. Politika faizi yüzde 8,5'ten 50'ye çıkıyor, kur korumalı mevduat tasfiye ediliyor ve yabancı yatırımcı geri çağrılıyor."
+
+[[focus]]
+id = "TUR_akp_earthquake_rebuild"
+x = 36
+y = 26
+cost = "large"
+icon = "Generic_Public_Works"
+filters = ["FOCUS_FILTER_STABILITY", "FOCUS_FILTER_EXPENDITURE"]
+available = """
+has_completed_focus = TUR_AKP_victory
+date > 2023.2.6
+"""
+reward = """
+add_stability = 0.02
+add_timed_idea = { idea = TUR_akp_quake_zone days = 730 }
+subtract_from_variable = { treasury = 20.0 }
+custom_effect_tooltip = 20_billion_expense_tt
+"""
+ai = 10
+name_en = "Rebuild the Earthquake Zone"
+desc_en = "The earthquakes of 6 February 2023 killed more than 50,000 people across eleven provinces. The state promises 650,000 new homes and sends every builder it can find to Hatay, Kahramanmaras and Adiyaman."
+name_tr = "Deprem Bölgesini Yeniden İnşa Et"
+desc_tr = "6 Şubat 2023 depremleri on bir ilde 50 binden fazla insanın hayatını kaybetmesine yol açtı. Devlet 650 bin yeni konut sözü veriyor ve bulabildiği her müteahhidi Hatay'a, Kahramanmaraş'a ve Adıyaman'a gönderiyor."
+
+[[focus]]
+id = "TUR_akp_sakarya_gas"
+x = 39
+y = 26
+cost = "medium"
+icon = "oil_production2"
+filters = ["FOCUS_FILTER_TURKISH_ECONOMY", "FOCUS_FILTER_INDUSTRY"]
+available = """
+has_completed_focus = TUR_search_oil
+date > 2023.4.19
+"""
+reward = """
+add_stability = 0.02
+add_ideas = TUR_akp_sakarya_gas_idea
+"""
+ai = 10
+name_en = "First Gas from Sakarya"
+desc_en = "On 20 April 2023 the first gas from the Sakarya field reaches the Filyos plant. Households get a month of free gas, and the import bill starts to shrink."
+name_tr = "Sakarya'dan İlk Gaz"
+desc_tr = "20 Nisan 2023'te Sakarya sahasının ilk gazı Filyos tesisine ulaşıyor. Hanelere bir ay bedava doğalgaz veriliyor, ithalat faturası da küçülmeye başlıyor."
+
+[[focus]]
+id = "TUR_akp_akkuyu"
+x = 41
+y = 26
+cost = "medium"
+icon = "powerplant"
+filters = ["FOCUS_FILTER_INDUSTRY"]
+available = """
+has_completed_focus = TUR_AKP_victory
+date > 2018.4.3
+"""
+reward = """
+add_tech_bonus = { name = TUR_akp_akkuyu bonus = 0.5 uses = 1 category = CAT_industry }
+if = {
+	limit = { country_exists = SOV }
+	SOV = { add_opinion_modifier = { target = ROOT modifier = military_cooperation } }
+}
+subtract_from_variable = { treasury = 10.0 }
+custom_effect_tooltip = 10_billion_expense_tt
+"""
+ai = 10
+name_en = "The Akkuyu Nuclear Plant"
+desc_en = "Turkey's first nuclear plant is built by Rosatom on the Mersin coast, with the foundation laid in April 2018. Four reactors will cover a tenth of the country's electricity."
+name_tr = "Akkuyu Nükleer Santrali"
+desc_tr = "Türkiye'nin ilk nükleer santralini Rosatom Mersin kıyısında kuruyor; temeli Nisan 2018'de atıldı. Dört reaktör ülkenin elektriğinin onda birini karşılayacak."
+
+[[focus]]
+id = "TUR_akp_tanap_turkstream"
+x = 43
+y = 26
+cost = "medium"
+icon = "trade_with_russia"
+filters = ["FOCUS_FILTER_TURKISH_ECONOMY", "FOCUS_FILTER_FOREIGN_POLICY"]
+available = """
+has_completed_focus = TUR_AKP_victory
+date > 2018.6.12
+"""
+reward = """
+add_political_power = 50
+if = {
+	limit = { country_exists = AZE }
+	AZE = { add_opinion_modifier = { target = ROOT modifier = joint_resource_projects } }
+}
+if = {
+	limit = { country_exists = SOV }
+	SOV = { add_opinion_modifier = { target = ROOT modifier = joint_resource_projects } }
+}
+"""
+ai = 10
+name_en = "TANAP and TurkStream"
+desc_en = "Azerbaijani gas reaches Europe through TANAP from June 2018, and Russian gas through TurkStream from January 2020. Every pipeline that crosses Anatolia gives Ankara one more card to play."
+name_tr = "TANAP ve TürkAkım"
+desc_tr = "Azerbaycan gazı Haziran 2018'den itibaren TANAP'la, Rus gazı da Ocak 2020'den itibaren TürkAkım'la Avrupa'ya ulaşıyor. Anadolu'dan geçen her boru hattı Ankara'nın elinde bir koz daha demek."
+
+[[focus]]
+id = "TUR_akp_baykar"
+x = 61
+y = 21
+cost = "medium"
+prerequisites = [["TUR_akp_uav_program"]]
+icon = "army_uav"
+filters = ["FOCUS_FILTER_TURKISH_ARMS"]
+available = """
+date > 2021.8.29
+"""
+reward = """
+add_tech_bonus = { name = TUR_akp_baykar bonus = 1.0 uses = 1 category = CAT_air_drones }
+air_experience = 15
+"""
+ai = 10
+name_en = "Akinci and Kizilelma"
+desc_en = "Baykar follows the TB2 with the Akinci, a heavy armed drone in service from 2021, and the Kizilelma, an unmanned jet that first flies in December 2022."
+name_tr = "Akıncı ve Kızılelma"
+desc_tr = "Baykar TB2'nin ardından 2021'de envantere giren ağır silahlı İHA Akıncı'yı ve ilk uçuşunu Aralık 2022'de yapan insansız savaş uçağı Kızılelma'yı getiriyor."
+
+[[focus]]
+id = "TUR_akp_tcg_anadolu"
+x = 70
+y = 21
+cost = "medium"
+prerequisites = [["TUR_akp_reis_submarines"]]
+icon = "TUR_navy"
+filters = ["FOCUS_FILTER_TURKISH_ARMS"]
+available = """
+date > 2023.4.10
+"""
+reward = """
+add_tech_bonus = { name = TUR_akp_tcg_anadolu bonus = 0.5 uses = 1 category = CAT_aircraft }
+navy_experience = 20
+"""
+ai = 10
+name_en = "TCG Anadolu and Hurjet"
+desc_en = "The amphibious assault ship TCG Anadolu joins the fleet in April 2023, the same month the Hurjet jet trainer makes its first flight."
+name_tr = "TCG Anadolu ve Hürjet"
+desc_tr = "Amfibi hücum gemisi TCG Anadolu Nisan 2023'te donanmaya katılıyor; aynı ay Hürjet jet eğitim uçağı ilk uçuşunu yapıyor."

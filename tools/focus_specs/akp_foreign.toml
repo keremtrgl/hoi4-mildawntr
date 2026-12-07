@@ -182,6 +182,12 @@ set_temp_variable = { party_index = 12 }
 set_temp_variable = { party_popularity_increase = 0.02 }
 set_temp_variable = { temp_outlook_increase = 0.02 }
 change_relative_party_popularity = yes
+set_country_flag = TUR_akp_israel_rupture
+if = {
+limit = { country_exists = ISR }
+ISR = { add_opinion_modifier = { target = ROOT modifier = diplomatic_insults } }
+add_opinion_modifier = { target = ISR modifier = diplomatic_insults }
+}
 """
 ai = 10
 name_en = "After the Mavi Marmara"
@@ -424,6 +430,11 @@ has_equipment = { Air_UAV1 > 11 }
 }
 add_equipment_to_stockpile = { type = Air_UAV1 amount = -12 }
 AZE = { add_equipment_to_stockpile = { type = Air_UAV1 amount = 12 producer = TUR } }
+}
+set_country_flag = TUR_akp_karabakh_won
+if = {
+limit = { country_exists = AZE }
+AZE = { add_opinion_modifier = { target = ROOT modifier = military_cooperation } }
 }
 """
 ai = 10

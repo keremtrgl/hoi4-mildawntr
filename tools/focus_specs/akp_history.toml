@@ -1,0 +1,443 @@
+# TUR.20 AKP history (tools/plans/2.0.3-TUR.20-AKP-denetim.md, part B): the ballot box (x 47), society (x 51), Gezi (row 40)
+# and security (x 56-58), so the events the old tree skipped get a focus with a real date.
+tree_file = "common/national_focus/MD_TUR_DEM.txt"
+marker = "TUR.20 AKP history"
+
+[[focus]]
+id = "TUR_akp_2007_referendum"
+x = 47
+y = 34
+cost = "small"
+icon = "parliament_box"
+filters = ["FOCUS_FILTER_POLITICAL"]
+available = """
+has_completed_focus = TUR_another_elections
+date > 2007.10.20
+"""
+reward = """
+add_political_power = 50
+add_stability = 0.02
+set_temp_variable = { party_index = 12 } set_temp_variable = { party_popularity_increase = 0.01 } set_temp_variable = { temp_outlook_increase = 0.01 } change_relative_party_popularity = yes
+"""
+ai = 10
+name_en = "The People Elect the President"
+desc_en = "After the 367 crisis the AKP takes the question to the people. In October 2007 almost 69 percent vote yes: from now on the president is elected directly, for five years instead of seven."
+name_tr = "Cumhurbaşkanını Halk Seçsin"
+desc_tr = "367 krizinden sonra AKP meseleyi halka götürüyor. Ekim 2007'de seçmenlerin yaklaşık yüzde 69'u evet diyor: cumhurbaşkanı artık doğrudan halk tarafından ve yedi yerine beş yıllığına seçilecek."
+
+[[focus]]
+id = "TUR_akp_june_2015"
+x = 47
+y = 35
+cost = "small"
+prerequisites = [["TUR_akp_2007_referendum"]]
+icon = "election2"
+filters = ["FOCUS_FILTER_POLITICAL"]
+available = """
+date > 2015.6.7
+"""
+reward = """
+add_political_power = -50
+add_stability = -0.03
+set_temp_variable = { party_index = 12 } set_temp_variable = { party_popularity_increase = -0.03 } set_temp_variable = { temp_outlook_increase = -0.03 } change_relative_party_popularity = yes
+"""
+ai = 10
+name_en = "The Hung Parliament of June 2015"
+desc_en = "On 7 June 2015 the AKP falls to 40.9 percent and loses its majority for the first time in thirteen years. The HDP passes the threshold, coalition talks go nowhere, and the country drifts towards a second vote."
+name_tr = "7 Haziran 2015: Askıda Meclis"
+desc_tr = "7 Haziran 2015'te AKP yüzde 40,9'a geriliyor ve on üç yıl sonra ilk kez çoğunluğu kaybediyor. HDP barajı geçiyor, koalisyon görüşmeleri sonuçsuz kalıyor ve ülke ikinci bir seçime sürükleniyor."
+
+[[focus]]
+id = "TUR_akp_november_2015"
+x = 47
+y = 36
+cost = "small"
+prerequisites = [["TUR_akp_june_2015"]]
+icon = "election3"
+filters = ["FOCUS_FILTER_POLITICAL"]
+available = """
+date > 2015.11.1
+"""
+reward = """
+add_political_power = 50
+add_stability = 0.03
+set_temp_variable = { party_index = 12 } set_temp_variable = { party_popularity_increase = 0.04 } set_temp_variable = { temp_outlook_increase = 0.04 } change_relative_party_popularity = yes
+"""
+ai = 10
+name_en = "The Snap Election of November 2015"
+desc_en = "Five months of violence and uncertainty later, voters return to the AKP. On 1 November it wins 49.5 percent and 317 seats, enough to govern alone again."
+name_tr = "1 Kasım 2015 Seçimi"
+desc_tr = "Beş ay süren şiddet ve belirsizlikten sonra seçmen yeniden AKP'ye dönüyor. 1 Kasım'da parti yüzde 49,5 ve 317 sandalye kazanıyor; yeniden tek başına iktidar."
+
+[[focus]]
+id = "TUR_akp_pelican"
+x = 47
+y = 37
+cost = "3.00"
+prerequisites = [["TUR_akp_november_2015"]]
+icon = "Generic_Ripping_Papers"
+filters = ["FOCUS_FILTER_POLITICAL"]
+available = """
+date > 2016.5.1
+"""
+reward = """
+add_political_power = 75
+add_stability = -0.02
+clr_country_flag = TUR_davutoglu_pm
+"""
+ai = 10
+name_en = "The Pelican Affair"
+desc_en = "An anonymous blog lists every time Prime Minister Davutoglu stepped out of line. In May 2016 he steps down, and Binali Yildirim takes his place with one task: the presidential system."
+name_tr = "Pelikan Dosyası"
+desc_tr = "İsimsiz bir blog, Başbakan Davutoğlu'nun çizgiden çıktığı her anı tek tek sıralıyor. Mayıs 2016'da Davutoğlu görevi bırakıyor; yerine tek bir görevle Binali Yıldırım geliyor: başkanlık sistemi."
+
+[[focus]]
+id = "TUR_akp_2024_local"
+x = 47
+y = 38
+cost = "small"
+prerequisites = [["TUR_akp_pelican"]]
+icon = "elections4"
+filters = ["FOCUS_FILTER_POLITICAL"]
+available = """
+date > 2024.3.31
+"""
+reward = """
+add_stability = -0.02
+add_political_power = -25
+set_temp_variable = { party_index = 12 } set_temp_variable = { party_popularity_increase = -0.03 } set_temp_variable = { temp_outlook_increase = -0.03 } change_relative_party_popularity = yes
+set_temp_variable = { party_index = 3 } set_temp_variable = { party_popularity_increase = 0.03 } set_temp_variable = { temp_outlook_increase = 0.03 } change_relative_party_popularity = yes
+"""
+ai = 10
+name_en = "The Local Elections of 2024"
+desc_en = "On 31 March 2024 the CHP comes first nationwide for the first time since 1977. Pensioners and the cost of living speak louder than the rallies, and the party must listen."
+name_tr = "2024 Yerel Seçimleri"
+desc_tr = "31 Mart 2024'te CHP, 1977'den beri ilk kez ülke genelinde birinci parti oluyor. Emekliler ve hayat pahalılığı mitinglerden yüksek sesle konuşuyor; parti bunu dinlemek zorunda."
+
+[[focus]]
+id = "TUR_akp_imamoglu_case"
+x = 47
+y = 39
+cost = "medium"
+prerequisites = [["TUR_akp_2024_local"]]
+icon = "control_judiciary"
+filters = ["FOCUS_FILTER_POLITICAL"]
+available = """
+date > 2025.3.19
+"""
+reward = """
+add_political_power = 50
+add_stability = -0.05
+set_temp_variable = { party_index = 3 } set_temp_variable = { party_popularity_increase = 0.02 } set_temp_variable = { temp_outlook_increase = 0.02 } change_relative_party_popularity = yes
+"""
+ai = 10
+name_en = "The Imamoglu Case"
+desc_en = "In March 2025 Istanbul's mayor, the opposition's likeliest candidate, is detained on corruption charges days after his university diploma is annulled. The squares fill again, and the markets shake."
+name_tr = "İmamoğlu Davası"
+desc_tr = "Mart 2025'te muhalefetin en güçlü adayı olan İstanbul Büyükşehir Belediye Başkanı, üniversite diploması iptal edildikten birkaç gün sonra yolsuzluk suçlamasıyla gözaltına alınıyor. Meydanlar yeniden doluyor, piyasalar sarsılıyor."
+
+[[focus]]
+id = "TUR_akp_4_4_4"
+x = 51
+y = 34
+cost = "medium"
+icon = "education_reform"
+filters = ["FOCUS_FILTER_POLITICAL", "FOCUS_FILTER_EXPENDITURE"]
+available = """
+has_completed_focus = TUR_AKP_victory
+date > 2012.3.30
+"""
+reward = """
+add_political_power = 25
+set_temp_variable = { party_index = 12 } set_temp_variable = { party_popularity_increase = 0.02 } set_temp_variable = { temp_outlook_increase = 0.02 } change_relative_party_popularity = yes
+"""
+ai = 10
+name_en = "The 4+4+4 Education Law"
+desc_en = "Compulsory schooling becomes twelve years in three blocks of four. The middle sections of the imam hatip schools, closed in 1997, open again."
+name_tr = "4+4+4 Eğitim Yasası"
+desc_tr = "Zorunlu eğitim dörder yıllık üç kademeyle on iki yıla çıkıyor. 1997'de kapatılan imam hatiplerin orta kısımları yeniden açılıyor."
+
+[[focus]]
+id = "TUR_akp_democratization_package"
+x = 51
+y = 35
+cost = "medium"
+prerequisites = [["TUR_akp_4_4_4"]]
+icon = "Generic_Religious_Unity"
+filters = ["FOCUS_FILTER_POLITICAL", "FOCUS_FILTER_STABILITY"]
+available = """
+date > 2013.9.30
+"""
+reward = """
+add_stability = 0.03
+set_temp_variable = { party_index = 12 } set_temp_variable = { party_popularity_increase = 0.01 } set_temp_variable = { temp_outlook_increase = 0.01 } change_relative_party_popularity = yes
+if = {
+	limit = { NOT = { has_country_flag = TUR_PKK_tamed } }
+	custom_effect_tooltip = AU_pkk_aggro_down5_tt
+	add_to_variable = { TUR_PKK_aggro = -5 }
+}
+"""
+ai = 10
+name_en = "The 2013 Democratization Package"
+desc_en = "Women in the civil service may now wear the headscarf, private schools may teach in Kurdish, and villages get back their old names."
+name_tr = "2013 Demokratikleşme Paketi"
+desc_tr = "Kamuda çalışan kadınlar artık başörtüsüyle görev yapabiliyor, özel okullarda Kürtçe eğitim serbest, köyler de eski adlarına kavuşuyor."
+
+[[focus]]
+id = "TUR_akp_close_dershanes"
+x = 51
+y = 36
+cost = "small"
+prerequisites = [["TUR_akp_democratization_package"]]
+icon = "Generic_Tear_Paper"
+filters = ["FOCUS_FILTER_POLITICAL"]
+available = """
+date > 2014.3.1
+"""
+reward = """
+add_political_power = 50
+add_stability = -0.02
+"""
+ai = 10
+name_en = "Close the Prep Schools"
+desc_en = "The law of March 2014 turns the private cram schools into ordinary schools or shuts them. Many of them were the Gulen movement's main recruiting ground."
+name_tr = "Dershaneleri Kapat"
+desc_tr = "Mart 2014 yasası özel dershaneleri ya okula dönüştürüyor ya da kapatıyor. Bunların çoğu Gülen cemaatinin başlıca eleman kazanma yeriydi."
+
+[[focus]]
+id = "TUR_akp_hagia_sophia"
+x = 51
+y = 37
+cost = "3.00"
+prerequisites = [["TUR_akp_close_dershanes"]]
+icon = "Generic_Piety"
+filters = ["FOCUS_FILTER_POLITICAL"]
+available = """
+date > 2020.7.10
+"""
+reward = """
+add_war_support = 0.02
+set_temp_variable = { party_index = 12 } set_temp_variable = { party_popularity_increase = 0.02 } set_temp_variable = { temp_outlook_increase = 0.02 } change_relative_party_popularity = yes
+if = {
+	limit = { country_exists = GRE }
+	GRE = { add_opinion_modifier = { target = ROOT modifier = diplomatic_insults } }
+}
+"""
+ai = 10
+name_en = "Hagia Sophia Becomes a Mosque"
+desc_en = "In July 2020 the Council of State annuls the 1934 decision that made Hagia Sophia a museum. Friday prayers are held under its dome for the first time in 86 years."
+name_tr = "Ayasofya Camii"
+desc_tr = "Temmuz 2020'de Danıştay, Ayasofya'yı müzeye çeviren 1934 kararını iptal ediyor. Kubbesinin altında 86 yıl sonra ilk kez cuma namazı kılınıyor."
+
+[[focus]]
+id = "TUR_akp_istanbul_convention_exit"
+x = 51
+y = 38
+cost = "small"
+prerequisites = [["TUR_akp_hagia_sophia"]]
+icon = "Generic_Ripping_Papers"
+filters = ["FOCUS_FILTER_POLITICAL"]
+available = """
+date > 2021.3.20
+"""
+reward = """
+add_political_power = 25
+add_stability = -0.02
+set_temp_variable = { party_index = 12 } set_temp_variable = { party_popularity_increase = 0.01 } set_temp_variable = { temp_outlook_increase = 0.01 } change_relative_party_popularity = yes
+"""
+ai = 10
+name_en = "Leave the Istanbul Convention"
+desc_en = "The convention on violence against women was signed in Istanbul in 2011. Ten years later a presidential decree takes Turkey out of it, and women's groups march in every city."
+name_tr = "İstanbul Sözleşmesi'nden Çekil"
+desc_tr = "Kadına yönelik şiddete karşı sözleşme 2011'de İstanbul'da imzalanmıştı. On yıl sonra bir cumhurbaşkanlığı kararıyla Türkiye sözleşmeden çekiliyor; kadın örgütleri her şehirde yürüyor."
+
+[[focus]]
+id = "TUR_akp_gezi_step_back"
+x = 49
+y = 40
+cost = "3.00"
+mutually_exclusive = ["TUR_akp_gezi_crackdown"]
+icon = "Generic_Liberalism"
+filters = ["FOCUS_FILTER_POLITICAL", "FOCUS_FILTER_STABILITY"]
+available = """
+has_completed_focus = TUR_destroy_gezi_park
+"""
+reward = """
+add_stability = 0.03
+add_political_power = -50
+set_temp_variable = { party_index = 12 } set_temp_variable = { party_popularity_increase = -0.01 } set_temp_variable = { temp_outlook_increase = -0.01 } change_relative_party_popularity = yes
+"""
+ai = 10
+name_en = "Gezi: Step Back"
+desc_en = "The barracks project is put on hold until the courts decide, the police leave the park, and the protesters go home with a promise."
+name_tr = "Gezi: Geri Adım"
+desc_tr = "Kışla projesi mahkeme karar verene kadar askıya alınıyor, polis parktan çekiliyor ve eylemciler bir sözle evlerine dönüyor."
+
+[[focus]]
+id = "TUR_akp_gezi_crackdown"
+x = 53
+y = 40
+cost = "3.00"
+mutually_exclusive = ["TUR_akp_gezi_step_back"]
+icon = "Generic_Policeman"
+filters = ["FOCUS_FILTER_POLITICAL", "FOCUS_FILTER_STABILITY"]
+available = """
+has_completed_focus = TUR_destroy_gezi_park
+"""
+reward = """
+add_stability = -0.03
+add_political_power = 50
+set_temp_variable = { party_index = 12 } set_temp_variable = { party_popularity_increase = 0.01 } set_temp_variable = { temp_outlook_increase = 0.01 } change_relative_party_popularity = yes
+set_temp_variable = { party_index = 3 } set_temp_variable = { party_popularity_increase = 0.02 } set_temp_variable = { temp_outlook_increase = 0.02 } change_relative_party_popularity = yes
+"""
+ai = 10
+name_en = "Gezi: Clear the Park"
+desc_en = "The park is cleared with water cannon and tear gas, the protests are called a plot, and the prime minister fills the squares with his own rallies."
+name_tr = "Gezi: Parkı Boşalt"
+desc_tr = "Park tazyikli su ve biber gazıyla boşaltılıyor, eylemler bir kumpas ilan ediliyor ve başbakan meydanları kendi mitingleriyle dolduruyor."
+
+[[focus]]
+id = "TUR_akp_2019_annul"
+x = 56
+y = 29
+cost = "3.00"
+icon = "elections_rigged"
+filters = ["FOCUS_FILTER_POLITICAL"]
+available = """
+has_completed_focus = TUR_elections_of_2018
+date > 2019.5.6
+"""
+reward = """
+add_political_power = 50
+add_stability = -0.03
+set_temp_variable = { party_index = 12 } set_temp_variable = { party_popularity_increase = -0.01 } set_temp_variable = { temp_outlook_increase = -0.01 } change_relative_party_popularity = yes
+set_temp_variable = { party_index = 3 } set_temp_variable = { party_popularity_increase = 0.02 } set_temp_variable = { temp_outlook_increase = 0.02 } change_relative_party_popularity = yes
+"""
+ai = 10
+name_en = "Annul the March Vote"
+desc_en = "The AKP lost Istanbul by 13,000 votes. On 6 May 2019 the Supreme Election Council annuls the result over ballot officials who were not civil servants and calls a rerun."
+name_tr = "31 Mart'ı İptal Ettir"
+desc_tr = "AKP İstanbul'u 13 bin oyla kaybetti. 6 Mayıs 2019'da Yüksek Seçim Kurulu, sandık kurulu başkanlarının memur olmadığı gerekçesiyle seçimi iptal ediyor ve yenilenmesine karar veriyor."
+
+[[focus]]
+id = "TUR_akp_trench_operations"
+x = 58
+y = 30
+cost = "medium"
+prerequisites = [["TUR_akp_process_end"]]
+icon = "Generic_Barricade"
+filters = ["FOCUS_FILTER_POLITICAL", "FOCUS_FILTER_WAR_SUPPORT"]
+available = """
+date > 2015.8.1
+"""
+reward = """
+add_stability = -0.03
+army_experience = 10
+if = {
+	limit = { NOT = { has_country_flag = TUR_PKK_tamed } }
+	custom_effect_tooltip = AU_pkk_strength_down_tt
+	add_to_variable = { TUR_PKK_strength = -5 }
+	TUR_pkk_clamp_strength = yes
+}
+"""
+ai = 10
+name_en = "The Trench Operations"
+desc_en = "After the talks collapse the PKK's youth wing digs trenches in Cizre, Sur and Nusaybin. Months of curfews and street fighting follow before the army clears the districts."
+name_tr = "Hendek Operasyonları"
+desc_tr = "Süreç çöktükten sonra PKK'nın gençlik yapılanması Cizre'de, Sur'da ve Nusaybin'de hendek kazıyor. İlçeler temizlenene kadar aylar süren sokağa çıkma yasakları ve çatışmalar yaşanıyor."
+
+[[focus]]
+id = "TUR_akp_trustees"
+x = 58
+y = 31
+cost = "medium"
+prerequisites = [["TUR_akp_trench_operations"]]
+icon = "Generic_Political_Purge"
+filters = ["FOCUS_FILTER_POLITICAL"]
+available = """
+date > 2016.9.11
+"""
+reward = """
+add_political_power = 75
+add_stability = -0.03
+"""
+ai = 10
+name_en = "State of Emergency and Trustees"
+desc_en = "Under the state of emergency declared after the coup attempt, decrees replace elected mayors in the southeast with government trustees and dismiss tens of thousands of civil servants."
+name_tr = "OHAL ve Kayyumlar"
+desc_tr = "Darbe girişiminden sonra ilan edilen olağanüstü hâlde kararnameler güneydoğuda seçilmiş belediye başkanlarının yerine kayyum atıyor ve on binlerce memuru ihraç ediyor."
+
+[[focus]]
+id = "TUR_akp_terror_free_turkey"
+x = 56
+y = 34
+cost = "medium"
+icon = "Generic_Secret_Meeting"
+filters = ["FOCUS_FILTER_POLITICAL", "FOCUS_FILTER_STABILITY"]
+available = """
+has_completed_focus = TUR_victory_of_erdogan
+date > 2024.10.22
+"""
+reward = """
+if = {
+	limit = { NOT = { has_country_flag = TUR_PKK_tamed } }
+	custom_effect_tooltip = AU_pkk_aggro_down_tt
+	add_to_variable = { TUR_PKK_aggro = -15 }
+	add_to_variable = { TUR_PKK_strength = -10 }
+	TUR_pkk_clamp_strength = yes
+}
+set_temp_variable = { party_index = 20 } set_temp_variable = { party_popularity_increase = 0.01 } set_temp_variable = { temp_outlook_increase = 0.01 } change_relative_party_popularity = yes
+"""
+ai = 10
+name_en = "A Terror-Free Turkey"
+desc_en = "In October 2024 Devlet Bahceli shakes hands with DEM deputies in Parliament and says Ocalan could address the assembly if he ends the armed struggle. The government lets the process begin."
+name_tr = "Terörsüz Türkiye"
+desc_tr = "Ekim 2024'te Devlet Bahçeli Meclis'te DEM milletvekilleriyle tokalaşıyor ve Öcalan silahlı mücadeleyi bitirirse Meclis'e hitap edebileceğini söylüyor. Hükümet sürecin başlamasına izin veriyor."
+
+[[focus]]
+id = "TUR_akp_pkk_dissolves"
+x = 56
+y = 35
+cost = "large"
+prerequisites = [["TUR_akp_terror_free_turkey"]]
+icon = "Generic_Liberation"
+filters = ["FOCUS_FILTER_POLITICAL", "FOCUS_FILTER_STABILITY"]
+available = """
+date > 2025.5.12
+"""
+bypass = """
+has_country_flag = TUR_PKK_tamed
+"""
+reward = """
+add_stability = 0.05
+if = {
+	limit = { NOT = { has_country_flag = TUR_PKK_tamed } }
+	TUR_remove_pkk = yes
+}
+"""
+ai = 10
+name_en = "The PKK Lays Down Its Arms"
+desc_en = "On 27 February 2025 Ocalan's letter from Imrali calls on the PKK to disband. In May its congress announces the end of the armed struggle, and in July the first fighters burn their rifles near Sulaymaniyah."
+name_tr = "PKK Silah Bırakıyor"
+desc_tr = "27 Şubat 2025'te Öcalan'ın İmralı'dan gönderdiği mektup PKK'yı kendini feshetmeye çağırıyor. Mayısta örgütün kongresi silahlı mücadeleyi bitirdiğini açıklıyor, temmuzda ilk militanlar Süleymaniye yakınlarında silahlarını yakıyor."
+
+[[focus]]
+id = "TUR_akp_peace_commission"
+x = 56
+y = 36
+cost = "medium"
+prerequisites = [["TUR_akp_pkk_dissolves"]]
+icon = "parliament_box"
+filters = ["FOCUS_FILTER_POLITICAL"]
+available = """
+date > 2025.8.5
+"""
+reward = """
+add_stability = 0.03
+add_political_power = 50
+"""
+ai = 10
+name_en = "The National Solidarity Commission"
+desc_en = "In August 2025 Parliament forms the National Solidarity, Brotherhood and Democracy Commission to write the laws for returning fighters and for the day after the war."
+name_tr = "Millî Dayanışma Komisyonu"
+desc_tr = "Ağustos 2025'te Meclis, dönen militanlar ve savaşın ertesi günü için yasaları hazırlayacak Millî Dayanışma, Kardeşlik ve Demokrasi Komisyonu'nu kuruyor."

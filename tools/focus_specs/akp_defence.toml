@@ -14,6 +14,7 @@ icon = "army_military_industryy"
 filters = ["FOCUS_FILTER_INDUSTRY", "FOCUS_FILTER_TURKISH_ARMS"]
 available = """
 has_completed_focus = TUR_AKP_victory
+date > 2017.12.24
 """
 reward = """
 add_ideas = TUR_akp_ssb_idea
@@ -143,6 +144,9 @@ cost = "medium"
 prerequisites = [["TUR_akp_ssb"]]
 icon = "Generic_Submarine2"
 filters = ["FOCUS_FILTER_NAVY", "FOCUS_FILTER_RESEARCH"]
+available = """
+date > 2024.8.1
+"""
 reward = """
 add_tech_bonus = {
 name = TUR_akp_reis_submarines
@@ -168,6 +172,9 @@ cost = "medium"
 prerequisites = [["TUR_akp_aselsan"]]
 icon = "army_tank_industry"
 filters = ["FOCUS_FILTER_RESEARCH", "FOCUS_FILTER_TURKISH_ARMS"]
+available = """
+date > 2025.1.1
+"""
 reward = """
 if = {
 limit = { has_completed_focus = TUR_altay_tank_project }

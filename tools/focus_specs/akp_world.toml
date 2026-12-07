@@ -1,0 +1,511 @@
+# TUR.20 AKP world (tools/plans/2.0.3-TUR.20-AKP-denetim.md, part B): the EU line under Accession Talks (x 14, rows 23-27),
+# the Zurich protocols under Zero Problems, and the later world as dated roots in rows 35-39, x 2-17.
+tree_file = "common/national_focus/MD_TUR_DEM.txt"
+marker = "TUR.20 AKP world"
+
+[[focus]]
+id = "TUR_akp_eu_protocol_crisis"
+x = 14
+y = 23
+cost = "3.00"
+prerequisites = [["TUR_akp_eu_talks"]]
+icon = "EU_TUR"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
+available = """
+date > 2006.12.10
+"""
+reward = """
+add_stability = -0.02
+add_war_support = 0.01
+if = {
+	limit = { country_exists = CYP }
+	CYP = { add_opinion_modifier = { target = ROOT modifier = diplomatic_insults } }
+}
+"""
+ai = 10
+name_en = "The Additional Protocol Crisis"
+desc_en = "Turkey will not open its ports to Greek Cypriot ships while the north stays isolated. In December 2006 the EU freezes eight negotiating chapters, and the talks never fully recover."
+name_tr = "Ek Protokol Krizi"
+desc_tr = "Kuzey tecrit altındayken Türkiye limanlarını Rum gemilerine açmıyor. Aralık 2006'da AB sekiz müzakere faslını donduruyor; müzakereler bir daha tam olarak toparlanamıyor."
+
+[[focus]]
+id = "TUR_akp_eu_refugee_deal"
+x = 14
+y = 25
+cost = "medium"
+prerequisites = [["TUR_akp_eu_protocol_crisis"]]
+icon = "EU_frontex"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY", "FOCUS_FILTER_MIGRANT_CRISIS"]
+available = """
+date > 2016.3.18
+"""
+reward = """
+add_to_variable = { treasury = 6.0 }
+custom_effect_tooltip = TUR_akp_eu_6bn_tt
+if = {
+	limit = { has_idea = syrian_immigration }
+	swap_ideas = { remove_idea = syrian_immigration add_idea = syrian_immigration_acted }
+}
+if = {
+	limit = { country_exists = GER }
+	GER = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+}
+"""
+ai = 10
+name_en = "The EU-Turkey Statement"
+desc_en = "On 18 March 2016 Ankara agrees to take back migrants who cross to the Greek islands. In return Brussels promises six billion euros for the refugees in Turkey and talks on visa-free travel."
+name_tr = "AB-Türkiye Mutabakatı"
+desc_tr = "18 Mart 2016'da Ankara, Yunan adalarına geçen göçmenleri geri almayı kabul ediyor. Karşılığında Brüksel, Türkiye'deki mülteciler için altı milyar avro ve vize serbestisi görüşmeleri sözü veriyor."
+
+[[focus]]
+id = "TUR_akp_pazarkule"
+x = 14
+y = 27
+cost = "small"
+prerequisites = [["TUR_akp_eu_refugee_deal"]]
+icon = "align_to_greece"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY", "FOCUS_FILTER_MIGRANT_CRISIS"]
+available = """
+date > 2020.2.27
+"""
+reward = """
+add_political_power = 50
+add_stability = -0.02
+if = {
+	limit = { country_exists = GRE }
+	GRE = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+}
+"""
+ai = 10
+name_en = "Open the Gates at Pazarkule"
+desc_en = "In February 2020 Ankara announces it will no longer stop migrants heading for Europe. Thousands camp at the Greek border for weeks; Europe gets the message about the unpaid billions."
+name_tr = "Pazarkule'de Kapıları Aç"
+desc_tr = "Şubat 2020'de Ankara, Avrupa'ya giden göçmenleri artık durdurmayacağını açıklıyor. Binlerce kişi haftalarca Yunanistan sınırında bekliyor; Avrupa ödenmeyen milyarlarla ilgili mesajı alıyor."
+
+[[focus]]
+id = "TUR_akp_armenia_protocols"
+x = 2
+y = 23
+cost = "small"
+prerequisites = [["TUR_akp_zero_problems"]]
+icon = "align_to_armenia"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
+available = """
+date > 2009.10.10
+"""
+reward = """
+add_political_power = 25
+if = {
+	limit = { country_exists = ARM }
+	ARM = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+}
+if = {
+	limit = { country_exists = AZE }
+	AZE = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+}
+"""
+ai = 10
+name_en = "The Zurich Protocols"
+desc_en = "In October 2009 Turkey and Armenia sign protocols to open diplomatic relations and the border. Baku protests, Parliament never ratifies them, but the door has been opened once."
+name_tr = "Zürih Protokolleri"
+desc_tr = "Ekim 2009'da Türkiye ile Ermenistan diplomatik ilişki kurmak ve sınırı açmak için protokoller imzalıyor. Bakü itiraz ediyor, Meclis protokolleri hiç onaylamıyor; ama kapı bir kez aralanmış oluyor."
+
+[[focus]]
+id = "TUR_akp_somalia"
+x = 2
+y = 35
+cost = "medium"
+icon = "Generic_Red_Crescent"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
+available = """
+has_completed_focus = TUR_akp_strategic_depth
+date > 2011.8.18
+"""
+reward = """
+add_political_power = 25
+if = {
+	limit = { country_exists = SOM }
+	SOM = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+	add_opinion_modifier = { target = SOM modifier = new_embassies }
+}
+"""
+ai = 10
+name_en = "The Somalia Opening"
+desc_en = "In August 2011, in the middle of a famine, Erdogan becomes the first leader from outside Africa to visit Mogadishu in two decades. Aid, schools and Turkish Airlines flights follow."
+name_tr = "Somali Açılımı"
+desc_tr = "Ağustos 2011'de, kıtlığın ortasında Erdoğan yirmi yıl sonra Mogadişu'yu ziyaret eden ilk Afrika dışı lider oluyor. Ardından yardım, okullar ve THY seferleri geliyor."
+
+[[focus]]
+id = "TUR_akp_turksom"
+x = 2
+y = 36
+cost = "small"
+prerequisites = [["TUR_akp_somalia"]]
+icon = "military_bases"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
+available = """
+date > 2017.9.29
+"""
+reward = """
+army_experience = 10
+if = {
+	limit = { country_exists = SOM }
+	SOM = { add_opinion_modifier = { target = ROOT modifier = military_cooperation } }
+	add_opinion_modifier = { target = SOM modifier = military_cooperation }
+}
+"""
+ai = 10
+name_en = "Camp TURKSOM"
+desc_en = "In September 2017 Turkey opens its largest military base abroad in Mogadishu, where Turkish officers train a tenth of the Somali army."
+name_tr = "TURKSOM Kampı"
+desc_tr = "Eylül 2017'de Türkiye yurt dışındaki en büyük askerî üssünü Mogadişu'da açıyor; Türk subayları burada Somali ordusunun onda birini eğitiyor."
+
+[[focus]]
+id = "TUR_akp_qatar"
+x = 5
+y = 35
+cost = "medium"
+icon = "military_mission"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
+available = """
+has_completed_focus = TUR_akp_strategic_depth
+date > 2017.6.6
+"""
+reward = """
+add_political_power = 25
+if = {
+	limit = { country_exists = QAT }
+	QAT = { add_opinion_modifier = { target = ROOT modifier = military_cooperation } }
+	add_opinion_modifier = { target = QAT modifier = military_cooperation }
+}
+if = {
+	limit = { country_exists = SAU }
+	SAU = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+}
+if = {
+	limit = { country_exists = UAE }
+	UAE = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+}
+"""
+ai = 10
+name_en = "Stand by Qatar"
+desc_en = "When Saudi Arabia and its allies blockade Qatar in June 2017, Parliament rushes through the law on the Turkish base in Doha. Turkish troops and Turkish milk arrive within days."
+name_tr = "Katar'ın Yanında Dur"
+desc_tr = "Haziran 2017'de Suudi Arabistan ve müttefikleri Katar'ı ablukaya aldığında Meclis, Doha'daki Türk üssü yasasını hızla çıkarıyor. Türk askerleri ve Türk sütü birkaç gün içinde geliyor."
+
+[[focus]]
+id = "TUR_akp_blue_homeland"
+x = 8
+y = 35
+cost = "medium"
+icon = "navy"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY", "FOCUS_FILTER_WAR_SUPPORT"]
+available = """
+has_completed_focus = TUR_akp_strategic_depth
+date > 2019.2.26
+"""
+reward = """
+navy_experience = 20
+add_war_support = 0.02
+if = {
+	limit = { country_exists = GRE }
+	GRE = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+}
+if = {
+	limit = { country_exists = CYP }
+	CYP = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+}
+"""
+ai = 10
+name_en = "The Blue Homeland"
+desc_en = "In 2019 the navy runs its largest exercise in all three seas under the name Blue Homeland. The doctrine draws Turkey's maritime borders far out into the Aegean and the Eastern Mediterranean."
+name_tr = "Mavi Vatan"
+desc_tr = "2019'da donanma üç denizde birden en büyük tatbikatını Mavi Vatan adıyla yapıyor. Doktrin, Türkiye'nin deniz yetki alanlarını Ege'de ve Doğu Akdeniz'de çok uzağa çiziyor."
+
+[[focus]]
+id = "TUR_akp_f35_removal"
+x = 11
+y = 35
+cost = "small"
+icon = "air_defense"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
+available = """
+has_completed_focus = TUR_akp_strategic_depth
+date > 2019.7.16
+"""
+reward = """
+add_war_support = 0.02
+add_stability = -0.01
+if = {
+	limit = { country_exists = USA }
+	USA = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+}
+if = {
+	limit = { country_exists = SOV }
+	SOV = { add_opinion_modifier = { target = ROOT modifier = military_cooperation } }
+}
+"""
+ai = 10
+name_en = "Out of the F-35 Programme"
+desc_en = "The first S-400 batteries land at Murted in July 2019. Days later Washington removes Turkey from the F-35 programme, in which Turkish firms made more than nine hundred parts."
+name_tr = "F-35 Programından Çıkarılma"
+desc_tr = "İlk S-400 bataryaları Temmuz 2019'da Mürted'e iniyor. Birkaç gün sonra Washington, Türk firmalarının dokuz yüzden fazla parça ürettiği F-35 programından Türkiye'yi çıkarıyor."
+
+[[focus]]
+id = "TUR_akp_caatsa"
+x = 11
+y = 36
+cost = "small"
+prerequisites = [["TUR_akp_f35_removal"]]
+icon = "embargo"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
+available = """
+date > 2020.12.13
+"""
+reward = """
+add_timed_idea = { idea = TUR_akp_caatsa_idea days = 730 }
+add_war_support = 0.02
+"""
+ai = 10
+name_en = "CAATSA Sanctions"
+desc_en = "In December 2020 the United States sanctions the Presidency of Defence Industries over the S-400. Export licences dry up and every engine from abroad becomes a negotiation."
+name_tr = "CAATSA Yaptırımları"
+desc_tr = "Aralık 2020'de ABD, S-400 yüzünden Savunma Sanayii Başkanlığı'na yaptırım uyguluyor. İhracat lisansları kesiliyor, yurt dışından alınan her motor bir pazarlığa dönüşüyor."
+
+[[focus]]
+id = "TUR_akp_spring_shield"
+x = 14
+y = 35
+cost = "medium"
+icon = "army_uav"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY", "FOCUS_FILTER_WAR_SUPPORT"]
+available = """
+has_completed_focus = TUR_akp_euphrates_shield
+date > 2020.2.27
+"""
+reward = """
+army_experience = 15
+add_war_support = 0.03
+if = {
+	limit = { country_exists = SOV }
+	SOV = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+}
+"""
+ai = 10
+name_en = "Operation Spring Shield"
+desc_en = "After 34 Turkish soldiers are killed in an air strike near Idlib in February 2020, drones strike the Syrian army for days. On 5 March Erdogan and Putin sign a ceasefire in Moscow."
+name_tr = "Bahar Kalkanı Harekâtı"
+desc_tr = "Şubat 2020'de İdlib yakınlarında bir hava saldırısında 34 Türk askeri şehit olunca SİHA'lar günlerce Suriye ordusunu vuruyor. 5 Mart'ta Erdoğan ile Putin Moskova'da ateşkes imzalıyor."
+
+[[focus]]
+id = "TUR_akp_claw"
+x = 17
+y = 35
+cost = "medium"
+icon = "Generic_Soldier_Aiming"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY", "FOCUS_FILTER_WAR_SUPPORT"]
+available = """
+has_completed_focus = TUR_akp_strategic_depth
+date > 2019.5.27
+"""
+reward = """
+army_experience = 10
+if = {
+	limit = { NOT = { has_country_flag = TUR_PKK_tamed } }
+	custom_effect_tooltip = AU_pkk_strength_down_tt
+	add_to_variable = { TUR_PKK_strength = -5 }
+	TUR_pkk_clamp_strength = yes
+}
+if = {
+	limit = { country_exists = IRQ }
+	IRQ = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+}
+"""
+ai = 10
+name_en = "The Claw Operations"
+desc_en = "From May 2019 Turkish commandos are flown into the mountains of northern Iraq and build a chain of bases there. The PKK's camps in Hakurk, Metina and Zap are no longer a safe haven."
+name_tr = "Pençe Operasyonları"
+desc_tr = "Mayıs 2019'dan itibaren Türk komandoları Kuzey Irak'ın dağlarına indiriliyor ve orada bir üs zinciri kuruyor. PKK'nın Hakurk, Metina ve Zap'taki kampları artık güvenli değil."
+
+[[focus]]
+id = "TUR_akp_normalization"
+x = 2
+y = 38
+cost = "medium"
+icon = "Trade_with_the_east"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
+available = """
+has_completed_focus = TUR_akp_precious_loneliness
+date > 2021.5.1
+"""
+reward = """
+if = {
+	limit = { has_idea = TUR_akp_precious_loneliness_idea }
+	remove_ideas = TUR_akp_precious_loneliness_idea
+}
+clr_country_flag = TUR_akp_israel_rupture
+add_political_power = 50
+if = {
+	limit = { country_exists = UAE }
+	UAE = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+}
+if = {
+	limit = { country_exists = SAU }
+	SAU = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+}
+if = {
+	limit = { country_exists = EGY }
+	EGY = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+}
+if = {
+	limit = { country_exists = ISR }
+	ISR = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+}
+"""
+ai = 10
+name_en = "The Great Normalization"
+desc_en = "Between 2021 and 2023 Ankara makes peace with Abu Dhabi, Riyadh, Cairo and Tel Aviv. The investments and swap lines arrive just as the lira needs them most."
+name_tr = "Büyük Normalleşme"
+desc_tr = "2021 ile 2023 arasında Ankara Abu Dabi, Riyad, Kahire ve Tel Aviv ile barışıyor. Yatırımlar ve swap hatları tam da liranın en çok ihtiyaç duyduğu anda geliyor."
+
+[[focus]]
+id = "TUR_akp_gaza_trade_halt"
+x = 2
+y = 39
+cost = "3.00"
+prerequisites = [["TUR_akp_normalization"]]
+icon = "align_to_egypt"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
+available = """
+date > 2024.5.1
+"""
+reward = """
+add_political_power = 25
+set_temp_variable = { party_index = 12 } set_temp_variable = { party_popularity_increase = 0.01 } set_temp_variable = { temp_outlook_increase = 0.01 } change_relative_party_popularity = yes
+if = {
+	limit = { country_exists = ISR }
+	ISR = { add_opinion_modifier = { target = ROOT modifier = diplomatic_insults } }
+	add_opinion_modifier = { target = ISR modifier = diplomatic_insults }
+}
+"""
+ai = 10
+name_en = "Stop Trade with Israel"
+desc_en = "As the war in Gaza goes on, Turkey halts all trade with Israel in May 2024, then closes its airspace and ports to Israeli traffic."
+name_tr = "İsrail ile Ticareti Durdur"
+desc_tr = "Gazze'deki savaş sürerken Türkiye Mayıs 2024'te İsrail ile bütün ticareti durduruyor, ardından hava sahasını ve limanlarını İsrail trafiğine kapatıyor."
+
+[[focus]]
+id = "TUR_akp_grain_corridor"
+x = 5
+y = 38
+cost = "small"
+icon = "Trade_with_the_east"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
+available = """
+has_completed_focus = TUR_akp_strategic_depth
+date > 2022.7.21
+"""
+reward = """
+add_political_power = 75
+if = {
+	limit = { country_exists = UKR }
+	UKR = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+}
+if = {
+	limit = { country_exists = SOV }
+	SOV = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+}
+"""
+ai = 10
+name_en = "The Black Sea Grain Corridor"
+desc_en = "On 22 July 2022 Russia and Ukraine sign the grain deal in Istanbul with Turkey and the UN. Ships carrying more than 30 million tonnes of grain leave Odesa under Turkish inspection."
+name_tr = "Karadeniz Tahıl Koridoru"
+desc_tr = "22 Temmuz 2022'de Rusya ve Ukrayna, Türkiye ve BM ile birlikte tahıl anlaşmasını İstanbul'da imzalıyor. 30 milyon tondan fazla tahıl taşıyan gemiler Türk denetiminde Odessa'dan ayrılıyor."
+
+[[focus]]
+id = "TUR_akp_montreux"
+x = 8
+y = 38
+cost = "3.00"
+icon = "TUR_navy"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
+available = """
+has_completed_focus = TUR_akp_strategic_depth
+date > 2022.2.27
+"""
+reward = """
+add_political_power = 50
+navy_experience = 5
+if = {
+	limit = { country_exists = UKR }
+	UKR = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+}
+"""
+ai = 10
+name_en = "Enforce the Montreux Convention"
+desc_en = "Days after Russia invades Ukraine, Ankara calls it a war and closes the Straits to the warships of both sides, as the 1936 Montreux Convention allows."
+name_tr = "Montrö'yü Uygula"
+desc_tr = "Rusya Ukrayna'yı işgal ettikten birkaç gün sonra Ankara buna savaş diyor ve 1936 Montrö Sözleşmesi'nin verdiği yetkiyle Boğazları iki tarafın savaş gemilerine kapatıyor."
+
+[[focus]]
+id = "TUR_akp_nordic_nato"
+x = 11
+y = 38
+cost = "medium"
+icon = "nato"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
+available = """
+has_idea = NATO_member
+date > 2022.5.18
+"""
+reward = """
+add_political_power = 75
+if = {
+	limit = { country_exists = SWE }
+	SWE = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+}
+if = {
+	limit = { country_exists = FIN }
+	FIN = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+}
+if = {
+	limit = { country_exists = USA }
+	USA = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+}
+"""
+ai = 10
+name_en = "The Nordic Bargain"
+desc_en = "Sweden and Finland want to join NATO and need Turkey's vote. Ankara approves Finland in March 2023 and Sweden in January 2024, after tougher laws on the PKK and a deal on F-16s."
+name_tr = "İskandinav Pazarlığı"
+desc_tr = "İsveç ve Finlandiya NATO'ya girmek istiyor ve Türkiye'nin oyuna ihtiyaçları var. Ankara, PKK'ya karşı sertleşen yasaların ve F-16 anlaşmasının ardından Finlandiya'yı Mart 2023'te, İsveç'i Ocak 2024'te onaylıyor."
+
+[[focus]]
+id = "TUR_akp_post_assad_syria"
+x = 14
+y = 38
+cost = "medium"
+icon = "align_to_syrian_rebels"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY", "FOCUS_FILTER_MIGRANT_CRISIS"]
+available = """
+OR = {
+	has_completed_focus = TUR_akp_back_opposition
+	has_completed_focus = TUR_akp_deal_assad
+}
+date > 2024.12.8
+"""
+reward = """
+add_stability = 0.03
+if = {
+	limit = { has_idea = syrian_immigration }
+	swap_ideas = { remove_idea = syrian_immigration add_idea = syrian_immigration_acted }
+}
+else_if = {
+	limit = { has_idea = syrian_immigration_acted }
+	remove_ideas = syrian_immigration_acted
+}
+"""
+ai = 10
+name_en = "Syria After Assad"
+desc_en = "In December 2024 the regime falls in eleven days and Assad flees to Moscow. Ankara has a friendly government in Damascus at last, and the refugees begin to go home."
+name_tr = "Esad Sonrası Suriye"
+desc_tr = "Aralık 2024'te rejim on bir günde çöküyor ve Esad Moskova'ya kaçıyor. Ankara'nın sonunda Şam'da dost bir hükümeti var; mülteciler de evlerine dönmeye başlıyor."

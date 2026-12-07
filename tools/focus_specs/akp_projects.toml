@@ -18,6 +18,7 @@ has_completed_focus = TUR_AKP_victory
 reward = """
 add_political_power = 50
 add_stability = 0.02
+add_timed_idea = { idea = TUR_akp_ppp_guarantees days = 3650 }
 """
 ai = 12
 name_en = "The Crazy Projects"
@@ -33,6 +34,9 @@ cost = "medium"
 prerequisites = [["TUR_akp_megaprojects"]]
 icon = "construct_infrastructure"
 filters = ["FOCUS_FILTER_INDUSTRY", "FOCUS_FILTER_EXPENDITURE"]
+available = """
+date > 2016.12.1
+"""
 reward = """
 1244 = {
 if = {
@@ -62,6 +66,9 @@ cost = "medium"
 prerequisites = [["TUR_akp_megaprojects"]]
 icon = "strait_messina_bridge"
 filters = ["FOCUS_FILTER_INDUSTRY", "FOCUS_FILTER_EXPENDITURE"]
+available = """
+date > 2016.8.1
+"""
 reward = """
 1244 = {
 if = {
@@ -87,6 +94,9 @@ cost = "medium"
 prerequisites = [["TUR_akp_megaprojects"]]
 icon = "infrastructure_investments"
 filters = ["FOCUS_FILTER_INDUSTRY", "FOCUS_FILTER_EXPENDITURE"]
+available = """
+date > 2016.6.1
+"""
 reward = """
 155 = {
 if = {
@@ -143,13 +153,20 @@ desc_tr = "Yüksek hızlı trenler İstanbul'dan Ankara'ya ve oradan Konya'ya ko
 [[focus]]
 id = "TUR_akp_city_hospitals"
 x = 44
-y = 20
+y = 22
 cost = "medium"
-prerequisites = [["TUR_akp_megaprojects"]]
+prerequisites = [["TUR_akp_health_transformation"]]
 icon = "generic_hospital"
 filters = ["FOCUS_FILTER_STABILITY", "FOCUS_FILTER_EXPENDITURE"]
+available = """
+date > 2017.4.1
+"""
 reward = """
-add_ideas = TUR_akp_city_hospitals_idea
+if = {
+limit = { has_idea = TUR_akp_health_transformation_idea }
+swap_ideas = { remove_idea = TUR_akp_health_transformation_idea add_idea = TUR_akp_city_hospitals_idea }
+}
+else = { add_ideas = TUR_akp_city_hospitals_idea }
 subtract_from_variable = { treasury = 20.0 }
 custom_effect_tooltip = 20_billion_expense_tt
 """
@@ -169,6 +186,9 @@ icon = "build_new_airports"
 filters = ["FOCUS_FILTER_INDUSTRY", "FOCUS_FILTER_EXPENDITURE"]
 bypass = """
 has_completed_focus = TUR_construction_of_istabul_airport
+"""
+available = """
+date > 2018.10.1
 """
 reward = """
 1244 = {
@@ -196,7 +216,7 @@ prerequisites = [["TUR_akp_high_speed_rail"]]
 icon = "electric_car"
 filters = ["FOCUS_FILTER_INDUSTRY", "FOCUS_FILTER_RESEARCH"]
 available = """
-date > 2017.1.1
+date > 2018.6.1
 """
 reward = """
 155 = {
@@ -224,17 +244,15 @@ desc_tr = "Beş Türk şirketi, ülkenin kendi elektrikli otomobilini Bursa yak�
 [[focus]]
 id = "TUR_akp_health_transformation"
 x = 44
-y = 22
+y = 20
 cost = "medium"
-prerequisites = [["TUR_akp_city_hospitals"]]
 icon = "health_care_reform"
 filters = ["FOCUS_FILTER_STABILITY", "FOCUS_FILTER_EXPENDITURE"]
+available = """
+has_completed_focus = TUR_AKP_victory
+"""
 reward = """
-if = {
-limit = { has_idea = TUR_akp_city_hospitals_idea }
-swap_ideas = { remove_idea = TUR_akp_city_hospitals_idea add_idea = TUR_akp_health_transformation_idea }
-}
-else = { add_ideas = TUR_akp_health_transformation_idea }
+add_ideas = TUR_akp_health_transformation_idea
 subtract_from_variable = { treasury = 10.0 }
 custom_effect_tooltip = 10_billion_expense_tt
 """
@@ -252,6 +270,9 @@ cost = "medium"
 prerequisites = [["TUR_akp_istanbul_airport"]]
 icon = "infrastructure"
 filters = ["FOCUS_FILTER_INDUSTRY", "FOCUS_FILTER_EXPENDITURE"]
+available = """
+date > 2022.3.1
+"""
 reward = """
 1245 = {
 if = {
@@ -285,6 +306,7 @@ icon = "suez_canal_project"
 filters = ["FOCUS_FILTER_INDUSTRY", "FOCUS_FILTER_EXPENDITURE"]
 available = """
 NOT = { has_completed_focus = TUR_block_canal_istanbul_project }
+date > 2021.6.1
 """
 reward = """
 1244 = {

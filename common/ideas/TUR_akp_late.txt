@@ -1,0 +1,66 @@
+# TUR.20: spirits of the AKP history, economy and world branches (tools/focus_specs/akp_history.toml, akp_economy.toml,
+# akp_world.toml). All timed except the Sakarya gas field.
+ideas = {
+	country = {
+		TUR_akp_2019_recession_idea = {
+			picture = turkey_collapse_of_econ
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				tax_gain_multiplier_modifier = -0.05
+				consumer_goods_factor = 0.02
+			}
+		}
+		TUR_akp_kkm_idea = {
+			picture = temporary_debt_restructuring_idea
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.02
+				tax_gain_multiplier_modifier = -0.05
+			}
+		}
+		TUR_akp_simsek_idea = {
+			picture = ITA_devaluated_lira
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				tax_gain_multiplier_modifier = 0.05
+				stability_factor = -0.02
+			}
+		}
+		TUR_akp_quake_zone = {
+			picture = mass_constructionism
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_buildings_factor = 0.08
+				stability_factor = -0.03
+			}
+		}
+		TUR_akp_sakarya_gas_idea = {
+			picture = generic_infrastructure
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				tax_gain_multiplier_modifier = 0.02
+				stability_factor = 0.01
+			}
+		}
+		TUR_akp_caatsa_idea = {
+			picture = embargo
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_arms_factory_factor = -0.05
+				research_speed_factor = -0.02
+			}
+		}
+	}
+}

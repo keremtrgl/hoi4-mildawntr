@@ -232,6 +232,14 @@ date > 2018.7.9
 reward = """
 add_ideas = TUR_akp_presidential_system_idea
 add_political_power = 100
+if = {
+limit = { has_idea = TUR_akp_eu_accession }
+remove_ideas = TUR_akp_eu_accession
+}
+if = {
+limit = { has_idea = CHP_constitution_TUR }
+swap_ideas = { remove_idea = CHP_constitution_TUR add_idea = new_constitution_TUR }
+}
 """
 ai = 12
 name_en = "The Presidential Government System"
@@ -274,7 +282,11 @@ date > 2018.8.1
 """
 reward = """
 add_timed_idea = { idea = TUR_akp_currency_crisis days = 365 }
-add_political_power = 150
+add_political_power = 75
+if = {
+limit = { country_exists = USA }
+USA = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+}
 add_war_support = 0.05
 """
 ai = 8
@@ -309,6 +321,7 @@ id = "TUR_akp_2019_istanbul"
 x = 56
 y = 30
 cost = "small"
+prerequisites = [["TUR_akp_2019_annul"]]
 icon = "ekrem_imamoglu"
 filters = ["FOCUS_FILTER_POLITICAL", "FOCUS_FILTER_STABILITY"]
 available = """
