@@ -1,0 +1,514 @@
+# TUR.20 MHP: politics, security and culture right of the MHP tree (x 33-58, rows 8-12), in the empty space below
+# the shared branches. Ocalan choice: death penalty or a Terror-Free Turkey (feeds the PKK system). Roots hang off
+# AU_political_outreach through `available`.
+tree_file = "common/national_focus/MD_TUR_MHP.txt"
+marker = "TUR.20 MHP politics"
+
+[[focus]]
+id = "AU_57th_government"
+x = 38
+y = 8
+cost = "small"
+icon = "mhp"
+filters = ["FOCUS_FILTER_POLITICAL"]
+available = "has_completed_focus = AU_political_outreach"
+reward = """
+add_political_power = 75
+"""
+ai = 10
+name_en = "The Experience of the 57th Government"
+desc_en = "From 1999 to 2002 the MHP governed with the DSP and ANAP, and Bahceli was Deputy Prime Minister. We learned how the state works from the inside, and how quickly a coalition can fall."
+name_tr = "57. Hükümetin Tecrübesi"
+desc_tr = "MHP 1999'dan 2002'ye DSP ve ANAP ile birlikte hükümette kaldı, Bahçeli Başbakan Yardımcısıydı. Devletin içeriden nasıl işlediğini ve bir koalisyonun ne kadar çabuk düşebileceğini öğrendik."
+
+[[focus]]
+id = "AU_extraordinary_congress"
+x = 34
+y = 9
+cost = "medium"
+prerequisites = [["AU_57th_government"]]
+icon = "aksener_mhf"
+filters = ["FOCUS_FILTER_POLITICAL", "FOCUS_FILTER_STABILITY"]
+reward = """
+add_stability = 0.05
+add_political_power = 50
+"""
+ai = 8
+name_en = "The Extraordinary Congress"
+desc_en = "In 2016 rivals gathered signatures and took the party to court to force a congress. We settle it in the party's own organs, and the dissidents who will not accept the result are free to go."
+name_tr = "Olağanüstü Kurultay"
+desc_tr = "2016'da rakipler imza toplayıp kurultay için partiyi mahkemeye taşıdı. Meseleyi partinin kendi organlarında çözüyoruz; sonucu kabul etmeyen muhalifler gitmekte serbest."
+
+[[focus]]
+id = "AU_ocalan_question"
+x = 38
+y = 9
+cost = "small"
+prerequisites = [["AU_57th_government"]]
+icon = "kurdistan"
+filters = ["FOCUS_FILTER_POLITICAL"]
+reward = """
+add_political_power = 25
+"""
+ai = 8
+name_en = "The Ocalan Question"
+desc_en = "Abdullah Ocalan was captured in Kenya in 1999 and sentenced to death. What the state does with him, and with the organisation he built, will decide the next twenty years in the east."
+name_tr = "Öcalan Meselesi"
+desc_tr = "Abdullah Öcalan 1999'da Kenya'da yakalandı ve ölüm cezasına çarptırıldı. Devletin ona ve kurduğu örgüte ne yapacağı, doğuda önümüzdeki yirmi yılı belirleyecek."
+
+[[focus]]
+id = "AU_peoples_alliance"
+x = 42
+y = 9
+cost = "medium"
+prerequisites = [["AU_57th_government"]]
+icon = "akp"
+filters = ["FOCUS_FILTER_POLITICAL"]
+reward = """
+set_temp_variable = { party_index = 20 }
+set_temp_variable = { party_popularity_increase = 0.03 }
+set_temp_variable = { temp_outlook_increase = 0.03 }
+change_relative_party_popularity = yes
+set_temp_variable = { party_index = 12 }
+set_temp_variable = { party_popularity_increase = 0.02 }
+set_temp_variable = { temp_outlook_increase = 0.02 }
+change_relative_party_popularity = yes
+add_stability = 0.03
+"""
+ai = 8
+name_en = "The People's Alliance"
+desc_en = "In 2018 the MHP and the AKP formed the People's Alliance. Two parties that once competed for the same voters now stand behind one presidential candidate and one programme for a strong state."
+name_tr = "Cumhur İttifakı"
+desc_tr = "2018'de MHP ve AKP Cumhur İttifakı'nı kurdu. Bir zamanlar aynı seçmen için yarışan iki parti artık tek bir cumhurbaşkanı adayının ve güçlü devlet için tek bir programın arkasında."
+
+[[focus]]
+id = "AU_grey_wolf_ban_response"
+x = 33
+y = 10
+cost = "small"
+prerequisites = [["AU_extraordinary_congress"]]
+icon = "ulkists"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
+reward = """
+add_war_support = 0.03
+if = {
+	limit = { country_exists = FRA }
+	FRA = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+}
+"""
+ai = 8
+name_en = "Answer the Grey Wolf Bans"
+desc_en = "In 2020 France banned the Ulku Ocaklari and Austria fined the grey wolf salute. We call the ambassadors in and tell Europe that a cultural symbol is not a crime."
+name_tr = "Bozkurt Yasaklarına Cevap"
+desc_tr = "2020'de Fransa Ülkü Ocakları'nı kapattı, Avusturya bozkurt işaretine ceza getirdi. Büyükelçileri çağırıyor ve Avrupa'ya bir kültür sembolünün suç olmadığını söylüyoruz."
+
+[[focus]]
+id = "AU_bbp_unity"
+x = 35
+y = 10
+cost = "medium"
+prerequisites = [["AU_extraordinary_congress"]]
+icon = "turkish_flag"
+filters = ["FOCUS_FILTER_POLITICAL"]
+reward = """
+set_temp_variable = { party_index = 20 }
+set_temp_variable = { party_popularity_increase = 0.03 }
+set_temp_variable = { temp_outlook_increase = 0.03 }
+change_relative_party_popularity = yes
+"""
+ai = 8
+name_en = "Idealist Unity: Approach the BBP"
+desc_en = "Muhsin Yazicioglu left in 1993 to found the Great Unity Party, and died in a helicopter crash in 2009. His movement and ours share the same roots; it is time to walk together again."
+name_tr = "Ülkücü Birlik: BBP ile Yakınlaşma"
+desc_tr = "Muhsin Yazıcıoğlu 1993'te ayrılıp Büyük Birlik Partisi'ni kurdu ve 2009'da bir helikopter kazasında öldü. Onun hareketi ile bizimki aynı kökten geliyor; yeniden birlikte yürüme zamanı."
+
+[[focus]]
+id = "AU_death_penalty"
+x = 37
+y = 10
+cost = "medium"
+prerequisites = [["AU_ocalan_question"]]
+mutually_exclusive = ["AU_terror_free_turkey"]
+icon = "political_arrests2"
+filters = ["FOCUS_FILTER_POLITICAL"]
+reward = """
+add_war_support = 0.05
+add_stability = 0.02
+if = {
+	limit = { NOT = { has_country_flag = TUR_PKK_tamed } }
+	custom_effect_tooltip = AU_pkk_aggro_up_tt
+	add_to_variable = { TUR_PKK_aggro = 10 }
+	TUR_pkk_clamp_strength = yes
+}
+every_country = {
+	limit = { has_idea = EU_member }
+	add_opinion_modifier = { target = ROOT modifier = human_rights_violation }
+}
+"""
+ai = 8
+name_en = "Bring Back the Death Penalty"
+desc_en = "In 2002 parliament abolished the death penalty for the EU, and the MHP voted against it. We restore it for terrorism and high treason, and accept that Brussels will freeze the accession talks."
+name_tr = "İdam Cezası Geri Gelsin"
+desc_tr = "2002'de Meclis AB için idam cezasını kaldırdı, MHP buna karşı oy verdi. Terör ve vatan hainliği için idamı geri getiriyor, Brüksel'in katılım müzakerelerini dondurmasını göze alıyoruz."
+
+[[focus]]
+id = "AU_terror_free_turkey"
+x = 39
+y = 10
+cost = "medium"
+prerequisites = [["AU_ocalan_question"]]
+mutually_exclusive = ["AU_death_penalty"]
+icon = "diplomatic_treaty"
+filters = ["FOCUS_FILTER_STABILITY"]
+reward = """
+add_stability = 0.05
+set_country_flag = AU_terror_free_turkey
+if = {
+	limit = { NOT = { has_country_flag = TUR_PKK_tamed } }
+	custom_effect_tooltip = AU_pkk_aggro_down_tt
+	add_to_variable = { TUR_PKK_aggro = -15 }
+	add_to_variable = { TUR_PKK_strength = -10 }
+	TUR_pkk_clamp_strength = yes
+}
+"""
+ai = 8
+name_en = "A Terror-Free Turkey"
+desc_en = "In October 2024 Bahceli called on Ocalan to tell the PKK to lay down its arms, and in 2025 the organisation announced it was dissolving. We take the same road: disarmament first, then the law."
+name_tr = "Terörsüz Türkiye"
+desc_tr = "Bahçeli Ekim 2024'te Öcalan'a PKK'ya silah bıraktırması çağrısı yaptı, örgüt de 2025'te kendini feshettiğini açıkladı. Aynı yoldan gidiyoruz: önce silahsızlanma, sonra hukuk."
+
+[[focus]]
+id = "AU_border_and_migration"
+x = 41
+y = 10
+cost = "medium"
+prerequisites = [["AU_peoples_alliance"]]
+icon = "anti_immigration1"
+filters = ["FOCUS_FILTER_STABILITY"]
+reward = """
+if = {
+	limit = { has_idea = syrian_immigration }
+	swap_ideas = { remove_idea = syrian_immigration add_idea = syrian_immigration_acted }
+}
+add_stability = 0.02
+"""
+ai = 8
+name_en = "Border Security and Migration"
+desc_en = "Millions of Syrians have crossed the border since 2011. The wall along the border is finished, new crossings are stopped, and safe zones in the north of Syria are prepared for voluntary return."
+name_tr = "Sınır Güvenliği ve Göç"
+desc_tr = "2011'den bu yana milyonlarca Suriyeli sınırı geçti. Sınır boyundaki duvar tamamlanıyor, yeni geçişler durduruluyor ve Suriye'nin kuzeyinde gönüllü dönüş için güvenli bölgeler hazırlanıyor."
+
+[[focus]]
+id = "AU_threshold_seven"
+x = 43
+y = 10
+cost = "medium"
+prerequisites = [["AU_peoples_alliance"]]
+icon = "YSK_focus"
+filters = ["FOCUS_FILTER_POLITICAL"]
+reward = """
+add_political_power = 100
+add_stability = 0.02
+"""
+ai = 8
+name_en = "Lower the Threshold to Seven Percent"
+desc_en = "The ten percent threshold kept us out of parliament in 2002. In 2022 it was cut to seven percent, so that no party with millions of voters is shut out of the assembly again."
+name_tr = "Seçim Barajını Yüzde Yediye İndir"
+desc_tr = "Yüzde onluk baraj 2002'de bizi Meclis dışında bıraktı. 2022'de yüzde yediye indirildi; milyonlarca seçmeni olan hiçbir parti bir daha Meclis'in dışında kalmasın."
+
+[[focus]]
+id = "AU_ocak_discipline"
+x = 34
+y = 11
+cost = "small"
+prerequisites = [["AU_bbp_unity"]]
+icon = "Generic_Policeman"
+filters = ["FOCUS_FILTER_STABILITY"]
+reward = """
+add_stability = 0.03
+"""
+ai = 8
+name_en = "Discipline in the Ulku Ocaklari"
+desc_en = "The ocaks are a school, not a street gang. Branch heads who tolerate violence are removed, and the youth are sent to libraries, sports halls and disaster relief instead."
+name_tr = "Ülkü Ocaklarına Disiplin"
+desc_tr = "Ocaklar bir okuldur, sokak çetesi değil. Şiddete göz yuman şube başkanları görevden alınıyor; gençler kütüphanelere, spor salonlarına ve afet yardımına yönlendiriliyor."
+
+[[focus]]
+id = "AU_gather_nationalist_votes"
+x = 36
+y = 11
+cost = "medium"
+prerequisites = [["AU_bbp_unity"]]
+icon = "mhp"
+filters = ["FOCUS_FILTER_POLITICAL"]
+reward = """
+set_temp_variable = { party_index = 20 }
+set_temp_variable = { party_popularity_increase = 0.05 }
+set_temp_variable = { temp_outlook_increase = 0.05 }
+change_relative_party_popularity = yes
+"""
+ai = 8
+name_en = "Gather the Nationalist Vote"
+desc_en = "The Good Party in 2017 and the Victory Party in 2021 split the nationalist vote. We win back their voters with our record in government, not with insults."
+name_tr = "Milliyetçi Oyları Topla"
+desc_tr = "2017'de İYİ Parti, 2021'de Zafer Partisi milliyetçi oyu böldü. Onların seçmenlerini hakaretle değil hükümetteki icraatımızla geri kazanıyoruz."
+
+[[focus]]
+id = "AU_sentence_reform"
+x = 42
+y = 11
+cost = "small"
+prerequisites = [["AU_threshold_seven"]]
+icon = "Generic_Ripping_Papers"
+filters = ["FOCUS_FILTER_POLITICAL"]
+reward = """
+add_political_power = 75
+"""
+ai = 8
+name_en = "The Sentence Enforcement Reform"
+desc_en = "Prisons are overflowing. Like the 2020 enforcement law, we reduce sentences for minor crimes and release the old and the sick, while terror, murder and abuse stay excluded."
+name_tr = "Ceza İnfaz Düzenlemesi"
+desc_tr = "Cezaevleri taşıyor. 2020 infaz düzenlemesi gibi küçük suçların cezasını indiriyor, yaşlıları ve hastaları tahliye ediyoruz; terör, cinayet ve istismar kapsam dışında kalıyor."
+
+[[focus]]
+id = "AU_fifty_plus_one"
+x = 44
+y = 11
+cost = "medium"
+prerequisites = [["AU_threshold_seven"]]
+icon = "Election"
+filters = ["FOCUS_FILTER_POLITICAL"]
+reward = """
+add_political_power = 100
+"""
+ai = 8
+name_en = "Change the Fifty Plus One Rule"
+desc_en = "A president needs more than half of the vote, which forces every party into an alliance. We propose a lower bar so that the winner is chosen by the voters, not by bargains between parties."
+name_tr = "Elli Artı Bir Kuralını Değiştir"
+desc_tr = "Cumhurbaşkanı oyların yarısından fazlasına ihtiyaç duyuyor; bu da her partiyi ittifaka zorluyor. Kazananı partiler arası pazarlıkların değil seçmenin belirlemesi için daha düşük bir eşik öneriyoruz."
+
+[[focus]]
+id = "AU_red_apple_vision"
+x = 38
+y = 12
+cost = "large"
+prerequisites = [["AU_gather_nationalist_votes"], ["AU_sentence_reform", "AU_fifty_plus_one"], ["AU_death_penalty", "AU_terror_free_turkey"]]
+icon = "turkish_republic"
+filters = ["FOCUS_FILTER_POLITICAL"]
+reward = """
+add_ideas = AU_red_apple_idea
+add_political_power = 100
+"""
+ai = 10
+name_en = "The Red Apple Vision"
+desc_en = "The Kizilelma is the old Turkish image of the ideal always one step ahead. Our programme for the Century of Turkey: a strong state, a united nation and a voice that counts in the world."
+name_tr = "Kızılelma Vizyonu"
+desc_tr = "Kızılelma, hep bir adım ötede duran ülkünün eski Türk imgesidir. Türkiye Yüzyılı için programımız: güçlü bir devlet, birlik içinde bir millet ve dünyada sözü geçen bir ses."
+
+[[focus]]
+id = "AU_special_operations"
+x = 49
+y = 8
+cost = "medium"
+icon = "Generic_Soldier_Aiming"
+filters = ["FOCUS_FILTER_ARMY_XP"]
+available = "has_completed_focus = AU_political_outreach"
+reward = """
+army_experience = 25
+"""
+ai = 8
+name_en = "The Special Operations Police"
+desc_en = "The police special operations units fought in the mountains through the 1990s. They get new helicopters, armour and a training centre of their own in Golbasi."
+name_tr = "Özel Harekât"
+desc_tr = "Polis özel harekât birlikleri 1990'lar boyunca dağlarda savaştı. Yeni helikopterler, zırhlı araçlar ve Gölbaşı'nda kendilerine ait bir eğitim merkezi alıyorlar."
+
+[[focus]]
+id = "AU_village_guard_reform"
+x = 47
+y = 9
+cost = "medium"
+prerequisites = [["AU_special_operations"]]
+icon = "Generic_Partisan"
+filters = ["FOCUS_FILTER_STABILITY"]
+reward = """
+add_stability = 0.02
+if = {
+	limit = { NOT = { has_country_flag = TUR_PKK_tamed } }
+	custom_effect_tooltip = AU_pkk_strength_down_tt
+	add_to_variable = { TUR_PKK_aggro = 0 }
+	add_to_variable = { TUR_PKK_strength = -5 }
+	TUR_pkk_clamp_strength = yes
+}
+"""
+ai = 8
+name_en = "Reform the Village Guards"
+desc_en = "Fifty thousand village guards hold the villages of the east on low pay and little training. They become regular staff with salaries, pensions and proper training."
+name_tr = "Köy Korucularını Yeniden Düzenle"
+desc_tr = "Elli bin köy korucusu doğunun köylerini düşük maaş ve az eğitimle tutuyor. Maaşlı, emeklilik hakkı olan ve düzgün eğitim almış kadrolu personele dönüşüyorlar."
+
+[[focus]]
+id = "AU_national_rifle"
+x = 51
+y = 9
+cost = "medium"
+prerequisites = [["AU_special_operations"]]
+icon = "Focus_Rifle_Production"
+filters = ["FOCUS_FILTER_ARMY_XP"]
+reward = """
+add_equipment_to_stockpile = { type = infantry_weapons_type amount = 5000 producer = TUR }
+"""
+ai = 8
+name_en = "The National Infantry Rifle"
+desc_en = "The MPT-76 replaces the old G3. Made by MKEK in Kirikkale, it frees the army from foreign licences for its most basic weapon."
+name_tr = "Millî Piyade Tüfeği"
+desc_tr = "MPT-76 eski G3'ün yerini alıyor. Kırıkkale'de MKEK tarafından üretilen tüfek, orduyu en temel silahı için yabancı lisanslardan kurtarıyor."
+
+[[focus]]
+id = "AU_counter_terror_law"
+x = 47
+y = 10
+cost = "medium"
+prerequisites = [["AU_village_guard_reform"]]
+icon = "Generic_Policeman"
+filters = ["FOCUS_FILTER_STABILITY"]
+reward = """
+add_stability = 0.02
+if = {
+	limit = { NOT = { has_country_flag = TUR_PKK_tamed } }
+	custom_effect_tooltip = AU_pkk_aggro_down5_tt
+	add_to_variable = { TUR_PKK_aggro = -5 }
+	TUR_pkk_clamp_strength = yes
+}
+"""
+ai = 8
+name_en = "The Counter-Terrorism Law"
+desc_en = "Financing, recruiting and propaganda for terrorist groups get clear definitions and heavy sentences, and the courts get the specialist prosecutors to use them."
+name_tr = "Terörle Mücadele Kanunu"
+desc_tr = "Terör örgütlerine finansman, eleman kazandırma ve propaganda açık tanımlara ve ağır cezalara bağlanıyor; mahkemeler de bunları uygulayacak uzman savcılara kavuşuyor."
+
+[[focus]]
+id = "AU_cross_border_mandate"
+x = 51
+y = 10
+cost = "medium"
+prerequisites = [["AU_national_rifle"]]
+icon = "Generic_Invasion"
+filters = ["FOCUS_FILTER_ARMY_XP"]
+reward = """
+add_war_support = 0.05
+army_experience = 15
+"""
+ai = 8
+name_en = "The Cross-Border Mandate"
+desc_en = "Parliament renews the mandate for operations in Iraq and Syria every year. We make it a standing authority, so the army can strike the camps without waiting for a vote."
+name_tr = "Sınır Ötesi Harekât Tezkeresi"
+desc_tr = "Meclis Irak ve Suriye'deki harekâtlar için tezkereyi her yıl yeniliyor. Onu kalıcı bir yetkiye dönüştürüyoruz; ordu kampları bir oylamayı beklemeden vurabilsin."
+
+[[focus]]
+id = "AU_manzikert_ahlat"
+x = 56
+y = 8
+cost = "medium"
+icon = "Generic_Morale_Bonus_Focus"
+filters = ["FOCUS_FILTER_STABILITY"]
+available = "has_completed_focus = AU_political_outreach"
+reward = """
+add_war_support = 0.03
+add_stability = 0.02
+"""
+ai = 8
+name_en = "Manzikert and Ahlat"
+desc_en = "Every August the MHP celebrates the victory of 1071 at Ahlat, by the Seljuk tombstones. We make it a national commemoration and found an institute to study the conquest and its roots."
+name_tr = "Malazgirt ve Ahlat"
+desc_tr = "MHP her ağustos 1071 zaferini Ahlat'ta, Selçuklu mezar taşlarının yanında kutluyor. Bunu millî bir anmaya dönüştürüyor, fethi ve köklerini inceleyecek bir enstitü kuruyoruz."
+
+[[focus]]
+id = "AU_nevruz_ergenekon"
+x = 54
+y = 9
+cost = "small"
+prerequisites = [["AU_manzikert_ahlat"]]
+icon = "TR_legacy_of_ergenekon"
+filters = ["FOCUS_FILTER_STABILITY"]
+reward = """
+add_stability = 0.03
+"""
+ai = 8
+name_en = "Nevruz: The Ergenekon Festival"
+desc_en = "For us Nevruz is the day the Turks left Ergenekon by melting the iron mountain. We celebrate it as a festival for all, Turks and Kurds together, around the same fire."
+name_tr = "Nevruz: Ergenekon Bayramı"
+desc_tr = "Bizim için Nevruz, Türklerin demir dağı eritip Ergenekon'dan çıktığı gündür. Onu Türkler ve Kürtler birlikte, aynı ateşin etrafında herkesin bayramı olarak kutluyoruz."
+
+[[focus]]
+id = "AU_turkish_language_law"
+x = 56
+y = 9
+cost = "medium"
+prerequisites = [["AU_manzikert_ahlat"]]
+icon = "TTK"
+filters = ["FOCUS_FILTER_POLITICAL"]
+reward = """
+add_political_power = 50
+"""
+ai = 8
+name_en = "The Turkish Language Law"
+desc_en = "Shop signs, brand names and official papers fill with foreign words. A language law sets rules for public use and gives the Turkish Language Association the means to enforce them."
+name_tr = "Türkçenin Korunması Kanunu"
+desc_tr = "Tabelalar, marka adları ve resmî yazılar yabancı kelimelerle doluyor. Bir dil kanunu kamusal kullanım için kurallar koyuyor ve Türk Dil Kurumu'na bunları uygulayacak araçları veriyor."
+
+[[focus]]
+id = "AU_orkhon_inscriptions"
+x = 58
+y = 9
+cost = "small"
+prerequisites = [["AU_manzikert_ahlat"]]
+icon = "MON_we_dont_need_russia"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
+reward = """
+add_political_power = 25
+if = {
+	limit = { country_exists = MON }
+	MON = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+}
+"""
+ai = 8
+name_en = "The Orkhon Inscriptions"
+desc_en = "The oldest Turkish texts stand in the Mongolian steppe. TIKA protects the stones, builds a museum beside them and sends students to read them where they were carved."
+name_tr = "Orhun Yazıtları"
+desc_tr = "En eski Türkçe metinler Moğol bozkırında duruyor. TİKA taşları koruyor, yanlarına bir müze yapıyor ve öğrencileri onları oyuldukları yerde okumaya gönderiyor."
+
+[[focus]]
+id = "AU_epic_series"
+x = 55
+y = 10
+cost = "small"
+prerequisites = [["AU_nevruz_ergenekon"]]
+icon = "Generic_Major_City"
+filters = ["FOCUS_FILTER_STABILITY"]
+reward = """
+add_war_support = 0.02
+add_political_power = 50
+"""
+ai = 8
+name_en = "The Epic Series"
+desc_en = "Historical dramas about Ertugrul and Osman are watched from Pakistan to Latin America. TRT gets a bigger budget for epics of the Turkish past, the cheapest diplomacy there is."
+name_tr = "Destan Dizileri"
+desc_tr = "Ertuğrul ve Osman üzerine tarihî diziler Pakistan'dan Latin Amerika'ya izleniyor. TRT, Türk geçmişini anlatan destanlar için daha büyük bir bütçe alıyor; var olan en ucuz diplomasi bu."
+
+[[focus]]
+id = "AU_turkish_history_society"
+x = 57
+y = 10
+cost = "small"
+prerequisites = [["AU_turkish_language_law"]]
+icon = "TTK"
+filters = ["FOCUS_FILTER_RESEARCH"]
+reward = """
+add_political_power = 50
+add_stability = 0.01
+"""
+ai = 8
+name_en = "Strengthen the Turkish Historical Society"
+desc_en = "Founded by Ataturk in 1931, the Society gets new excavations in Central Asia and Anatolia, and a series of history books for every school library."
+name_tr = "Türk Tarih Kurumu'nu Güçlendir"
+desc_tr = "Atatürk'ün 1931'de kurduğu Kurum, Orta Asya'da ve Anadolu'da yeni kazılara ve her okul kütüphanesi için bir tarih kitapları dizisine kavuşuyor."

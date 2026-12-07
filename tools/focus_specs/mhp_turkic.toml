@@ -1,0 +1,341 @@
+# TUR.20 MHP: the Turkic world below the Nine Lights (rows 19-23, x 12-29). Kin causes on the left (Kirkuk, Crimea,
+# East Turkestan, Western Thrace, Ahiska, Gagauzia), the Middle Corridor economy in the middle, Cyprus and the common
+# alphabet on the right; they meet in the Organization of Turkic States summit. Root hangs off AU_turkic_council.
+tree_file = "common/national_focus/MD_TUR_MHP.txt"
+marker = "TUR.20 MHP Turkic world"
+
+[[focus]]
+id = "AU_one_nation_two_states"
+x = 20
+y = 19
+cost = "small"
+icon = "align_to_azerbaijan"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
+available = "has_completed_focus = AU_turkic_council"
+reward = """
+add_political_power = 50
+if = {
+	limit = { country_exists = AZE }
+	AZE = { add_opinion_modifier = { target = ROOT modifier = military_cooperation } }
+	add_opinion_modifier = { target = AZE modifier = military_cooperation }
+}
+"""
+ai = 10
+name_en = "One Nation, Two States"
+desc_en = "Heydar Aliyev's words describe Turkey and Azerbaijan better than any treaty. We put them into practice: joint exercises, open borders for students and a common line in every forum."
+name_tr = "İki Devlet Tek Millet"
+desc_tr = "Haydar Aliyev'in sözü Türkiye ile Azerbaycan'ı her antlaşmadan iyi anlatır. Onu uygulamaya koyuyoruz: ortak tatbikatlar, öğrencilere açık sınırlar ve her kürsüde ortak bir tutum."
+
+[[focus]]
+id = "AU_kirkuk_turkmeneli"
+x = 12
+y = 20
+cost = "medium"
+prerequisites = [["AU_one_nation_two_states"]]
+icon = "align_to_iraq"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
+reward = """
+add_political_power = 75
+add_war_support = 0.02
+if = {
+	limit = { country_exists = IRQ }
+	IRQ = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+}
+"""
+ai = 8
+name_en = "Kirkuk and Turkmeneli"
+desc_en = "We will forget neither Kirkuk nor Mosul. The Iraqi Turkmen Front gets money, schools and a voice in Ankara, and Baghdad is told plainly that the Turkmen are not a bargaining chip."
+name_tr = "Kerkük ve Türkmeneli"
+desc_tr = "Ne Kerkük'ü ne Musul'u unuturuz. Irak Türkmen Cephesi para, okul ve Ankara'da bir ses kazanıyor; Bağdat'a da Türkmenlerin bir pazarlık kozu olmadığı açıkça söyleniyor."
+
+[[focus]]
+id = "AU_crimean_tatars"
+x = 14
+y = 20
+cost = "medium"
+prerequisites = [["AU_one_nation_two_states"]]
+icon = "align_to_ukraine"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
+reward = """
+add_political_power = 50
+if = {
+	limit = { country_exists = UKR }
+	UKR = { add_opinion_modifier = { target = ROOT modifier = secured_minority_rights } }
+}
+if = {
+	limit = { country_exists = SOV }
+	SOV = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+}
+"""
+ai = 8
+name_en = "The Crimean Tatars"
+desc_en = "Mustafa Abdulcemil Kirimoglu spent fifteen years in Soviet camps for his people. We stand with the Crimean Tatars and their Mejlis, whoever holds the peninsula."
+name_tr = "Kırım Tatarları"
+desc_tr = "Mustafa Abdülcemil Kırımoğlu halkı için on beş yılını Sovyet kamplarında geçirdi. Yarımadayı kim elinde tutarsa tutsun, Kırım Tatarlarının ve Meclislerinin yanındayız."
+
+[[focus]]
+id = "AU_east_turkestan"
+x = 16
+y = 20
+cost = "medium"
+prerequisites = [["AU_one_nation_two_states"]]
+icon = "align_to_china"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
+reward = """
+add_political_power = 100
+add_stability = 0.02
+if = {
+	limit = { country_exists = CHI }
+	CHI = { add_opinion_modifier = { target = ROOT modifier = ideological_disputes } }
+}
+"""
+ai = 6
+name_en = "East Turkestan"
+desc_en = "The camps in Xinjiang are not an internal matter for us. We will raise the Uyghurs' case at every summit and open our doors to those who flee, whatever it costs us in Beijing."
+name_tr = "Doğu Türkistan"
+desc_tr = "Sincan'daki kamplar bizim için bir iç mesele değil. Uygurların davasını her zirvede dile getirecek ve kaçanlara kapımızı açacağız; Pekin'de bize neye mal olursa olsun."
+
+[[focus]]
+id = "AU_western_thrace"
+x = 18
+y = 20
+cost = "medium"
+prerequisites = [["AU_one_nation_two_states"]]
+icon = "align_to_greece"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
+reward = """
+add_war_support = 0.03
+if = {
+	limit = { country_exists = GRE }
+	GRE = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+}
+"""
+ai = 8
+name_en = "The Turks of Western Thrace"
+desc_en = "Athens still will not let the Turks of Komotini and Xanthi call themselves Turks or elect their own muftis. We will put the 1923 Lausanne guarantees on the table at every meeting."
+name_tr = "Batı Trakya Türkleri"
+desc_tr = "Atina, Gümülcine ve İskeçe Türklerinin kendilerine Türk demesine ve müftülerini seçmesine hâlâ izin vermiyor. 1923 Lozan güvencelerini her görüşmede masaya koyacağız."
+
+[[focus]]
+id = "AU_ahiska_turks"
+x = 13
+y = 21
+cost = "small"
+prerequisites = [["AU_crimean_tatars"]]
+icon = "align_to_georgia"
+filters = ["FOCUS_FILTER_MANPOWER"]
+reward = """
+add_manpower = 5000
+add_stability = 0.02
+"""
+ai = 6
+name_en = "The Ahiska Turks"
+desc_en = "Deported by Stalin in 1944 and scattered from Kazakhstan to Ukraine, the Ahiska Turks still have no home. We give them citizenship and houses in Erzincan and Bitlis."
+name_tr = "Ahıska Türkleri"
+desc_tr = "1944'te Stalin tarafından sürülen ve Kazakistan'dan Ukrayna'ya dağılan Ahıska Türklerinin hâlâ bir yurdu yok. Onlara vatandaşlık ve Erzincan'da, Bitlis'te evler veriyoruz."
+
+[[focus]]
+id = "AU_gagauzia"
+x = 17
+y = 21
+cost = "small"
+prerequisites = [["AU_western_thrace"]]
+icon = "align_to_turkic_council"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
+reward = """
+add_political_power = 25
+if = {
+	limit = { country_exists = MOL }
+	MOL = { add_opinion_modifier = { target = ROOT modifier = joint_infrastructure_projects } }
+}
+if = {
+	limit = { country_exists = GGZ }
+	GGZ = { add_opinion_modifier = { target = ROOT modifier = racial_friendship } }
+}
+"""
+ai = 6
+name_en = "Gagauz Yeri"
+desc_en = "The Gagauz of Moldova speak Turkish and pray in Orthodox churches. TIKA builds their water lines and schools in Comrat, and Chisinau is assured that we respect Moldova's borders."
+name_tr = "Gagavuz Yeri"
+desc_tr = "Moldova Gagavuzları Türkçe konuşup Ortodoks kiliselerinde dua ediyor. TİKA Komrat'ta su hatlarını ve okullarını yapıyor; Kişinev'e de Moldova'nın sınırlarına saygı duyduğumuz anlatılıyor."
+
+[[focus]]
+id = "AU_middle_corridor"
+x = 22
+y = 20
+cost = "medium"
+prerequisites = [["AU_one_nation_two_states"]]
+icon = "Generic_Railroads"
+filters = ["FOCUS_FILTER_INDUSTRY"]
+reward = """
+random_owned_controlled_state = {
+	limit = { is_core_of = ROOT free_building_slots = { building = infrastructure size > 0 } }
+	add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+}
+every_country = {
+	limit = { OR = { tag = AZE tag = GEO } }
+	add_opinion_modifier = { target = ROOT modifier = joint_infrastructure_projects }
+}
+"""
+ai = 8
+name_en = "The Middle Corridor"
+desc_en = "The Baku-Tbilisi-Kars railway opened in 2017. Freight from China can now cross the Caspian and reach Europe through Anatolia without touching Russia, and we mean to make it the main road."
+name_tr = "Orta Koridor"
+desc_tr = "Bakü-Tiflis-Kars demiryolu 2017'de açıldı. Çin'den gelen yük artık Hazar'ı geçip Rusya'ya uğramadan Anadolu üzerinden Avrupa'ya ulaşabiliyor; biz de onu ana yol yapmak istiyoruz."
+
+[[focus]]
+id = "AU_zangezur_corridor"
+x = 21
+y = 21
+cost = "medium"
+prerequisites = [["AU_middle_corridor"]]
+icon = "align_to_armenia"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
+reward = """
+add_political_power = 50
+if = {
+	limit = { country_exists = AZE }
+	AZE = { add_opinion_modifier = { target = ROOT modifier = joint_infrastructure_projects } }
+}
+if = {
+	limit = { country_exists = ARM }
+	ARM = { add_opinion_modifier = { target = ROOT modifier = diplomatic_insults } }
+}
+"""
+ai = 6
+name_en = "The Zangezur Corridor"
+desc_en = "A road and a railway through Armenia's Syunik would join Nakhchivan to the rest of Azerbaijan and Turkey to the Caspian. We press for the corridor at every negotiating table."
+name_tr = "Zengezur Koridoru"
+desc_tr = "Ermenistan'ın Sünik bölgesinden geçecek bir kara yolu ve demiryolu Nahçıvan'ı Azerbaycan'ın geri kalanına, Türkiye'yi de Hazar'a bağlar. Koridoru her müzakere masasında savunuyoruz."
+
+[[focus]]
+id = "AU_tanap"
+x = 23
+y = 21
+cost = "medium"
+prerequisites = [["AU_middle_corridor"]]
+icon = "Trade_with_the_east"
+filters = ["FOCUS_FILTER_INDUSTRY"]
+reward = """
+random_owned_controlled_state = {
+	limit = { is_core_of = ROOT free_building_slots = { building = fossil_powerplant size > 0 include_locked = yes } }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = fossil_powerplant level = 1 instant_build = yes }
+}
+"""
+ai = 6
+name_en = "TANAP"
+desc_en = "The Trans-Anatolian Pipeline brings Azerbaijani gas from the Caspian across all of Anatolia to Europe. It makes us a transit country that Moscow can no longer bypass."
+name_tr = "TANAP"
+desc_tr = "Trans-Anadolu Doğal Gaz Boru Hattı Azerbaycan gazını Hazar'dan bütün Anadolu boyunca Avrupa'ya taşıyor. Bizi Moskova'nın artık atlayamayacağı bir transit ülke yapıyor."
+
+[[focus]]
+id = "AU_turkic_investment_fund"
+x = 22
+y = 22
+cost = "medium"
+prerequisites = [["AU_zangezur_corridor"], ["AU_tanap"]]
+icon = "Generic_Loadsamoney"
+filters = ["FOCUS_FILTER_INDUSTRY"]
+reward = """
+random_owned_controlled_state = {
+	limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+every_country = {
+	limit = { OR = { tag = AZE tag = KAZ tag = UZB tag = KYR tag = TRK } }
+	add_opinion_modifier = { target = ROOT modifier = joint_resource_projects }
+}
+"""
+ai = 6
+name_en = "The Turkic Investment Fund"
+desc_en = "In 2023 the Turkic states agreed on a joint investment fund. Its first loans go to factories and roads that tie our economies together, so that cooperation is measured in jobs."
+name_tr = "Türk Yatırım Fonu"
+desc_tr = "Türk devletleri 2023'te ortak bir yatırım fonunda anlaştı. İlk kredileri ekonomilerimizi birbirine bağlayan fabrikalara ve yollara gidiyor; iş birliği artık istihdamla ölçülecek."
+
+[[focus]]
+id = "AU_trnc_two_states"
+x = 26
+y = 20
+cost = "medium"
+prerequisites = [["AU_one_nation_two_states"]]
+icon = "TR_north_cyprus"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
+reward = """
+add_war_support = 0.02
+if = {
+	limit = { country_exists = NCY }
+	NCY = { add_opinion_modifier = { target = ROOT modifier = recognises_us } }
+}
+if = {
+	limit = { country_exists = CYP }
+	CYP = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+}
+"""
+ai = 8
+name_en = "The TRNC: A Two-State Solution"
+desc_en = "Half a century of federation talks has led nowhere. We ask the world to accept what exists on the island: two peoples and two states, and we start with the Turkic states recognising the TRNC."
+name_tr = "KKTC: İki Devletli Çözüm"
+desc_tr = "Yarım asırlık federasyon görüşmeleri hiçbir yere varmadı. Dünyadan adada var olanı kabul etmesini istiyoruz: iki halk ve iki devlet; işe Türk devletlerinin KKTC'yi tanımasıyla başlıyoruz."
+
+[[focus]]
+id = "AU_common_alphabet"
+x = 28
+y = 20
+cost = "medium"
+prerequisites = [["AU_one_nation_two_states"]]
+icon = "Turkmen_school_ruhnama"
+filters = ["FOCUS_FILTER_RESEARCH"]
+reward = """
+add_political_power = 50
+every_country = {
+	limit = { OR = { tag = AZE tag = KAZ tag = UZB tag = KYR tag = TRK } }
+	add_opinion_modifier = { target = ROOT modifier = racial_friendship }
+}
+"""
+ai = 6
+name_en = "A Common Alphabet and the Turkic Academy"
+desc_en = "Kazakhstan and Uzbekistan are leaving Cyrillic for the Latin script. The Turkic Academy in Astana prepares a common alphabet and a common history book for schools from the Bosphorus to the Altai."
+name_tr = "Ortak Alfabe ve Türk Akademisi"
+desc_tr = "Kazakistan ve Özbekistan Kiril'i bırakıp Latin alfabesine geçiyor. Astana'daki Türk Akademisi Boğaz'dan Altay'a kadar okullar için ortak bir alfabe ve ortak bir tarih kitabı hazırlıyor."
+
+[[focus]]
+id = "AU_turksoy"
+x = 28
+y = 21
+cost = "small"
+prerequisites = [["AU_common_alphabet"]]
+icon = "TR_turkmenistan"
+filters = ["FOCUS_FILTER_STABILITY"]
+reward = """
+add_stability = 0.02
+add_political_power = 25
+"""
+ai = 6
+name_en = "TURKSOY and the Yunus Emre Institutes"
+desc_en = "Concerts, translations and summer schools: TURKSOY and the Yunus Emre Institutes carry our poets and our music to every Turkic capital, and bring theirs back to Anatolia."
+name_tr = "TÜRKSOY ve Yunus Emre Enstitüleri"
+desc_tr = "Konserler, çeviriler ve yaz okulları: TÜRKSOY ve Yunus Emre Enstitüleri şairlerimizi ve müziğimizi her Türk başkentine taşıyor, onlarınkini de Anadolu'ya getiriyor."
+
+[[focus]]
+id = "AU_turkic_states_summit"
+x = 20
+y = 23
+cost = "large"
+prerequisites = [["AU_ahiska_turks", "AU_gagauzia", "AU_kirkuk_turkmeneli"], ["AU_turkic_investment_fund"], ["AU_turksoy"]]
+icon = "TR_union_completed"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
+reward = """
+add_ideas = AU_turkic_states_idea
+every_country = {
+	limit = { OR = { tag = AZE tag = KAZ tag = UZB tag = KYR tag = TRK tag = NCY } }
+	add_opinion_modifier = { target = ROOT modifier = ideological_alliance }
+	ROOT = { add_opinion_modifier = { target = PREV modifier = ideological_alliance } }
+}
+"""
+ai = 10
+name_en = "The Organization of Turkic States Summit"
+desc_en = "In 2021 the Turkic Council became the Organization of Turkic States. At our summit it takes the next step: a standing secretariat, a common market for goods and a voice that speaks for two hundred million Turks."
+name_tr = "Türk Devletleri Teşkilatı Zirvesi"
+desc_tr = "Türk Keneşi 2021'de Türk Devletleri Teşkilatı oldu. Bizim zirvemizde bir sonraki adımı atıyor: kalıcı bir sekretarya, mallar için ortak pazar ve iki yüz milyon Türk adına konuşan bir ses."

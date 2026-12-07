@@ -1,0 +1,282 @@
+# TUR.20 MHP: the Nine Lights doctrine below the MHP tree (rows 13-17, x 12-29). Turkes's 1965 doctrine is the
+# party's official creed; each light gives its own reward, two of them a small spirit, and the final folds those
+# into one Nine Lights spirit. Root hangs off AU_political_outreach through `available`.
+tree_file = "common/national_focus/MD_TUR_MHP.txt"
+marker = "TUR.20 MHP Nine Lights"
+
+[[focus]]
+id = "AU_nine_lights"
+x = 20
+y = 13
+cost = "small"
+icon = "mhp"
+filters = ["FOCUS_FILTER_POLITICAL"]
+available = "has_completed_focus = AU_political_outreach"
+reward = """
+add_political_power = 50
+set_temp_variable = { party_index = 20 }
+set_temp_variable = { party_popularity_increase = 0.03 }
+set_temp_variable = { temp_outlook_increase = 0.03 }
+change_relative_party_popularity = yes
+"""
+ai = 10
+name_en = "The Nine Lights Doctrine"
+desc_en = "In 1965 Alparslan Turkes set out nine principles for the movement: nationalism, idealism, morality, societalism, science, liberty, villagism, development and industry. We will turn the pamphlet into a programme of government."
+name_tr = "Dokuz Işık Doktrini"
+desc_tr = "Alparslan Türkeş 1965'te harekete dokuz ilke çizdi: milliyetçilik, ülkücülük, ahlakçılık, toplumculuk, ilimcilik, hürriyetçilik, köycülük, gelişmecilik ve endüstricilik. Bu broşürü bir hükümet programına dönüştüreceğiz."
+
+[[focus]]
+id = "AU_light_nationalism"
+x = 12
+y = 14
+cost = "medium"
+prerequisites = [["AU_nine_lights"]]
+icon = "turkish_flag"
+filters = ["FOCUS_FILTER_STABILITY"]
+reward = """
+add_stability = 0.03
+add_war_support = 0.03
+"""
+ai = 10
+name_en = "First Light: Nationalism"
+desc_en = "Nationalism comes first: love of the nation and the will to raise it above all others. Every citizen who shares this land, its history and its fate is part of the Turkish nation."
+name_tr = "Birinci Işık: Milliyetçilik"
+desc_tr = "İlk ışık milliyetçiliktir: millete sevgi ve onu her şeyin üstüne çıkarma azmi. Bu toprağı, tarihi ve kaderi paylaşan her vatandaş Türk milletinin parçasıdır."
+
+[[focus]]
+id = "AU_light_idealism"
+x = 14
+y = 14
+cost = "medium"
+prerequisites = [["AU_nine_lights"]]
+icon = "ulkists"
+filters = ["FOCUS_FILTER_MANPOWER"]
+reward = """
+add_manpower = 10000
+army_experience = 15
+"""
+ai = 10
+name_en = "Second Light: Idealism"
+desc_en = "The ulku, the ideal, is to serve the nation without expecting anything back. The Ulku Ocaklari will train a generation ready to volunteer wherever the state needs it."
+name_tr = "İkinci Işık: Ülkücülük"
+desc_tr = "Ülkü, karşılık beklemeden millete hizmet etmektir. Ülkü Ocakları devletin ihtiyaç duyduğu her yerde gönüllü olmaya hazır bir nesil yetiştirecek."
+
+[[focus]]
+id = "AU_light_morality"
+x = 16
+y = 14
+cost = "medium"
+prerequisites = [["AU_nine_lights"]]
+icon = "anti_corruption"
+filters = ["FOCUS_FILTER_POLITICAL"]
+reward = """
+add_political_power = 75
+add_stability = 0.02
+"""
+ai = 10
+name_en = "Third Light: Morality"
+desc_en = "A state is only as clean as the people who run it. Bribery and favouritism in the ministries will be pursued without exception, starting with our own party."
+name_tr = "Üçüncü Işık: Ahlakçılık"
+desc_tr = "Bir devlet ancak onu yönetenler kadar temizdir. Bakanlıklardaki rüşvet ve kayırmacılığın peşine istisnasız düşülecek, işe kendi partimizden başlanacak."
+
+[[focus]]
+id = "AU_light_societalism"
+x = 18
+y = 14
+cost = "medium"
+prerequisites = [["AU_nine_lights"]]
+icon = "Generic_Working_Class_Family"
+filters = ["FOCUS_FILTER_STABILITY"]
+reward = """
+add_stability = 0.03
+set_temp_variable = { party_index = 20 }
+set_temp_variable = { party_popularity_increase = 0.02 }
+set_temp_variable = { temp_outlook_increase = 0.02 }
+change_relative_party_popularity = yes
+"""
+ai = 10
+name_en = "Fourth Light: Societalism"
+desc_en = "The nation is one body. Neither the rich nor any single class may grow at the expense of the others; the state stands between them and keeps the balance."
+name_tr = "Dördüncü Işık: Toplumculuk"
+desc_tr = "Millet tek bir bedendir. Ne zenginler ne de tek bir sınıf ötekilerin aleyhine büyüyebilir; devlet aralarında durur ve dengeyi korur."
+
+[[focus]]
+id = "AU_light_science"
+x = 20
+y = 14
+cost = "medium"
+prerequisites = [["AU_nine_lights"]]
+icon = "science2"
+filters = ["FOCUS_FILTER_RESEARCH"]
+reward = """
+add_ideas = AU_light_science_idea
+"""
+ai = 10
+name_en = "Fifth Light: Science"
+desc_en = "A nation that does not produce knowledge will be ruled by those who do. Universities and research institutes get the money and the freedom to compete with the world."
+name_tr = "Beşinci Işık: İlimcilik"
+desc_tr = "Bilgi üretmeyen bir millet, üretenler tarafından yönetilir. Üniversiteler ve araştırma enstitüleri dünyayla yarışacak parayı ve özgürlüğü alıyor."
+
+[[focus]]
+id = "AU_light_liberty"
+x = 22
+y = 14
+cost = "medium"
+prerequisites = [["AU_nine_lights"]]
+icon = "Generic_Liberalism"
+filters = ["FOCUS_FILTER_POLITICAL"]
+reward = """
+add_political_power = 50
+add_stability = 0.02
+"""
+ai = 10
+name_en = "Sixth Light: Liberty and Personality"
+desc_en = "The doctrine joins liberty with personality: the citizen is free in thought, faith and work, and the state exists to protect that freedom, not to swallow it."
+name_tr = "Altıncı Işık: Hürriyetçilik ve Şahsiyetçilik"
+desc_tr = "Doktrin hürriyeti şahsiyetle birleştirir: vatandaş düşüncede, inançta ve çalışmada özgürdür; devlet bu özgürlüğü yutmak için değil korumak için vardır."
+
+[[focus]]
+id = "AU_light_villagism"
+x = 24
+y = 14
+cost = "medium"
+prerequisites = [["AU_nine_lights"]]
+icon = "agriculture"
+filters = ["FOCUS_FILTER_INDUSTRY"]
+reward = """
+random_owned_controlled_state = {
+	limit = { is_core_of = ROOT free_building_slots = { building = infrastructure size > 0 } }
+	add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+}
+random_owned_controlled_state = {
+	limit = { is_core_of = ROOT free_building_slots = { building = infrastructure size > 0 } }
+	add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+}
+"""
+ai = 10
+name_en = "Seventh Light: Villagism"
+desc_en = "Most of the nation still lives in villages. Roads, water, electricity and schools go to the villages first, so that no young person has to leave home to find a future."
+name_tr = "Yedinci Işık: Köycülük"
+desc_tr = "Milletin büyük kısmı hâlâ köylerde yaşıyor. Yol, su, elektrik ve okul önce köylere gidecek; hiçbir genç gelecek bulmak için evini terk etmek zorunda kalmayacak."
+
+[[focus]]
+id = "AU_light_development"
+x = 26
+y = 14
+cost = "medium"
+prerequisites = [["AU_nine_lights"]]
+icon = "Generic_Public_Works"
+filters = ["FOCUS_FILTER_INDUSTRY"]
+reward = """
+add_ideas = AU_light_development_idea
+"""
+ai = 10
+name_en = "Eighth Light: Development and Populism"
+desc_en = "Development is not a slogan but a plan. The state draws up long-term targets for every region and measures its ministers by what they build, not by what they promise."
+name_tr = "Sekizinci Işık: Gelişmecilik ve Halkçılık"
+desc_tr = "Kalkınma bir slogan değil bir plandır. Devlet her bölge için uzun vadeli hedefler çiziyor ve bakanlarını vaat ettikleriyle değil inşa ettikleriyle ölçüyor."
+
+[[focus]]
+id = "AU_light_industry"
+x = 28
+y = 14
+cost = "medium"
+prerequisites = [["AU_nine_lights"]]
+icon = "Generic_Socialist_Industry"
+filters = ["FOCUS_FILTER_INDUSTRY"]
+reward = """
+random_owned_controlled_state = {
+	limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+ai = 10
+name_en = "Ninth Light: Industry and Technology"
+desc_en = "The last light is industry. A nation that buys its machines, engines and weapons from abroad is not fully independent, so factories come before everything else."
+name_tr = "Dokuzuncu Işık: Endüstricilik ve Teknikçilik"
+desc_tr = "Son ışık sanayidir. Makinesini, motorunu ve silahını dışarıdan alan bir millet tam bağımsız değildir; bu yüzden fabrikalar her şeyden önce gelir."
+
+[[focus]]
+id = "AU_tradesmen_credit"
+x = 17
+y = 15
+cost = "small"
+prerequisites = [["AU_light_societalism"]]
+icon = "Generic_Loadsamoney"
+filters = ["FOCUS_FILTER_STABILITY"]
+reward = """
+add_timed_idea = { idea = AU_tradesmen_credit_idea days = 365 }
+"""
+ai = 8
+name_en = "Credit for Tradesmen"
+desc_en = "The corner shop, the tailor and the blacksmith are the backbone of Anatolia. Halkbank opens cheap credit lines for small tradesmen so they are not crushed by the big chains."
+name_tr = "Esnaf ve Sanatkâra Kredi"
+desc_tr = "Mahalle bakkalı, terzi ve demirci Anadolu'nun belkemiğidir. Halkbank küçük esnafa ucuz kredi açıyor; büyük zincirlerin altında ezilmesinler."
+
+[[focus]]
+id = "AU_farmer_support"
+x = 23
+y = 15
+cost = "small"
+prerequisites = [["AU_light_villagism"]]
+icon = "agriculture2"
+filters = ["FOCUS_FILTER_STABILITY"]
+reward = """
+add_stability = 0.03
+set_temp_variable = { party_index = 20 }
+set_temp_variable = { party_popularity_increase = 0.02 }
+set_temp_variable = { temp_outlook_increase = 0.02 }
+change_relative_party_popularity = yes
+"""
+ai = 8
+name_en = "Diesel and Fertiliser for Farmers"
+desc_en = "Diesel and fertiliser prices decide whether a farmer plants or sells his field. The state will pay part of both, so that the land stays in production and the villages stay alive."
+name_tr = "Çiftçiye Mazot ve Gübre Desteği"
+desc_tr = "Mazot ve gübre fiyatı, çiftçinin tarlasını ekip ekmeyeceğine ya da satıp satmayacağına karar verir. Devlet ikisinin bir kısmını ödeyecek; toprak üretimde, köyler hayatta kalsın."
+
+[[focus]]
+id = "AU_national_industry_drive"
+x = 29
+y = 15
+cost = "medium"
+prerequisites = [["AU_light_industry"]]
+icon = "MKE"
+filters = ["FOCUS_FILTER_INDUSTRY"]
+reward = """
+random_owned_controlled_state = {
+	limit = { is_core_of = ROOT free_building_slots = { building = arms_factory size > 0 include_locked = yes } }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+}
+random_owned_controlled_state = {
+	limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+}
+"""
+ai = 8
+name_en = "The National Industry Drive"
+desc_en = "Engines, machine tools and munitions are to be made at home. Each region gets a state-backed plant, and private firms that produce domestically get first call on government contracts."
+name_tr = "Millî Sanayi Hamlesi"
+desc_tr = "Motor, tezgâh ve mühimmat yurt içinde üretilecek. Her bölgeye devlet destekli bir fabrika kuruluyor; yerli üreten özel şirketler kamu ihalelerinde öncelik kazanıyor."
+
+[[focus]]
+id = "AU_nine_lights_turkey"
+x = 20
+y = 17
+cost = "large"
+prerequisites = [["AU_light_nationalism"], ["AU_light_idealism"], ["AU_light_morality"], ["AU_light_societalism"], ["AU_light_science"], ["AU_light_liberty"], ["AU_light_villagism"], ["AU_light_development"], ["AU_light_industry"]]
+icon = "turkish_republic"
+filters = ["FOCUS_FILTER_POLITICAL"]
+reward = """
+remove_ideas = AU_light_science_idea
+remove_ideas = AU_light_development_idea
+add_ideas = AU_nine_lights_idea
+add_political_power = 100
+"""
+ai = 10
+name_en = "The Turkey of the Nine Lights"
+desc_en = "All nine principles are now law, budget and habit. What began as a pamphlet in 1965 has become the way the Turkish state thinks, from the village school to the general staff."
+name_tr = "Dokuz Işık Türkiyesi"
+desc_tr = "Dokuz ilkenin hepsi artık kanun, bütçe ve alışkanlık. 1965'te bir broşür olarak başlayan şey, köy okulundan genelkurmaya kadar Türk devletinin düşünme biçimi oldu."
