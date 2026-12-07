@@ -18,6 +18,18 @@ has_completed_focus = TUR_erdogan_regime
 """
 reward = """
 add_political_power = 75
+if = {
+limit = { country_exists = AZE }
+reverse_add_opinion_modifier = { target = AZE modifier = new_embassies }
+}
+if = {
+limit = { country_exists = BOS }
+reverse_add_opinion_modifier = { target = BOS modifier = new_embassies }
+}
+if = {
+limit = { country_exists = IRQ }
+reverse_add_opinion_modifier = { target = IRQ modifier = new_embassies }
+}
 """
 ai = 12
 name_en = "Strategic Depth"
