@@ -299,4 +299,23 @@ scripted_gui = {
 			}
 		}
 	}
+
+	# TUR.20: The Second Century of the Republic (ATA_second_century)
+	super_event_16_window = {
+		context_type = player_context
+
+		window_name = "super_event_16"
+
+		visible = {
+			is_ai = no
+			has_global_flag = FIRE_SUPEREVENT_16
+			NOT = { has_global_flag = BLOCKED_SUPER_EVENTS }
+		}
+
+		effects = {
+			super_event_16_close_button_click = {
+				clr_global_flag = FIRE_SUPEREVENT_16
+			}
+		}
+	}
 }

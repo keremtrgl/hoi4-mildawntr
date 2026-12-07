@@ -796,3 +796,55 @@ guiTypes = {
 		}
 	}
 }
+
+guiTypes = {
+	containerWindowType = {
+		name = "super_event_16"
+		position = { x = -64% y = 30% }
+		size = { width = 570 height = 600 }
+		orientation = upper_right
+		
+		fade_time = 300
+		fade_type = linear
+		moveable = yes
+		click_to_front = yes
+		
+		background = {
+			name = "GFX_2023ss"
+			spriteType = "GFX_2023ss"
+		}
+		
+		instantTextBoxType = {
+			name = "super_event_16_title"
+			position = { x = 85 y = 38 }
+			font = "hoi_30header"
+			maxWidth = 420
+			maxHeight = 20
+			text = "SUPEREVENT_16_T"
+			format = centre
+		}
+		
+		instantTextBoxType = {
+			name = "super_event_16_desc"
+			position = { x = 200 y = 350 }
+			font = "hoi_18mbs"
+			maxWidth = 370
+			maxHeight = 70
+			text = "SUPEREVENT_16_DESC"
+			format = centre
+		}
+		
+		buttonType = {
+			name = "super_event_16_close_button"
+			position = { x = 230 y = 480 }
+			spriteType = "GFX_sort_button_140x29"
+			frame = 1
+			font = "hoi_18mbs"
+			text = "Ok"
+			format = center
+			pdx_tooltip = "FACTION_JOINING_CLOSE"
+			shortcut = "ESCAPE"
+			clicksound = click_close
+		}
+	}
+}

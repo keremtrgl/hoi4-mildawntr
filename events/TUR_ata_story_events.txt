@@ -255,3 +255,105 @@ country_event = {
 		add_timed_idea = { idea = ATA_fathers_health days = 180 }
 	}
 }
+
+# ---- TUR.20 P1.4: the foreign policy finale (tools/focus_specs/ata_foreign.toml) ----
+
+# The Security Council seat, after ATA_un_seat.
+country_event = {
+	id = ATA_story.12
+	title = ATA_story.12.t
+	desc = ATA_story.12.d
+	picture = GFX_tbmm_100
+	is_triggered_only = yes
+
+	option = {
+		name = ATA_story.12.a
+		ai_chance = { base = 1 }
+		add_timed_idea = { idea = ATA_un_council days = 730 }
+		add_political_power = 50
+	}
+}
+
+# Sent to the owner of Nineveh (166) by ATA_mosul_referendum. FROM is Turkey.
+country_event = {
+	id = ATA_story.13
+	title = ATA_story.13.t
+	desc = ATA_story.13.d
+	picture = GFX_return_of_ataturk_2
+	is_triggered_only = yes
+
+	option = {  # accept: Nineveh and Sinjar vote to join Turkey
+		name = ATA_story.13.a
+		ai_chance = {
+			base = 3
+			modifier = { factor = 2 has_opinion = { target = FROM value > 25 } }
+			modifier = { factor = 3 has_war = yes }
+			modifier = { factor = 0.5 is_in_faction = yes }
+		}
+		if = { limit = { 166 = { is_owned_by = ROOT } } FROM = { transfer_state = 166 } }
+		if = { limit = { 641 = { is_owned_by = ROOT } } FROM = { transfer_state = 641 } }
+		FROM = { country_event = ATA_story.14 }
+	}
+	option = {  # refuse
+		name = ATA_story.13.b
+		ai_chance = { base = 7 }
+		FROM = { country_event = ATA_story.15 }
+		add_opinion_modifier = { target = FROM modifier = ATA_story_suspicion }
+	}
+}
+
+# Turkey hears that Mosul voted to join.
+country_event = {
+	id = ATA_story.14
+	title = ATA_story.14.t
+	desc = ATA_story.14.d
+	picture = GFX_return_of_ataturk_1
+	is_triggered_only = yes
+
+	option = {
+		name = ATA_story.14.a
+		ai_chance = { base = 1 }
+		add_stability = 0.05
+		add_war_support = 0.03
+	}
+}
+
+# Turkey hears that the referendum was refused.
+country_event = {
+	id = ATA_story.15
+	title = ATA_story.15.t
+	desc = ATA_story.15.d
+	picture = GFX_tbmm
+	is_triggered_only = yes
+
+	option = {
+		name = ATA_story.15.a
+		ai_chance = { base = 1 }
+		add_political_power = 75
+		add_war_support = 0.03
+	}
+}
+
+# Sent to Romania, Bulgaria and Greece by ATA_balkan_entente when Turkey leads a faction and they are in none.
+country_event = {
+	id = ATA_story.16
+	title = ATA_story.16.t
+	desc = ATA_story.16.d
+	picture = GFX_return_of_ataturk_2
+	is_triggered_only = yes
+
+	option = {  # join
+		name = ATA_story.16.a
+		ai_chance = {
+			base = 3
+			modifier = { factor = 2 has_opinion = { target = FROM value > 30 } }
+			modifier = { factor = 0 has_war_with = FROM }
+		}
+		FROM = { add_to_faction = ROOT }
+	}
+	option = {  # stay out, but sign a non-aggression pact
+		name = ATA_story.16.b
+		ai_chance = { base = 2 }
+		diplomatic_relation = { country = FROM relation = non_aggression_pact active = yes }
+	}
+}
