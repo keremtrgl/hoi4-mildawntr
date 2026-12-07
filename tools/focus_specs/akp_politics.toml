@@ -73,6 +73,7 @@ reward = """
 add_stability = 0.03
 if = {
 limit = { NOT = { has_country_flag = TUR_PKK_tamed } }
+custom_effect_tooltip = TUR_akp_pkk_aggro_10_tt
 add_to_variable = { TUR_PKK_aggro = -10 }
 TUR_pkk_clamp_strength = yes
 }
@@ -119,6 +120,7 @@ filters = ["FOCUS_FILTER_STABILITY", "FOCUS_FILTER_POLITICAL"]
 reward = """
 if = {
 limit = { NOT = { has_country_flag = TUR_PKK_tamed } }
+custom_effect_tooltip = TUR_akp_pkk_aggro5_str5_tt
 add_to_variable = { TUR_PKK_aggro = -5 }
 add_to_variable = { TUR_PKK_strength = -5 }
 TUR_pkk_clamp_strength = yes

@@ -10713,6 +10713,7 @@ shared_focus = POTEF001
 			add_stability = 0.03
 			if = {
 				limit = { NOT = { has_country_flag = TUR_PKK_tamed } }
+				custom_effect_tooltip = TUR_akp_pkk_aggro_10_tt
 				add_to_variable = { TUR_PKK_aggro = -10 }
 				TUR_pkk_clamp_strength = yes
 			}
@@ -10755,6 +10756,7 @@ shared_focus = POTEF001
 			log = "[GetDateText]: [Root.GetName]: Focus TUR_akp_imrali_talks"
 			if = {
 				limit = { NOT = { has_country_flag = TUR_PKK_tamed } }
+				custom_effect_tooltip = TUR_akp_pkk_aggro5_str5_tt
 				add_to_variable = { TUR_PKK_aggro = -5 }
 				add_to_variable = { TUR_PKK_strength = -5 }
 				TUR_pkk_clamp_strength = yes
@@ -11204,6 +11206,7 @@ shared_focus = POTEF001
 			army_experience = 25
 			if = {
 				limit = { NOT = { has_country_flag = TUR_PKK_tamed } }
+				custom_effect_tooltip = TUR_akp_pkk_aggro5_str3_tt
 				add_to_variable = { TUR_PKK_aggro = -5 }
 				add_to_variable = { TUR_PKK_strength = -3 }
 				TUR_pkk_clamp_strength = yes
@@ -11230,6 +11233,7 @@ shared_focus = POTEF001
 			add_war_support = 0.03
 			if = {
 				limit = { NOT = { has_country_flag = TUR_PKK_tamed } }
+				custom_effect_tooltip = TUR_akp_pkk_aggro5_str5_tt
 				add_to_variable = { TUR_PKK_aggro = -5 }
 				add_to_variable = { TUR_PKK_strength = -5 }
 				TUR_pkk_clamp_strength = yes

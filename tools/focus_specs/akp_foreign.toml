@@ -289,6 +289,7 @@ set_state_controller_to = ROOT
 army_experience = 25
 if = {
 limit = { NOT = { has_country_flag = TUR_PKK_tamed } }
+custom_effect_tooltip = TUR_akp_pkk_aggro5_str3_tt
 add_to_variable = { TUR_PKK_aggro = -5 }
 add_to_variable = { TUR_PKK_strength = -3 }
 TUR_pkk_clamp_strength = yes
@@ -317,6 +318,7 @@ army_experience = 25
 add_war_support = 0.03
 if = {
 limit = { NOT = { has_country_flag = TUR_PKK_tamed } }
+custom_effect_tooltip = TUR_akp_pkk_aggro5_str5_tt
 add_to_variable = { TUR_PKK_aggro = -5 }
 add_to_variable = { TUR_PKK_strength = -5 }
 TUR_pkk_clamp_strength = yes
