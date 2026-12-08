@@ -1,0 +1,74 @@
+# TUR.20: spirits of the new CHP branches (tools/focus_specs/chp_new_era.toml).
+ideas = {
+	country = {
+		CHP_ankara_model_idea = {
+			picture = kemalist_state
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				political_power_factor = 0.1
+				tax_gain_multiplier_modifier = 0.02
+			}
+		}
+		CHP_istanbul_model_idea = {
+			picture = democratic_infulence
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.04
+				production_speed_infrastructure_factor = 0.15
+				production_speed_industrial_complex_factor = 0.05
+			}
+		}
+		CHP_six_table_idea = {
+			picture = democratic_pressure
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.08
+				political_power_factor = -0.05
+				drift_defence_factor = 0.2
+			}
+		}
+		CHP_new_generation_idea = {
+			picture = liberal_socialism
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.1
+				stability_factor = 0.03
+				research_speed_factor = 0.03
+			}
+		}
+		CHP_new_party_idea = {
+			picture = art_of_social_sciences
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.15
+				stability_factor = -0.03
+			}
+		}
+		CHP_will_of_nation_idea = {
+			picture = a_new_kemalism
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.06
+				political_power_factor = 0.1
+				drift_defence_factor = 0.25
+			}
+		}
+		CHP_strong_parliament_idea = {
+			picture = european_parliament_membership
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.08
+				political_power_factor = 0.05
+				war_support_factor = -0.05
+			}
+		}
+	}
+}

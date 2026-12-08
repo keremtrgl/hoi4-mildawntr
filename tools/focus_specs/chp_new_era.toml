@@ -1,0 +1,842 @@
+# TUR.20 CHP (CHP plan in tools/plans/2.0.3-TUR.20-CHP.md): the four leaders after the 2023 congress get their own
+# branches below their focuses, the absolute nullity crisis of 2026 sits below them (x 50-55, rows 19-23) and the
+# strengthened parliamentary system takes the empty space on the right (x 66-70, rows 8-13).
+tree_file = "common/national_focus/MD_TUR_CHP.txt"
+marker = "TUR.20 CHP"
+
+[[focus]]
+id = "CHP_ankara_model"
+x = 47
+y = 13
+cost = "small"
+prerequisites = [["CHP_turkishness_first", "CHP_national_economy"]]
+icon = "mansur_yavas"
+filters = ["FOCUS_FILTER_POLITICAL", "FOCUS_FILTER_STABILITY"]
+reward = """
+add_political_power = 50
+add_stability = 0.02
+"""
+ai = 10
+name_en = "The Ankara Model"
+desc_en = "In 2019 Mansur Yavas took Ankara after twenty-five years of the same rule. He sold the luxury cars, cut the waste and paid the city's debts. Now the model is tried on the whole country."
+name_tr = "Ankara Modeli"
+desc_tr = "Mansur Yavaş 2019'da Ankara'yı yirmi beş yıllık tek elden aldı. Makam araçlarını sattı, israfı kesti, belediyenin borçlarını ödedi. Şimdi bu model bütün ülkede deneniyor."
+
+[[focus]]
+id = "CHP_live_council"
+x = 46
+y = 14
+cost = "3.00"
+prerequisites = [["CHP_ankara_model"]]
+icon = "TR_media"
+filters = ["FOCUS_FILTER_POLITICAL", "FOCUS_FILTER_STABILITY"]
+reward = """
+decrease_corruption = yes
+add_stability = 0.01
+"""
+ai = 10
+name_en = "Broadcast Every Meeting"
+desc_en = "Ankara's council meetings were shown live so that every citizen could watch how the money was spent. Cabinet tenders and ministry budgets go on air the same way."
+name_tr = "Her Toplantı Canlı Yayında"
+desc_tr = "Ankara'nın meclis toplantıları canlı yayınlanıyordu; her vatandaş paranın nasıl harcandığını izleyebiliyordu. Bakanlık ihaleleri ve bütçeleri de aynı şekilde yayına çıkıyor."
+
+[[focus]]
+id = "CHP_savings_first"
+x = 48
+y = 14
+cost = "small"
+prerequisites = [["CHP_ankara_model"]]
+icon = "TR_bank"
+filters = ["FOCUS_FILTER_TURKISH_ECONOMY"]
+reward = """
+subtract_from_variable = { treasury = -15.0 }
+custom_effect_tooltip = 15_billion_revenue_tt
+add_political_power = 25
+"""
+ai = 10
+name_en = "Savings Before Spending"
+desc_en = "No new palaces, no fleets of official cars and no prestige projects without a budget. The savings go back to the treasury."
+name_tr = "Önce Tasarruf"
+desc_tr = "Yeni saray yok, makam aracı filosu yok, bütçesi olmayan gösteriş projesi yok. Tasarruf edilen para hazineye dönüyor."
+
+[[focus]]
+id = "CHP_nationalist_bridge"
+x = 46
+y = 15
+cost = "small"
+prerequisites = [["CHP_live_council", "CHP_savings_first"]]
+icon = "chp_iyi_alliance"
+filters = ["FOCUS_FILTER_POLITICAL"]
+reward = """
+set_temp_variable = { party_index = 3 } set_temp_variable = { party_popularity_increase = 0.02 } set_temp_variable = { temp_outlook_increase = 0.02 } change_relative_party_popularity = yes
+add_stability = 0.02
+"""
+ai = 10
+name_en = "A Bridge to the Nationalists"
+desc_en = "Yavas began his career in the MHP. Nationalist voters who would never vote for the old CHP trust him, and many come over."
+name_tr = "Milliyetçilere Köprü"
+desc_tr = "Yavaş siyasete MHP'de başladı. Eski CHP'ye asla oy vermeyecek milliyetçi seçmen ona güveniyor ve birçoğu saf değiştiriyor."
+
+[[focus]]
+id = "CHP_aid_without_middlemen"
+x = 48
+y = 15
+cost = "small"
+prerequisites = [["CHP_live_council", "CHP_savings_first"]]
+icon = "syd"
+filters = ["FOCUS_FILTER_POLITICAL", "FOCUS_FILTER_STABILITY"]
+reward = """
+add_stability = 0.03
+subtract_from_variable = { treasury = 10.0 }
+custom_effect_tooltip = 10_billion_expense_tt
+"""
+ai = 10
+name_en = "Aid Without Middlemen"
+desc_en = "Food cards, free water for the poorest and milk for every schoolchild are paid straight to the families, with no foundation or party office in between."
+name_tr = "Aracısız Yardım"
+desc_tr = "Gıda kartları, en yoksullara ücretsiz su ve her öğrenciye süt, arada vakıf ya da parti binası olmadan doğrudan ailelere ulaştırılıyor."
+
+[[focus]]
+id = "CHP_president_for_all"
+x = 47
+y = 16
+cost = "medium"
+prerequisites = [["CHP_nationalist_bridge"], ["CHP_aid_without_middlemen"]]
+icon = "TR_unity"
+filters = ["FOCUS_FILTER_POLITICAL", "FOCUS_FILTER_STABILITY"]
+reward = """
+add_ideas = CHP_ankara_model_idea
+"""
+ai = 10
+name_en = "A President for Everyone"
+desc_en = "Left and right, believer and secular, Kurd and Turk: Yavas governs as the president of the whole nation, as he once governed the whole of Ankara."
+name_tr = "Herkesin Cumhurbaşkanı"
+desc_tr = "Sağ ve sol, dindar ve laik, Kürt ve Türk: Yavaş, bir zamanlar bütün Ankara'yı yönettiği gibi bütün milletin cumhurbaşkanı olarak yönetiyor."
+
+[[focus]]
+id = "CHP_istanbul_model"
+x = 52
+y = 13
+cost = "small"
+prerequisites = [["CHP_do_everyhting_that_we_cant_do", "CHP_infastracture_projects", "CHP_reform_taxis"]]
+icon = "ekrem_imamoglu"
+filters = ["FOCUS_FILTER_POLITICAL"]
+reward = """
+add_political_power = 50
+set_temp_variable = { party_index = 3 } set_temp_variable = { party_popularity_increase = 0.01 } set_temp_variable = { temp_outlook_increase = 0.01 } change_relative_party_popularity = yes
+"""
+ai = 10
+name_en = "The Istanbul Model"
+desc_en = "Imamoglu won Istanbul twice in 2019, the second time by eight hundred thousand votes after the first result was annulled. His team of engineers and planners moves to Ankara."
+name_tr = "İstanbul Modeli"
+desc_tr = "İmamoğlu 2019'da İstanbul'u iki kez kazandı; ilk sonuç iptal edilince ikincisinde farkı sekiz yüz bine çıkardı. Mühendis ve plancılardan oluşan ekibi Ankara'ya taşınıyor."
+
+[[focus]]
+id = "CHP_city_restaurants"
+x = 51
+y = 14
+cost = "3.00"
+prerequisites = [["CHP_istanbul_model"]]
+icon = "Generic_Volunteer_Corps"
+filters = ["FOCUS_FILTER_POLITICAL", "FOCUS_FILTER_STABILITY"]
+reward = """
+add_stability = 0.03
+subtract_from_variable = { treasury = 5.0 }
+custom_effect_tooltip = 5_billion_expense_tt
+"""
+ai = 10
+name_en = "City Restaurants and People's Bread"
+desc_en = "Kent lokantalari serve a hot meal for a few lira and Halk Ekmek bakes cheap bread in every district. Under Imamoglu they open in every province."
+name_tr = "Kent Lokantaları ve Halk Ekmek"
+desc_tr = "Kent lokantaları birkaç liraya sıcak yemek veriyor, Halk Ekmek her ilçede ucuz ekmek pişiriyor. İmamoğlu ile birlikte her ilde açılıyorlar."
+
+[[focus]]
+id = "CHP_metro_everywhere"
+x = 53
+y = 14
+cost = "medium"
+prerequisites = [["CHP_istanbul_model"]]
+icon = "GFX_focus_TURNEW_017"
+filters = ["FOCUS_FILTER_INDUSTRY"]
+reward = """
+if = {
+	limit = { controls_state = 1244 }
+	1244 = {
+		add_extra_state_shared_building_slots = 1
+		add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+	}
+}
+if = {
+	limit = { controls_state = 159 }
+	159 = {
+		add_extra_state_shared_building_slots = 1
+		add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+	}
+}
+if = {
+	limit = { controls_state = 156 }
+	156 = {
+		add_extra_state_shared_building_slots = 1
+		add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+	}
+}
+subtract_from_variable = { treasury = 20.0 }
+custom_effect_tooltip = 20_billion_expense_tt
+"""
+ai = 10
+name_en = "Metro Everywhere"
+desc_en = "Istanbul opened new metro lines faster than ever before. The same teams now dig under Ankara and Izmir."
+name_tr = "Her Yere Metro"
+desc_tr = "İstanbul yeni metro hatlarını hiç olmadığı kadar hızlı açtı. Aynı ekipler şimdi Ankara'nın ve İzmir'in altını kazıyor."
+
+[[focus]]
+id = "CHP_quake_mobilization"
+x = 51
+y = 15
+cost = "small"
+prerequisites = [["CHP_city_restaurants", "CHP_metro_everywhere"]]
+icon = "PB_ENG_Guaranteed_Housing"
+filters = ["FOCUS_FILTER_POLITICAL", "FOCUS_FILTER_STABILITY"]
+reward = """
+custom_effect_tooltip = HOUSING_INCREASE_10
+subtract_from_variable = { TUR_building_resistancy = -10 }
+hidden_effect = { TUR_update_housing_level = yes }
+subtract_from_variable = { treasury = 10.0 }
+custom_effect_tooltip = 10_billion_expense_tt
+"""
+ai = 10
+name_en = "Earthquake Mobilization"
+desc_en = "Istanbul waits for its great earthquake. Weak buildings are surveyed street by street and the state pays half the cost of rebuilding them."
+name_tr = "Deprem Seferberliği"
+desc_tr = "İstanbul büyük depremini bekliyor. Çürük binalar sokak sokak taranıyor, yeniden yapımın yarısını devlet ödüyor."
+
+[[focus]]
+id = "CHP_cancel_kanal"
+x = 53
+y = 15
+cost = "3.00"
+prerequisites = [["CHP_city_restaurants", "CHP_metro_everywhere"]]
+icon = "BRA_align_with_green_party"
+filters = ["FOCUS_FILTER_TURKISH_ECONOMY"]
+reward = """
+subtract_from_variable = { treasury = -15.0 }
+custom_effect_tooltip = 15_billion_revenue_tt
+add_stability = 0.02
+"""
+ai = 10
+name_en = "Either the Canal or Istanbul"
+desc_en = "Imamoglu's slogan was clear: the city cannot have both. Kanal Istanbul is cancelled and its land and money go back to the public."
+name_tr = "Ya Kanal Ya İstanbul"
+desc_tr = "İmamoğlu'nun sloganı açıktı: şehir ikisine birden sahip olamaz. Kanal İstanbul iptal ediliyor, arazisi ve parası halka dönüyor."
+
+[[focus]]
+id = "CHP_nursery_every_district"
+x = 52
+y = 16
+cost = "small"
+prerequisites = [["CHP_quake_mobilization"], ["CHP_cancel_kanal"]]
+icon = "education_reform"
+filters = ["FOCUS_FILTER_POLITICAL", "FOCUS_FILTER_STABILITY"]
+reward = """
+add_stability = 0.02
+increase_education_budget = yes
+add_manpower = 5000
+"""
+ai = 10
+name_en = "A Nursery in Every District"
+desc_en = "Free nurseries and student dormitories let mothers go back to work and keep poor students in school."
+name_tr = "Her Mahalleye Kreş"
+desc_tr = "Ücretsiz kreşler ve öğrenci yurtları annelerin işe dönmesini, yoksul öğrencilerin okulda kalmasını sağlıyor."
+
+[[focus]]
+id = "CHP_everything_will_be_fine"
+x = 52
+y = 17
+cost = "medium"
+prerequisites = [["CHP_nursery_every_district"]]
+icon = "BRA_democracy_triumphant"
+filters = ["FOCUS_FILTER_POLITICAL", "FOCUS_FILTER_STABILITY"]
+reward = """
+add_ideas = CHP_istanbul_model_idea
+set_temp_variable = { party_index = 3 } set_temp_variable = { party_popularity_increase = 0.02 } set_temp_variable = { temp_outlook_increase = 0.02 } change_relative_party_popularity = yes
+"""
+ai = 10
+name_en = "Everything Will Be Fine"
+desc_en = "Her sey cok guzel olacak: the slogan of the 2019 campaign becomes the motto of a government."
+name_tr = "Her Şey Çok Güzel Olacak"
+desc_tr = "2019 kampanyasının sloganı bir hükümetin şiarı oluyor: Her şey çok güzel olacak."
+
+[[focus]]
+id = "CHP_reconciliation"
+x = 56
+y = 13
+cost = "small"
+prerequisites = [["CHP_kilicdaroglus_book"]]
+icon = "kilicdaroglu"
+filters = ["FOCUS_FILTER_POLITICAL", "FOCUS_FILTER_STABILITY"]
+reward = """
+add_stability = 0.04
+set_temp_variable = { party_index = 3 } set_temp_variable = { party_popularity_increase = 0.02 } set_temp_variable = { temp_outlook_increase = 0.02 } change_relative_party_popularity = yes
+"""
+ai = 10
+name_en = "Reconciliation"
+desc_en = "In 2021 Kilicdaroglu began his campaign of helallesme: he asked forgiveness from the headscarved women, the pious and the Kurds whom the old Republic had wronged."
+name_tr = "Helalleşme"
+desc_tr = "Kılıçdaroğlu 2021'de helalleşme kampanyasını başlattı: eski Cumhuriyet'in haksızlık ettiği başörtülü kadınlardan, dindarlardan ve Kürtlerden helallik istedi."
+
+[[focus]]
+id = "CHP_family_insurance"
+x = 55
+y = 14
+cost = "small"
+prerequisites = [["CHP_reconciliation"]]
+icon = "ssk"
+filters = ["FOCUS_FILTER_POLITICAL", "FOCUS_FILTER_STABILITY"]
+reward = """
+add_stability = 0.03
+subtract_from_variable = { treasury = 20.0 }
+custom_effect_tooltip = 20_billion_expense_tt
+"""
+ai = 10
+name_en = "Family Support Insurance"
+desc_en = "Every household below the poverty line receives a monthly payment straight into the mother's bank account."
+name_tr = "Aile Destekleri Sigortası"
+desc_tr = "Yoksulluk sınırının altındaki her haneye, her ay doğrudan annenin banka hesabına ödeme yapılıyor."
+
+[[focus]]
+id = "CHP_no_more_interviews"
+x = 57
+y = 14
+cost = "3.00"
+prerequisites = [["CHP_reconciliation"]]
+icon = "stability"
+filters = ["FOCUS_FILTER_POLITICAL", "FOCUS_FILTER_STABILITY"]
+reward = """
+decrease_corruption = yes
+add_political_power = 25
+"""
+ai = 10
+name_en = "No More Interviews"
+desc_en = "Public jobs were handed out after oral interviews that favoured party members. From now on the written exam alone decides."
+name_tr = "Mülakat Kalkıyor"
+desc_tr = "Kamu işleri, parti üyelerini kayıran sözlü mülakatlarla dağıtılıyordu. Bundan sonra yalnızca yazılı sınav belirleyecek."
+
+[[focus]]
+id = "CHP_kitchen_videos"
+x = 55
+y = 15
+cost = "3.00"
+prerequisites = [["CHP_family_insurance", "CHP_no_more_interviews"]]
+icon = "2023_kilicdaroglu"
+filters = ["FOCUS_FILTER_POLITICAL"]
+reward = """
+add_political_power = 50
+set_temp_variable = { party_index = 3 } set_temp_variable = { party_popularity_increase = 0.02 } set_temp_variable = { temp_outlook_increase = 0.02 } change_relative_party_popularity = yes
+"""
+ai = 10
+name_en = "Messages from the Kitchen"
+desc_en = "Short videos filmed at his kitchen table reach tens of millions. The quiet chairman finds his own voice."
+name_tr = "Mutfaktan Mesajlar"
+desc_tr = "Mutfak masasında çekilen kısa videolar on milyonlara ulaşıyor. Sessiz genel başkan kendi sesini buluyor."
+
+[[focus]]
+id = "CHP_refugee_return"
+x = 57
+y = 15
+cost = "small"
+prerequisites = [["CHP_family_insurance", "CHP_no_more_interviews"]]
+icon = "union_negotiations"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
+reward = """
+add_stability = 0.02
+add_political_power = 25
+if = {
+	limit = { country_exists = SYR }
+	SYR = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+}
+"""
+ai = 10
+name_en = "Voluntary Return in Two Years"
+desc_en = "A peace deal with Damascus, rebuilt towns and EU money are meant to let millions of Syrians go home of their own will within two years."
+name_tr = "İki Yılda Gönüllü Dönüş"
+desc_tr = "Şam ile barış, yeniden inşa edilen kasabalar ve AB parası milyonlarca Suriyelinin iki yıl içinde kendi isteğiyle evine dönmesini sağlayacak."
+
+[[focus]]
+id = "CHP_table_governs"
+x = 56
+y = 16
+cost = "medium"
+prerequisites = [["CHP_kitchen_videos"], ["CHP_refugee_return"]]
+icon = "chp"
+filters = ["FOCUS_FILTER_POLITICAL", "FOCUS_FILTER_STABILITY"]
+reward = """
+add_ideas = CHP_six_table_idea
+"""
+ai = 10
+name_en = "The Table Governs"
+desc_en = "The six parties of the Nation Alliance govern together. Every big decision is taken around one table, slowly but by consensus."
+name_tr = "Masa Yönetiyor"
+desc_tr = "Millet İttifakı'nın altı partisi birlikte yönetiyor. Her büyük karar tek bir masada, yavaş ama uzlaşmayla alınıyor."
+
+[[focus]]
+id = "CHP_first_party_2024"
+x = 60
+y = 11
+cost = "small"
+prerequisites = [["CHP_ozgur_ozel"]]
+icon = "ozgur_ozel"
+filters = ["FOCUS_FILTER_POLITICAL"]
+available = """
+date > 2024.3.31
+"""
+reward = """
+add_political_power = 75
+set_temp_variable = { party_index = 3 } set_temp_variable = { party_popularity_increase = 0.03 } set_temp_variable = { temp_outlook_increase = 0.03 } change_relative_party_popularity = yes
+"""
+ai = 10
+name_en = "First Party: 31 March"
+desc_en = "In the local elections of March 2024 the CHP came first for the first time since 1977 and won most of the big cities."
+name_tr = "Birinci Parti: 31 Mart"
+desc_tr = "Mart 2024 yerel seçimlerinde CHP 1977'den beri ilk kez birinci parti oldu ve büyük şehirlerin çoğunu kazandı."
+
+[[focus]]
+id = "CHP_retirees_first"
+x = 59
+y = 12
+cost = "3.00"
+prerequisites = [["CHP_first_party_2024"]]
+icon = "ssk"
+filters = ["FOCUS_FILTER_POLITICAL", "FOCUS_FILTER_STABILITY"]
+reward = """
+add_stability = 0.04
+subtract_from_variable = { treasury = 15.0 }
+custom_effect_tooltip = 15_billion_expense_tt
+"""
+ai = 10
+name_en = "Retirees First"
+desc_en = "Millions of pensioners live on the minimum pension. It is raised to the level of the minimum wage."
+name_tr = "Önce Emekliler"
+desc_tr = "Milyonlarca emekli en düşük emekli aylığıyla yaşıyor. Bu aylık asgari ücret seviyesine çıkarılıyor."
+
+[[focus]]
+id = "CHP_fair_minimum_wage"
+x = 61
+y = 12
+cost = "3.00"
+prerequisites = [["CHP_first_party_2024"]]
+icon = "union_negotiations"
+filters = ["FOCUS_FILTER_TURKISH_ECONOMY"]
+reward = """
+add_stability = 0.03
+subtract_from_variable = { treasury = 10.0 }
+custom_effect_tooltip = 10_billion_expense_tt
+"""
+ai = 10
+name_en = "A Fair Minimum Wage"
+desc_en = "The minimum wage is set with the unions twice a year and never falls below the hunger line again."
+name_tr = "Adil Asgari Ücret"
+desc_tr = "Asgari ücret yılda iki kez sendikalarla birlikte belirleniyor ve bir daha açlık sınırının altına düşmüyor."
+
+[[focus]]
+id = "CHP_open_primary"
+x = 59
+y = 13
+cost = "small"
+prerequisites = [["CHP_retirees_first", "CHP_fair_minimum_wage"]]
+icon = "2023_elections"
+filters = ["FOCUS_FILTER_POLITICAL"]
+reward = """
+add_political_power = 50
+set_temp_variable = { party_index = 3 } set_temp_variable = { party_popularity_increase = 0.02 } set_temp_variable = { temp_outlook_increase = 0.02 } change_relative_party_popularity = yes
+"""
+ai = 10
+name_en = "The Open Primary"
+desc_en = "In March 2025 the CHP let fifteen million people cast a ballot for its presidential candidate. The primary becomes the rule for every office."
+name_tr = "Açık Ön Seçim"
+desc_tr = "Mart 2025'te CHP, cumhurbaşkanı adayı için on beş milyon kişinin sandığa gitmesine izin verdi. Ön seçim artık her makam için kural oluyor."
+
+[[focus]]
+id = "CHP_free_press"
+x = 61
+y = 13
+cost = "small"
+prerequisites = [["CHP_retirees_first", "CHP_fair_minimum_wage"]]
+icon = "TR_media"
+filters = ["FOCUS_FILTER_POLITICAL", "FOCUS_FILTER_STABILITY"]
+reward = """
+add_stability = 0.02
+add_political_power = -25
+set_temp_variable = { modify_europeanism = 0.02 }
+europeanism_change = yes
+"""
+ai = 10
+name_en = "Free the Press"
+desc_en = "The media regulator stops fining critical channels and the state advertising agency is split among all newspapers by circulation."
+name_tr = "Basına Özgürlük"
+desc_tr = "Medya düzenleyicisi eleştirel kanallara ceza yağdırmayı bırakıyor, resmî ilanlar tüm gazetelere tirajlarına göre dağıtılıyor."
+
+[[focus]]
+id = "CHP_new_generation"
+x = 60
+y = 14
+cost = "medium"
+prerequisites = [["CHP_open_primary"], ["CHP_free_press"]]
+icon = "CZE_social_democracy"
+filters = ["FOCUS_FILTER_POLITICAL", "FOCUS_FILTER_STABILITY"]
+reward = """
+add_ideas = CHP_new_generation_idea
+"""
+ai = 10
+name_en = "The New Generation"
+desc_en = "Ozel, born in 1974, leads a cabinet of mayors and young MPs who grew up under AKP rule and promise to turn the page."
+name_tr = "Yeni Kuşak"
+desc_tr = "1974 doğumlu Özel, AKP iktidarı altında büyümüş belediye başkanları ve genç vekillerden oluşan bir kabineye öncülük ediyor ve sayfayı çevirme sözü veriyor."
+
+[[focus]]
+id = "CHP_nullity_case"
+x = 53
+y = 19
+cost = "small"
+prerequisites = [["CHP_president_for_all", "CHP_everything_will_be_fine", "CHP_new_generation"]]
+icon = "MEX_Purge_corrupt_judges"
+filters = ["FOCUS_FILTER_POLITICAL", "FOCUS_FILTER_STABILITY"]
+available = """
+date > 2026.5.21
+"""
+reward = """
+add_stability = -0.05
+add_political_power = 50
+"""
+ai = 10
+name_en = "The Absolute Nullity Case"
+desc_en = "In May 2026 an appeals court declared the CHP's 2023 congress void and ordered the old leadership back. In this Turkey the ruling falls on a party in government."
+name_tr = "Mutlak Butlan Davası"
+desc_tr = "Mayıs 2026'da bir istinaf mahkemesi CHP'nin 2023 kurultayını yok hükmünde saydı ve eski yönetimin göreve dönmesine hükmetti. Bu Türkiye'de karar iktidardaki bir partinin üzerine düşüyor."
+
+[[focus]]
+id = "CHP_hold_headquarters"
+x = 51
+y = 20
+cost = "3.00"
+prerequisites = [["CHP_nullity_case"]]
+mutually_exclusive = ["CHP_accept_ruling"]
+icon = "chp"
+filters = ["FOCUS_FILTER_POLITICAL"]
+reward = """
+add_stability = -0.02
+add_war_support = 0.02
+set_temp_variable = { party_index = 3 } set_temp_variable = { party_popularity_increase = 0.02 } set_temp_variable = { temp_outlook_increase = 0.02 } change_relative_party_popularity = yes
+"""
+ai = 10
+name_en = "Hold the Headquarters"
+desc_en = "The chairman moves into the party building in Ankara and refuses to leave it day or night. Thousands gather outside."
+name_tr = "Genel Merkezi Bırakma"
+desc_tr = "Genel başkan Ankara'daki parti binasına yerleşiyor ve gece gündüz oradan çıkmıyor. Binlerce kişi kapının önünde toplanıyor."
+
+[[focus]]
+id = "CHP_accept_ruling"
+x = 55
+y = 20
+cost = "small"
+prerequisites = [["CHP_nullity_case"]]
+mutually_exclusive = ["CHP_hold_headquarters"]
+icon = "kilicdaroglu"
+filters = ["FOCUS_FILTER_POLITICAL", "FOCUS_FILTER_STABILITY"]
+reward = """
+add_stability = 0.03
+set_temp_variable = { party_index = 3 } set_temp_variable = { party_popularity_increase = -0.04 } set_temp_variable = { temp_outlook_increase = -0.04 } change_relative_party_popularity = yes
+create_country_leader = { name = "Kemal Kılıçdaroğlu" picture = "TUR_Kemal_Kilicdaroglu.dds" ideology = socialism traits = { western_socialism } }
+"""
+ai = 10
+name_en = "Accept the Ruling"
+desc_en = "To spare the country a constitutional crisis the government bows to the court. Kemal Kilicdaroglu returns to the head of the party and of the state."
+name_tr = "Karara Uy"
+desc_tr = "Ülkeyi bir anayasa krizinden korumak için hükümet mahkemeye boyun eğiyor. Kemal Kılıçdaroğlu partinin ve devletin başına dönüyor."
+
+[[focus]]
+id = "CHP_appeal_cassation"
+x = 50
+y = 21
+cost = "small"
+prerequisites = [["CHP_hold_headquarters"]]
+icon = "alg_judge"
+filters = ["FOCUS_FILTER_POLITICAL"]
+reward = """
+add_political_power = -50
+add_stability = 0.02
+"""
+ai = 10
+name_en = "Appeal to the Court of Cassation"
+desc_en = "The party's lawyers take the case to the Court of Cassation and the Supreme Election Council. Only a final ruling can settle it."
+name_tr = "Yargıtay'a Taşı"
+desc_tr = "Partinin avukatları davayı Yargıtay'a ve Yüksek Seçim Kurulu'na taşıyor. Ancak kesin bir karar meseleyi çözebilir."
+
+[[focus]]
+id = "CHP_saturday_rallies"
+x = 52
+y = 21
+cost = "3.00"
+prerequisites = [["CHP_hold_headquarters"]]
+icon = "CHE_rally_around_the_fighters"
+filters = ["FOCUS_FILTER_POLITICAL"]
+reward = """
+add_political_power = 75
+add_stability = -0.02
+set_temp_variable = { party_index = 3 } set_temp_variable = { party_popularity_increase = 0.03 } set_temp_variable = { temp_outlook_increase = 0.03 } change_relative_party_popularity = yes
+"""
+ai = 10
+name_en = "Stand Up for the Nation's Will"
+desc_en = "Every week the party holds a rally in another province under one slogan: Millet iradesine sahip cikiyor."
+name_tr = "Millet İradesine Sahip Çıkıyor"
+desc_tr = "Parti her hafta başka bir ilde aynı sloganla miting yapıyor: Millet iradesine sahip çıkıyor."
+
+[[focus]]
+id = "CHP_cassation_victory"
+x = 50
+y = 22
+cost = "medium"
+prerequisites = [["CHP_appeal_cassation"]]
+mutually_exclusive = ["CHP_found_new_party"]
+icon = "Election"
+filters = ["FOCUS_FILTER_POLITICAL", "FOCUS_FILTER_STABILITY"]
+reward = """
+add_stability = 0.05
+add_political_power = 50
+"""
+ai = 10
+name_en = "Victory at the Court of Cassation"
+desc_en = "In this Turkey the Court of Cassation overturns the nullity ruling. The 2023 congress stands and the government keeps its leader."
+name_tr = "Yargıtay Kararı Bozdu"
+desc_tr = "Bu Türkiye'de Yargıtay mutlak butlan kararını bozuyor. 2023 kurultayı geçerli sayılıyor, hükümet liderini koruyor."
+
+[[focus]]
+id = "CHP_found_new_party"
+x = 52
+y = 22
+cost = "medium"
+prerequisites = [["CHP_saturday_rallies"]]
+mutually_exclusive = ["CHP_cassation_victory"]
+icon = "UKR_Left_Wing_Splits"
+filters = ["FOCUS_FILTER_POLITICAL"]
+available = """
+date > 2026.7.24
+"""
+reward = """
+add_ideas = CHP_new_party_idea
+add_stability = -0.03
+"""
+ai = 10
+name_en = "Found the New Party"
+desc_en = "In July 2026 Ozel and ninety MPs left the CHP and founded the New Party. Here the ministers walk out of the old building, and the voters follow them."
+name_tr = "Yeni Parti'yi Kur"
+desc_tr = "Temmuz 2026'da Özel ve doksan milletvekili CHP'den ayrılıp Yeni Parti'yi kurdu. Burada bakanlar eski binadan çıkıp gidiyor, seçmenler de onların peşinden geliyor."
+
+[[focus]]
+id = "CHP_will_of_the_nation"
+x = 51
+y = 23
+cost = "medium"
+prerequisites = [["CHP_cassation_victory", "CHP_found_new_party"]]
+icon = "BRA_democratic_brazil_republic"
+filters = ["FOCUS_FILTER_POLITICAL", "FOCUS_FILTER_STABILITY"]
+reward = """
+add_ideas = CHP_will_of_nation_idea
+set_temp_variable = { party_index = 3 } set_temp_variable = { party_popularity_increase = 0.02 } set_temp_variable = { temp_outlook_increase = 0.02 } change_relative_party_popularity = yes
+"""
+ai = 10
+name_en = "The Will of the Nation"
+desc_en = "The crisis is over. A government that survived its own courts promises that no ruling will ever again overturn a ballot."
+name_tr = "Milletin İradesi"
+desc_tr = "Kriz bitti. Kendi mahkemelerinden sağ çıkan bir hükümet, bir daha hiçbir kararın sandığı ezmeyeceğine söz veriyor."
+
+[[focus]]
+id = "CHP_joint_memorandum"
+x = 68
+y = 8
+cost = "small"
+icon = "parliament_box"
+filters = ["FOCUS_FILTER_POLITICAL"]
+available = """
+has_global_flag = CHP_ELECTED_ITS_NEW_PRESIDENT
+date > 2022.2.28
+"""
+reward = """
+add_political_power = 75
+"""
+ai = 10
+name_en = "The Joint Memorandum"
+desc_en = "On 28 February 2022 six opposition parties signed a common text on a strengthened parliamentary system. The CHP government now puts it into law."
+name_tr = "Ortak Mutabakat Metni"
+desc_tr = "28 Şubat 2022'de altı muhalefet partisi güçlendirilmiş parlamenter sistem üzerine ortak bir metin imzaladı. CHP hükümeti şimdi bunu yasaya dönüştürüyor."
+
+[[focus]]
+id = "CHP_neutral_president"
+x = 66
+y = 9
+cost = "small"
+prerequisites = [["CHP_joint_memorandum"]]
+icon = "turkish_republic"
+filters = ["FOCUS_FILTER_POLITICAL", "FOCUS_FILTER_STABILITY"]
+reward = """
+add_stability = 0.03
+"""
+ai = 10
+name_en = "A Neutral President"
+desc_en = "The president is elected for a single seven-year term, must leave his party and can no longer veto the budget."
+name_tr = "Tarafsız Cumhurbaşkanı"
+desc_tr = "Cumhurbaşkanı tek bir yedi yıllık dönem için seçiliyor, partisinden ayrılmak zorunda ve artık bütçeyi veto edemiyor."
+
+[[focus]]
+id = "CHP_restore_prime_minister"
+x = 70
+y = 9
+cost = "small"
+prerequisites = [["CHP_joint_memorandum"]]
+icon = "adopt_the_peoples_constitution"
+filters = ["FOCUS_FILTER_POLITICAL"]
+reward = """
+add_political_power = 75
+"""
+ai = 10
+name_en = "Restore the Prime Ministry"
+desc_en = "The office abolished in 2018 returns. The government answers to parliament again and can be brought down by it."
+name_tr = "Başbakanlığı Geri Getir"
+desc_tr = "2018'de kaldırılan makam geri dönüyor. Hükümet yeniden meclise hesap veriyor ve meclis tarafından düşürülebiliyor."
+
+[[focus]]
+id = "CHP_free_political_prisoners"
+x = 66
+y = 10
+cost = "small"
+prerequisites = [["CHP_neutral_president", "CHP_restore_prime_minister"]]
+icon = "social_democracy"
+filters = ["FOCUS_FILTER_POLITICAL", "FOCUS_FILTER_STABILITY"]
+reward = """
+add_stability = -0.02
+add_political_power = 50
+set_temp_variable = { modify_europeanism = 0.03 }
+europeanism_change = yes
+"""
+ai = 10
+name_en = "Obey the European Court"
+desc_en = "Every judgment of the European Court of Human Rights is carried out. Long-jailed politicians and activists walk out of prison."
+name_tr = "AİHM Kararlarına Uy"
+desc_tr = "Avrupa İnsan Hakları Mahkemesi'nin her kararı uygulanıyor. Yıllardır içeride tutulan siyasetçiler ve aktivistler cezaevinden çıkıyor."
+
+[[focus]]
+id = "CHP_judicial_council_reform"
+x = 70
+y = 10
+cost = "small"
+prerequisites = [["CHP_neutral_president", "CHP_restore_prime_minister"]]
+icon = "eac_justice"
+filters = ["FOCUS_FILTER_POLITICAL", "FOCUS_FILTER_STABILITY"]
+reward = """
+decrease_corruption = yes
+add_stability = 0.02
+"""
+ai = 10
+name_en = "Reform the Judicial Council"
+desc_en = "The Council of Judges and Prosecutors is split in two and its members are elected by the judges themselves, not appointed by the president."
+name_tr = "HSK Reformu"
+desc_tr = "Hâkimler ve Savcılar Kurulu ikiye ayrılıyor; üyelerini cumhurbaşkanı atamıyor, hâkimlerin kendisi seçiyor."
+
+[[focus]]
+id = "CHP_rejoin_istanbul_convention"
+x = 66
+y = 11
+cost = "3.00"
+prerequisites = [["CHP_free_political_prisoners"]]
+icon = "social_democracy_2"
+filters = ["FOCUS_FILTER_POLITICAL", "FOCUS_FILTER_STABILITY"]
+reward = """
+add_stability = 0.03
+set_temp_variable = { modify_europeanism = 0.02 }
+europeanism_change = yes
+"""
+ai = 10
+name_en = "Back to the Istanbul Convention"
+desc_en = "Turkey was the first country to ratify the convention on violence against women and left it in 2021. It returns, and the law is enforced."
+name_tr = "İstanbul Sözleşmesi'ne Dönüş"
+desc_tr = "Türkiye kadına yönelik şiddet sözleşmesini onaylayan ilk ülkeydi ve 2021'de ondan çekildi. Türkiye geri dönüyor, yasa uygulanıyor."
+
+[[focus]]
+id = "CHP_leave_the_palace"
+x = 70
+y = 11
+cost = "3.00"
+prerequisites = [["CHP_judicial_council_reform"]]
+icon = "stability"
+filters = ["FOCUS_FILTER_TURKISH_ECONOMY"]
+reward = """
+subtract_from_variable = { treasury = -10.0 }
+custom_effect_tooltip = 10_billion_revenue_tt
+add_political_power = 25
+"""
+ai = 10
+name_en = "Leave the Palace"
+desc_en = "The thousand-room presidential complex in Bestepe is handed over to a university. The president moves back to the old Cankaya mansion."
+name_tr = "Saraydan Çık"
+desc_tr = "Beştepe'deki bin odalı külliye bir üniversiteye devrediliyor. Cumhurbaşkanı eski Çankaya Köşkü'ne geri taşınıyor."
+
+[[focus]]
+id = "CHP_visa_free_europe"
+x = 66
+y = 12
+cost = "small"
+prerequisites = [["CHP_rejoin_istanbul_convention"]]
+icon = "align_to_europe"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
+reward = """
+set_temp_variable = { modify_europeanism = 0.04 }
+europeanism_change = yes
+if = {
+	limit = { country_exists = GER }
+	GER = { add_opinion_modifier = { target = ROOT modifier = TUR_eu_agreement } }
+}
+if = {
+	limit = { country_exists = FRA }
+	FRA = { add_opinion_modifier = { target = ROOT modifier = TUR_eu_agreement } }
+}
+"""
+ai = 10
+name_en = "Visa-Free Europe"
+desc_en = "The Customs Union is updated and the last conditions of visa liberalisation are met. Turks can travel to Europe without a visa."
+name_tr = "Vizesiz Avrupa"
+desc_tr = "Gümrük Birliği güncelleniyor, vize serbestisinin son şartları yerine getiriliyor. Türk vatandaşları Avrupa'ya vizesiz gidebiliyor."
+
+[[focus]]
+id = "CHP_honest_statistics"
+x = 70
+y = 12
+cost = "3.00"
+prerequisites = [["CHP_leave_the_palace"]]
+icon = "TR_bank"
+filters = ["FOCUS_FILTER_TURKISH_ECONOMY"]
+reward = """
+add_stability = 0.02
+increase_economic_growth = yes
+"""
+ai = 10
+name_en = "Honest Statistics"
+desc_en = "The Turkish Statistical Institute is made independent and its inflation figures are checked by outside experts. Markets believe the numbers again."
+name_tr = "Dürüst İstatistik"
+desc_tr = "TÜİK bağımsız hâle getiriliyor ve enflasyon rakamlarını dışarıdan uzmanlar denetliyor. Piyasalar rakamlara yeniden inanıyor."
+
+[[focus]]
+id = "CHP_strengthened_parliament"
+x = 68
+y = 13
+cost = "medium"
+prerequisites = [["CHP_visa_free_europe"], ["CHP_honest_statistics"]]
+icon = "Focus_Parliament_Constitution"
+filters = ["FOCUS_FILTER_POLITICAL", "FOCUS_FILTER_STABILITY"]
+reward = """
+add_ideas = CHP_strong_parliament_idea
+set_temp_variable = { party_index = 3 } set_temp_variable = { party_popularity_increase = 0.02 } set_temp_variable = { temp_outlook_increase = 0.02 } change_relative_party_popularity = yes
+"""
+ai = 10
+name_en = "The Strengthened Parliamentary System"
+desc_en = "A new constitution puts parliament back at the centre of the Republic. The one-man system of 2017 is over."
+name_tr = "Güçlendirilmiş Parlamenter Sistem"
+desc_tr = "Yeni bir anayasa meclisi yeniden Cumhuriyet'in merkezine koyuyor. 2017'nin tek adam sistemi sona eriyor."

@@ -46,8 +46,8 @@ def hero():
     for y, line in ((558, 'The most detailed Turkey of Millennium Dawn,'), (614, 'for MD 2.0.3 and Hearts of Iron IV 1.19')):
         d.text((110, y), line, font=font(42, False), fill=GREY)
     x = 112
-    for big, small, step in (('4,700+', 'FOCUSES', 300), ('19', 'POLITICAL PATHS', 270), ('1,200+', 'EVENTS', 270),
-                             ('1,300+', 'NATIONAL SPIRITS', 330)):
+    for big, small, step in (('5,100+', 'FOCUSES', 300), ('19', 'POLITICAL PATHS', 270), ('1,250+', 'EVENTS', 270),
+                             ('1,400+', 'NATIONAL SPIRITS', 330)):
         d.text((x, 758), big, font=font(76), fill=GOLD)
         d.text((x, 848), small, font=font(26), fill=WHITE)
         x += step
@@ -59,12 +59,12 @@ def update():
     img = mosaic(11)
     d = ImageDraw.Draw(img)
     d.rectangle((110, 90, 119, 240), fill=RED)
-    d.text((144, 88), 'UPDATE 2.0.3-TUR.10  ·  THE TURKISH LANGUAGE UPDATE', font=font(32), fill=GOLD)
+    d.text((144, 88), 'UPDATE 2.0.3-TUR.20  ·  THE GREAT EXPANSION', font=font(32), fill=GOLD)
     d.text((140, 128), "What's New", font=font(88), fill=WHITE)
-    rows = ('Millennium Dawn in Turkish: 42,000 more lines', '559 new focus icons, sharp at game size', 'Turkic Union annexation crash fixed',
-            'The PKK insurgency can now be ended', 'Every DSİ dam builds and shows its benefit',
-            'Turkish insignia for fleets and task forces', 'Diplomatic tours now reward Turkey', 'Rebalanced PP, manpower and spirits',
-            'Stronger start for four weaker paths', '221 missing names and texts restored')
+    rows = ('317 new focuses: our biggest update', 'Atatürk: Six Arrows, army, 2 super events', 'AKP: megaprojects and defence industry',
+            'AKP history check: 24 focuses fixed', 'CHP: four leaders and the 2026 crisis',
+            'MHP +55: Nine Lights, the Turkic world', 'Saadet +30  ·  TKP +30  ·  Junta +20',
+            'Anarchist left: a Free Anatolia', 'The PKK can be ended for good', 'Short focuses: many take only 21 days')
     for i, text in enumerate(rows):
         x, y = (110 if i < 5 else 1000), 340 + (i % 5) * 110
         d.rounded_rectangle((x, y, x + 820, y + 88), radius=8, fill=PANEL, outline=EDGE, width=2)
@@ -81,6 +81,25 @@ def refresh_footers():
         img.save(OUT + name, quality=92)
 
 
+def thumbnail():
+    """Rewrite the stats line of the square Steam thumbnail."""
+    img = Image.open('thumbnail.png').convert('RGB')
+    px = img.load()
+    top, bottom = 252, 286
+    for x in range(60, 440):
+        a, b = px[x, top], px[x, bottom]
+        for y in range(top + 1, bottom):
+            t = (y - top) / (bottom - top)
+            px[x, y] = tuple(round(a[i] + (b[i] - a[i]) * t) for i in range(3))
+    d = ImageDraw.Draw(img)
+    text = '5,100+ FOCUSES  ·  19 PATHS  ·  TÜRKÇE'
+    f = font(21)
+    w = d.textlength(text, font=f)
+    d.text(((500 - w) / 2, 257), text, font=f, fill=GOLD)
+    img.save('thumbnail.png')
+
+
 hero()
 update()
 refresh_footers()
+thumbnail()
