@@ -1,38 +1,57 @@
 # Ataturk path power lock.
 # While ATA_FOCUS_LOCATION is set, the Ataturk tree and the ruling party must agree. The party that rules when the path
-# opens keeps power, with elections suspended, until ATA_declare_elections gives the country to Ataturk's CHP. The CHP
-# then stays. ATA_locked_party is the party index (0-23, the order of party_pop_array) that must be in power.
+# opens keeps power until ATA_declare_elections gives the country to Ataturk's CHP. The CHP then stays.
+# Elections stay ON: Millennium Dawn's monthly NATO check (MD_on_actions.txt, event NATO.17) expels every non-fascist
+# member with has_elections = no, which threw Ataturk's Turkey out of NATO. Instead the locked party gets a strong
+# boost when an election is called (ATA_election_edge, from on_new_term_election), and the lock below undoes any loss. ATA_locked_party is the party index (0-23, the order of party_pop_array) that must be in power.
 # ATA_power_lock_check runs every month from on_monthly_TUR and repairs anything that slipped through: a random
 # election, a coup, a party change from another tree's decision or one of Millennium Dawn's own events.
 
-# Called when the path opens: remember who rules and close the elections without changing the party.
+# Called when the path opens: remember who rules and keep the elections open without changing the party.
 ATA_start_power_lock = {
 	set_variable = { ATA_locked_party = ruling_party }
-	ATA_freeze_elections = yes
+	ATA_allow_elections = yes
 }
 
-# Elections off, ruling party untouched. set_politics needs the ruling ideology group, so it is named from the government.
-ATA_freeze_elections = {
+# Elections on, ruling party untouched. set_politics needs the ruling ideology group, so it is named from the government.
+ATA_allow_elections = {
 	hidden_effect = {
 		if = {
 			limit = { has_government = democratic }
-			set_politics = { ruling_party = democratic elections_allowed = no }
+			set_politics = { ruling_party = democratic elections_allowed = yes }
 		}
 		else_if = {
 			limit = { has_government = neutrality }
-			set_politics = { ruling_party = neutrality elections_allowed = no }
+			set_politics = { ruling_party = neutrality elections_allowed = yes }
 		}
 		else_if = {
 			limit = { has_government = nationalist }
-			set_politics = { ruling_party = nationalist elections_allowed = no }
+			set_politics = { ruling_party = nationalist elections_allowed = yes }
 		}
 		else_if = {
 			limit = { has_government = communism }
-			set_politics = { ruling_party = communism elections_allowed = no }
+			set_politics = { ruling_party = communism elections_allowed = yes }
 		}
 		else_if = {
 			limit = { has_government = fascism }
-			set_politics = { ruling_party = fascism elections_allowed = no }
+			set_politics = { ruling_party = fascism elections_allowed = yes }
+		}
+	}
+}
+
+# An election has been called (on_new_term_election): the locked party campaigns with the state behind it.
+# Millennium Dawn counts the votes 14 days later (MD4_election.0), so the boost is in place before the count.
+ATA_election_edge = {
+	if = {
+		limit = {
+			has_country_flag = ATA_FOCUS_LOCATION
+			has_variable = ATA_locked_party
+		}
+		hidden_effect = {
+			set_temp_variable = { party_index = ATA_locked_party }
+			set_temp_variable = { party_popularity_increase = 0.25 }
+			set_temp_variable = { temp_outlook_increase = 0.10 }
+			change_relative_party_popularity = yes
 		}
 	}
 }
@@ -51,11 +70,11 @@ ATA_create_ataturk = {
 	}
 }
 
-# Puts the locked party back in power and closes the elections.
+# Puts the locked party back in power. Elections stay open (see the NATO note at the top).
 ATA_restore_power = {
 	hidden_effect = {
 		set_temp_variable = { rul_party_temp = ATA_locked_party }
-		set_temp_variable = { disable_elections = 1 }
+		set_temp_variable = { disable_elections = 0 }
 		change_ruling_party_effect = yes
 	}
 	# change_ruling_party_effect picks a new leader, so Ataturk comes back after he has taken the presidency.
@@ -90,9 +109,10 @@ ATA_power_lock_check = {
 				set_variable = { ATA_locked_party = ruling_party }
 			}
 		}
+		# Saves from before 2.0.3-TUR.21 had the elections closed, which made Millennium Dawn expel Turkey from NATO.
 		if = {
-			limit = { has_elections = yes }
-			ATA_freeze_elections = yes
+			limit = { has_elections = no }
+			ATA_allow_elections = yes
 		}
 		if = {
 			limit = { NOT = { check_variable = { ruling_party = ATA_locked_party } } }

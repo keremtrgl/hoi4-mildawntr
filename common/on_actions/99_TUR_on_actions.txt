@@ -176,6 +176,16 @@ on_actions = {
 		}
 	}
 
+	# Ataturk path: the locked party gets the state's backing when an election is called (TUR_ata_power_lock.txt).
+	on_new_term_election = {
+		effect = {
+			if = {
+				limit = { original_tag = TUR }
+				ATA_election_edge = yes
+			}
+		}
+	}
+
 	on_monthly_TUR = {
 		#Forced events
 		effect = {
