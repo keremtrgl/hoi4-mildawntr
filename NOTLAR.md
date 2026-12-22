@@ -214,7 +214,7 @@ Ayrıntılı değişiklik notları Steam'deki **Change Notes** sekmesinde (açı
   - ANAP Tarafsız blokta kalıyor (6 Aralık, kullanıcı kararı). Taşımak LDP ile yuva değişimi ister: ~70 parti numarası,
     35 iktidar tetikleyicisi, liderler, popülerlikler ve anarşi yolu; oyunda denenmeden riskli.
 
-- **Yayınlanmadı (TUR.20 sonrası)**: ekonomi danışmanı. `TUR_economy_advisor.1`, aylık kontrolle (`TUR_economy_advisor_monthly`)
+- **TUR.21**: ekonomi danışmanı. `TUR_economy_advisor.1`, aylık kontrolle (`TUR_economy_advisor_monthly`)
   borç GSYH'nin %75'ini, faiz %15'i ya da haftalık faiz gelirin yarısını geçince yalnızca oyuncuya gelir; o an açık olan
   çıkış yollarını listeler (satırlar `common/scripted_localisation/TUR_economy_advisor.txt`). En çok üç yılda bir, kapatılabilir.
   Denemek için konsol: `event TUR_economy_advisor.1`. Metinde tek başına `$` kullanma, `$anahtar$` ile karışır.
