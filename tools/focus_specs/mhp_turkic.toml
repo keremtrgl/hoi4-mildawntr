@@ -1,7 +1,8 @@
 # TUR.20 MHP: the Turkic world below the Nine Lights (rows 19-23, x 12-29). Kin causes on the left (Kirkuk, Crimea,
 # East Turkestan, Western Thrace, Ahiska, Gagauzia), the Middle Corridor economy in the middle, Cyprus and the common
 # alphabet on the right; they meet in the Organization of Turkic States summit. Root hangs off AU_turkic_council.
-tree_file = "common/national_focus/MD_TUR_MHP.txt"
+tree_file = "common/national_focus/00_TUR_MHP_shared.txt"
+shared = true  # shown in the coup tree (MD_TUR_MHPs) and in the elected MHP tree (MD_TUR_MHF)
 marker = "TUR.20 MHP Turkic world"
 
 [[focus]]
@@ -11,7 +12,14 @@ y = 19
 cost = "small"
 icon = "align_to_azerbaijan"
 filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
-available = "has_completed_focus = AU_turkic_council"
+available = """
+if = {
+limit = { has_focus_tree = MD_TUR_MHF }
+has_completed_focus = MHF_doctrine
+}
+else = { has_completed_focus = AU_turkic_council }
+"""
+offsets = [{ x = -10, y = -12, trigger = "has_country_flag = MHP_FOCUS_LOCATION" }]
 reward = """
 add_political_power = 50
 if = {

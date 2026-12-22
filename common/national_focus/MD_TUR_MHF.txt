@@ -22,7 +22,7 @@ focus_tree = {
 					popularity = 0.01
 				}
 			hidden_effect = {
-				add_to_variable = { party_pop_array^23 = 0.01 }
+				add_to_variable = { party_pop_array^20 = 0.01 }
 				recalculate_party = yes
 			}	
 		}
@@ -63,13 +63,13 @@ swap_ideas = {
 		completion_reward = {
 			add_political_power = -25
 			add_stability = -0.01
-			custom_effect_tooltip = MHP_supporting_action_2
+			custom_effect_tooltip = MHP_supporting_action_3
 				add_popularity = {
 					ideology = nationalist
 					popularity = 0.03
 				}
 			hidden_effect = {
-				add_to_variable = { party_pop_array^23 = 0.03 }
+				add_to_variable = { party_pop_array^20 = 0.03 }
 				recalculate_party = yes
 			}	
 		}
@@ -7637,13 +7637,13 @@ swap_ideas = {
 		
 	completion_reward = { 
 	            add_stability = 0.07
-			custom_effect_tooltip = MHP_supporting_action_2
+			custom_effect_tooltip = MHP_supporting_action_3
 				add_popularity = {
 					ideology = nationalist
 					popularity = 0.03
 				}
 			hidden_effect = {
-				add_to_variable = { party_pop_array^23 = 0.03 }
+				add_to_variable = { party_pop_array^20 = 0.03 }
 				recalculate_party = yes
 			}				
 } ai_will_do = { base = 10 } }
@@ -7801,13 +7801,13 @@ swap_ideas = {
 					western_conservatism
 				}
 			}
-			custom_effect_tooltip = MHP_supporting_action_2
+			custom_effect_tooltip = MHP_supporting_action_3
 				add_popularity = {
 					ideology = nationalist
 					popularity = 0.02
 				}
 			hidden_effect = {
-				add_to_variable = { party_pop_array^23 = 0.03 }
+				add_to_variable = { party_pop_array^20 = 0.03 }
 				recalculate_party = yes
 			}				
 } ai_will_do = { base = 10 } }
@@ -7872,13 +7872,13 @@ swap_ideas = {
 					nationalist_Nat_Populism
 				}
 			}
-			custom_effect_tooltip = MHP_supporting_action_2
+			custom_effect_tooltip = MHP_supporting_action_3
 				add_popularity = {
 					ideology = nationalist
 					popularity = 0.03
 				}
 			hidden_effect = {
-				add_to_variable = { party_pop_array^23 = 0.03 }
+				add_to_variable = { party_pop_array^20 = 0.03 }
 				recalculate_party = yes
 			}				
 } ai_will_do = { base = 10 } }
@@ -7955,13 +7955,13 @@ swap_ideas = {
 				}
 			}
 			
-			custom_effect_tooltip = MHP_supporting_action_2
+			custom_effect_tooltip = MHP_supporting_action_3
 				add_popularity = {
 					ideology = nationalist
 					popularity = 0.05
 				}
 			hidden_effect = {
-				add_to_variable = { party_pop_array^23 = 0.03 }
+				add_to_variable = { party_pop_array^20 = 0.03 }
 				recalculate_party = yes
 			}				
 } ai_will_do = { base = 10 } }
@@ -8407,6 +8407,12 @@ shared_focus = TUR_greek_issues
 ###	Start of Turkic Focus Tree ###	x = 75 y = 55
 ##############################
 
+# The Nine Lights, Turkic world and politics branches (00_TUR_MHP_shared.txt), shown in both MHP trees.
+shared_focus = AU_nine_lights
+shared_focus = AU_one_nation_two_states
+shared_focus = AU_57th_government
+shared_focus = AU_special_operations
+shared_focus = AU_manzikert_ahlat
 shared_focus = TR_policies
 
 ############################

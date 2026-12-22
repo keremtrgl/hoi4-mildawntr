@@ -1,7 +1,8 @@
 # TUR.20 MHP: the Nine Lights doctrine below the MHP tree (rows 13-17, x 12-29). Turkes's 1965 doctrine is the
 # party's official creed; each light gives its own reward, two of them a small spirit, and the final folds those
 # into one Nine Lights spirit. Root hangs off AU_political_outreach through `available`.
-tree_file = "common/national_focus/MD_TUR_MHP.txt"
+tree_file = "common/national_focus/00_TUR_MHP_shared.txt"
+shared = true  # shown in the coup tree (MD_TUR_MHPs) and in the elected MHP tree (MD_TUR_MHF)
 marker = "TUR.20 MHP Nine Lights"
 
 [[focus]]
@@ -11,7 +12,14 @@ y = 13
 cost = "small"
 icon = "mhp"
 filters = ["FOCUS_FILTER_POLITICAL"]
-available = "has_completed_focus = AU_political_outreach"
+available = """
+if = {
+limit = { has_focus_tree = MD_TUR_MHF }
+has_completed_focus = MHF_doctrine
+}
+else = { has_completed_focus = AU_political_outreach }
+"""
+offsets = [{ x = -10, y = -13, trigger = "has_country_flag = MHP_FOCUS_LOCATION" }]
 reward = """
 add_political_power = 50
 set_temp_variable = { party_index = 20 }

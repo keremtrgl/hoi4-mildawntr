@@ -1,7 +1,8 @@
 # TUR.20 MHP: politics, security and culture right of the MHP tree (x 33-58, rows 8-12), in the empty space below
 # the shared branches. Ocalan choice: death penalty or a Terror-Free Turkey (feeds the PKK system). Roots hang off
 # AU_political_outreach through `available`.
-tree_file = "common/national_focus/MD_TUR_MHP.txt"
+tree_file = "common/national_focus/00_TUR_MHP_shared.txt"
+shared = true  # shown in the coup tree (MD_TUR_MHPs) and in the elected MHP tree (MD_TUR_MHF)
 marker = "TUR.20 MHP politics"
 
 [[focus]]
@@ -11,7 +12,14 @@ y = 8
 cost = "small"
 icon = "mhp"
 filters = ["FOCUS_FILTER_POLITICAL"]
-available = "has_completed_focus = AU_political_outreach"
+available = """
+if = {
+limit = { has_focus_tree = MD_TUR_MHF }
+has_completed_focus = MHF_doctrine
+}
+else = { has_completed_focus = AU_political_outreach }
+"""
+offsets = [{ x = -32, y = 6, trigger = "has_country_flag = MHP_FOCUS_LOCATION" }]
 reward = """
 add_political_power = 75
 """
@@ -312,7 +320,14 @@ y = 8
 cost = "medium"
 icon = "Generic_Soldier_Aiming"
 filters = ["FOCUS_FILTER_ARMY_XP"]
-available = "has_completed_focus = AU_political_outreach"
+available = """
+if = {
+limit = { has_focus_tree = MD_TUR_MHF }
+has_completed_focus = MHF_doctrine
+}
+else = { has_completed_focus = AU_political_outreach }
+"""
+offsets = [{ x = -33, y = 6, trigger = "has_country_flag = MHP_FOCUS_LOCATION" }]
 reward = """
 army_experience = 25
 """
@@ -411,7 +426,14 @@ y = 8
 cost = "medium"
 icon = "Generic_Morale_Bonus_Focus"
 filters = ["FOCUS_FILTER_STABILITY"]
-available = "has_completed_focus = AU_political_outreach"
+available = """
+if = {
+limit = { has_focus_tree = MD_TUR_MHF }
+has_completed_focus = MHF_doctrine
+}
+else = { has_completed_focus = AU_political_outreach }
+"""
+offsets = [{ x = -44, y = 12, trigger = "has_country_flag = MHP_FOCUS_LOCATION" }]
 reward = """
 add_war_support = 0.03
 add_stability = 0.02

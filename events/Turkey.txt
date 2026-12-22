@@ -1454,7 +1454,7 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		ai_chance = { factor = 1}
 
 	add_political_power = 75
-    custom_effect_tooltip = TUR_AKP_small_start1
+    custom_effect_tooltip = TUR_AKP_rise_3
 			hidden_effect = {
 				add_to_variable = { party_pop_array^12 = 0.03 }
 				recalculate_party = yes
@@ -5119,7 +5119,7 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 
 	add_stability = -0.02
 	add_political_power = -75
-    custom_effect_tooltip = TUR_CHP_increase
+    custom_effect_tooltip = TUR_CHP_increase_big
 		hidden_effect = { sound_effect = "speechev_ekrem_imamoglu_victory" }
 		custom_effect_tooltip = TR_speechev_ekrem_imamoglu_victory
 			hidden_effect = {
@@ -7770,7 +7770,7 @@ country_event = {
 		ai_chance = { factor = 1}
 
     add_political_power = 25
-    custom_effect_tooltip = TUR_AKP_small_start1
+    custom_effect_tooltip = TUR_AKP_rise_3
 			hidden_effect = {
 				add_to_variable = { party_pop_array^12 = 0.03 }
 				recalculate_party = yes
@@ -7805,7 +7805,7 @@ country_event = {
 		name = Turkey.246.a
 		ai_chance = { factor = 0}
 
-    custom_effect_tooltip = TUR_AKP_start_big
+    custom_effect_tooltip = TUR_AKP_rise_10
 			hidden_effect = { sound_effect = "speechev_rise_of_akp"}
 			custom_effect_tooltip = TR_speechev_rise_of_akp
 			hidden_effect = {
@@ -7857,7 +7857,7 @@ country_event = {
 		ai_chance = { factor = 1}
 
 	add_stability = -0.02
-    custom_effect_tooltip = TUR_AKP_small_start1
+    custom_effect_tooltip = TUR_AKP_rise_3
 			hidden_effect = {
 				add_to_variable = { party_pop_array^12 = 0.03 }
 				recalculate_party = yes
@@ -7904,7 +7904,7 @@ country_event = {
 				recalculate_party = yes
 			}
 			hidden_effect = {
-				add_to_variable = { party_pop_array^3 = -0.01 }
+				add_to_variable = { party_pop_array^12 = -0.02 }
 				recalculate_party = yes
 			}
 		}
@@ -8524,7 +8524,7 @@ country_event = {
 				add_to_variable = { party_pop_array^13 = 0.05 }
 				recalculate_party = yes
 			}
-			custom_effect_tooltip = TUR_GENCPARTI
+			custom_effect_tooltip = TUR_GENCPARTI_rise_5
 	}	
   }
 
@@ -11994,7 +11994,7 @@ country_event = {
 				add_to_variable = { party_pop_array^13 = 0.4 }
 				recalculate_party = yes
 			}
-			custom_effect_tooltip = TUR_GENCPARTI_rose_big
+			custom_effect_tooltip = TUR_GENCPARTI_rise_40
 	}	
 	option = {
 		name = Turkey.364.b
@@ -14073,7 +14073,7 @@ country_event = {
 				add_to_variable = { party_pop_array^14 = 0.2 }
 				recalculate_party = yes
 			}
-			custom_effect_tooltip = TUR_hepar_pop
+			custom_effect_tooltip = TUR_hepar_pop_20
   }  }
 
  
@@ -17111,7 +17111,7 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		name = Turkey.481.a
 		ai_chance = { factor = 1}
 
-    custom_effect_tooltip = TUR_AKP_small_start1
+    custom_effect_tooltip = TUR_AKP_rise_3
 			hidden_effect = {
 				add_to_variable = { party_pop_array^12 = 0.03 }
 				recalculate_party = yes
@@ -18825,7 +18825,7 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 				recalculate_party = yes
 			}
 			hidden_effect = {
-				add_to_variable = { party_pop_array^2 = 0.01 }
+				add_to_variable = { party_pop_array^1 = 0.01 }
 				recalculate_party = yes
 			}
   }  }
@@ -19788,7 +19788,7 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 				recalculate_party = yes
 			}
 			hidden_effect = {
-				add_to_variable = { party_pop_array^9 = 0.01 }
+				add_to_variable = { party_pop_array^7 = 0.01 }
 				recalculate_party = yes
 			}
 			hidden_effect = {
@@ -20325,7 +20325,7 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 	set_variable = { var = TUR_par_fp value = 10 }
 	set_variable = { var = TUR_par_anap value = 0 }
 
-    custom_effect_tooltip = TUR_AKP_small_start1
+    custom_effect_tooltip = TUR_AKP_rise_3
 			hidden_effect = {
 				add_to_variable = { party_pop_array^12 = 0.03 }
 				recalculate_party = yes
@@ -22935,7 +22935,7 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 
     add_political_power = 50
 	add_stability = 0.02
-    custom_effect_tooltip = TUR_AKP_small_start1
+    custom_effect_tooltip = TUR_AKP_rise_3
 			hidden_effect = {
 				add_to_variable = { party_pop_array^12 = 0.03 }
 				recalculate_party = yes
@@ -23148,7 +23148,7 @@ country_event = {
 
 	add_stability = 0.05
 	add_political_power = 100
-    custom_effect_tooltip = TUR_AKP_small_start1
+    custom_effect_tooltip = TUR_AKP_rise_3
 			hidden_effect = {
 				add_to_variable = { party_pop_array^12 = 0.03 }
 				recalculate_party = yes
@@ -23875,7 +23875,7 @@ add_political_power = 100
 					popularity = -0.02
 				}
 			hidden_effect = {
-				add_to_variable = { party_pop_array^23 = -0.03 }
+				add_to_variable = { party_pop_array^20 = -0.03 }
 				recalculate_party = yes
 			}	
 			custom_effect_tooltip = MHP_lose_support_1
@@ -24535,10 +24535,10 @@ add_political_power = 150
 					popularity = -0.05
 				}
 			hidden_effect = {
-				add_to_variable = { party_pop_array^23 = -0.05 }
+				add_to_variable = { party_pop_array^20 = -0.05 }
 				recalculate_party = yes
 			}	
-			custom_effect_tooltip = MHP_lose_support_1
+			custom_effect_tooltip = MHP_lose_support_5
 } }
 
 ##Event: Arrest Of Fatih Altaylı

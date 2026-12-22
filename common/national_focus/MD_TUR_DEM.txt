@@ -3666,7 +3666,7 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
         search_filters = {FOCUS_FILTER_INTERNAL_FACTION}	
 		
 	completion_reward = {
-    custom_effect_tooltip = TUR_AKP_small_start1
+    custom_effect_tooltip = TUR_AKP_rise_3
 			hidden_effect = {
 				add_to_variable = { party_pop_array^12 = 0.03 }
 				recalculate_party = yes
@@ -3873,7 +3873,7 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		search_filters = {FOCUS_FILTER_TURKISH_ECONOMY}
 		
 	completion_reward = {
-    custom_effect_tooltip = TUR_AKP_small_start1
+    custom_effect_tooltip = TUR_AKP_rise_3
 			hidden_effect = {
 				add_to_variable = { party_pop_array^12 = 0.03 }
 				recalculate_party = yes
@@ -4530,6 +4530,8 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 	country_event = Turkey.295
 			hidden_effect = {
 				add_to_variable = { party_pop_array^12 = -0.08 }
+				add_to_variable = { party_pop_array^22 = 0.05 }
+				add_to_variable = { party_pop_array^3 = 0.03 }
 				recalculate_party = yes
 			}
 			custom_effect_tooltip = TUR_ARMED_FORCES
@@ -4736,7 +4738,7 @@ TUR_2001_crisis_to_reformss = yes
 				add_to_variable = { party_pop_array^12 = 0.03 }
 				recalculate_party = yes
 			}
-			custom_effect_tooltip = TUR_AKP_small_start1	
+			custom_effect_tooltip = TUR_AKP_rise_3	
 			add_political_power = 75
              }				
 		ai_will_do = { base = 8 }
@@ -6231,7 +6233,7 @@ remove_ideas = covid_19_normalised
 				add_to_variable = { party_pop_array^12 = 0.03 }
 				recalculate_party = yes
 			}
-			custom_effect_tooltip = TUR_AKP_small_start1
+			custom_effect_tooltip = TUR_AKP_rise_3
 			add_stability = -0.07
              }				
 		ai_will_do = { base = 10 }
@@ -6252,6 +6254,7 @@ remove_ideas = covid_19_normalised
 		completion_reward = {
 			hidden_effect = {
 				add_to_variable = { party_pop_array^12 = -0.05 }
+				add_to_variable = { party_pop_array^3 = 0.03 }
 				recalculate_party = yes
 			}
 			custom_effect_tooltip = TUR_AKP_fall
@@ -6285,7 +6288,7 @@ remove_ideas = covid_19_normalised
 				add_to_variable = { party_pop_array^12 = 0.03 }
 				recalculate_party = yes
 			}
-			custom_effect_tooltip = TUR_AKP_small_start1	
+			custom_effect_tooltip = TUR_AKP_rise_3	
 				set_temp_variable = { temp_opinion = 10 }	
             change_the_ulema_opinion = yes
 			add_stability = 0.02

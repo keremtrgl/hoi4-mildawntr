@@ -100,6 +100,21 @@ class GenFocusTests(unittest.TestCase):
         with self.assertRaisesRegex(gen_focus.SpecError, 'already used'):
             self.run_gen(SPEC.replace('id = "TEST_child"', 'id = "TEST_root"').replace('[["TEST_root"]]', '[]'))
 
+    def test_shared_branch_is_written_at_file_level_relative_to_its_root(self):
+        shared = self.root / 'common/national_focus/00_shared.txt'
+        shared.write_text('# shared\n', encoding='utf-8')
+        root = SPEC.replace('prerequisites = [["TEST_root"]]',
+                            'offsets = [{ x = -1, y = 5, trigger = "has_country_flag = TEST_FLAG" }]')
+        child = SPEC[SPEC.index('[[focus]]'):].replace('TEST_child', 'TEST_leaf').replace('TEST_root', 'TEST_child')
+        text = (root + child.replace('x = 2', 'x = 5').replace('y = 1', 'y = 4')).replace('MD_TEST.txt"', '00_shared.txt"\nshared = true')
+        self.run_gen(text)
+        self.run_gen(text)
+        out = shared.read_text(encoding='utf-8')
+        self.assertEqual(out.count('shared_focus = {\n'), 2)
+        self.assertIn('\tx = 2\n\ty = 1\n\toffset = {\n\t\tx = -1\n\t\ty = 5\n\t\ttrigger = { has_country_flag = TEST_FLAG }', out)
+        self.assertIn('\trelative_position_id = TEST_child\n\tx = 3\n\ty = 3\n', out)
+        self.assertEqual(out.count('{'), out.count('}'))
+
 
 if __name__ == '__main__':
     unittest.main()

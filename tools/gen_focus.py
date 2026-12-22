@@ -29,6 +29,14 @@ Spec format (tools/focus_specs/*.toml):
     name_tr = "Ordu Milletindir"
     desc_tr = "..."
 
+Shared branches: `shared = true` at the top of the spec writes `shared_focus` blocks at file level instead of focuses
+inside one tree. Every root (a focus without prerequisites) is placed by its x/y; the focuses below it are written
+relative to it, so an `offsets` list on the root moves its whole branch in another tree:
+
+    offsets = [{ x = -10, y = -13, trigger = "has_country_flag = MHP_FOCUS_LOCATION" }]
+
+Each tree that shows the branch needs `shared_focus = <root id>` by hand.
+
 Checks before anything is written: unique ids, prerequisites and exclusions that exist, icons and filters with a
 defined sprite, required fields, and no ı ş ğ İ Ş Ğ in the English texts (the English fonts lack them).
 """
@@ -143,14 +151,29 @@ def indent(script, tabs):
     return '\n'.join(out)
 
 
-def render_focus(f):
+def root_of(focus, by_id):
+    """the focus without prerequisites that this one hangs from (first prerequisite each time)"""
+    while focus.get('prerequisites'):
+        focus = by_id[focus['prerequisites'][0][0]]
+    return focus
+
+
+def render_focus(f, root=None):
+    """root: None for a focus inside a tree, else the root of the shared branch this focus belongs to"""
     cost = COSTS.get(str(f['cost']), str(f['cost']))
-    out = ['\tfocus = {', f'\t\tid = {f["id"]}', f'\t\ticon = {f["icon"]}', f'\t\tcost = {cost}']
+    out = ['\tfocus = {' if root is None else '\tshared_focus = {', f'\t\tid = {f["id"]}', f'\t\ticon = {f["icon"]}', f'\t\tcost = {cost}']
     for group in f.get('prerequisites', []):
         out.append('\t\tprerequisite = { ' + ' '.join(f'focus = {p}' for p in group) + ' }')
     if f.get('mutually_exclusive'):
         out.append('\t\tmutually_exclusive = { ' + ' '.join(f'focus = {p}' for p in f['mutually_exclusive']) + ' }')
-    out += [f'\t\tx = {int(f["x"])}', f'\t\ty = {int(f["y"])}']
+    x, y = int(f['x']), int(f['y'])
+    if root is not None and root is not f:
+        x, y = x - int(root['x']), y - int(root['y'])
+        out.append(f'\t\trelative_position_id = {root["id"]}')
+    out += [f'\t\tx = {x}', f'\t\ty = {y}']
+    for off in f.get('offsets', []):
+        out += ['\t\toffset = {', f'\t\t\tx = {int(off["x"])}', f'\t\t\ty = {int(off["y"])}',
+                f'\t\t\ttrigger = {{ {off["trigger"]} }}', '\t\t}']
     for flt in f.get('filters', []):
         out.append(f'\t\tsearch_filters = {{ {flt} }}')
     for key in ('available', 'bypass'):
@@ -172,6 +195,10 @@ def render_loc(spec, lang):
 def place_tree(text, spec):
     text = without_block(text, spec['marker'])
     start, end = markers(spec['marker'])
+    if spec.get('shared'):
+        by_id = {f['id']: f for f in spec['focus']}
+        body = '\n'.join(render_focus(f, root_of(f, by_id)) for f in spec['focus'])
+        return text.rstrip('\n') + '\n' + start + '\n' + re.sub(r'(?m)^\t', '', body) + '\n' + end + '\n'
     block = '\t' + start + '\n' + '\n'.join(render_focus(f) for f in spec['focus']) + '\n\t' + end + '\n'
     close = text.rstrip().rfind('}')
     if close < 0:
