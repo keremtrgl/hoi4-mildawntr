@@ -231,3 +231,29 @@ name_en = "TCG Anadolu and Hurjet"
 desc_en = "The amphibious assault ship TCG Anadolu joins the fleet in April 2023, the same month the Hurjet jet trainer makes its first flight."
 name_tr = "TCG Anadolu ve Hürjet"
 desc_tr = "Amfibi hücum gemisi TCG Anadolu Nisan 2023'te donanmaya katılıyor; aynı ay Hürjet jet eğitim uçağı ilk uçuşunu yapıyor."
+
+[[focus]]
+id = "TUR_akp_sakarya_phase2"
+x = 39
+y = 27
+cost = "medium"
+prerequisites = [["TUR_akp_sakarya_gas"]]
+icon = "oil_production2"
+filters = ["FOCUS_FILTER_TURKISH_ECONOMY", "FOCUS_FILTER_INDUSTRY"]
+available = """
+date > 2026.10.17
+has_idea = TUR_akp_sakarya_gas_idea
+"""
+reward = """
+set_temp_variable = { treasury_change = -8 }
+modify_treasury_effect = yes
+swap_ideas = {
+	remove_idea = TUR_akp_sakarya_gas_idea
+	add_idea = TUR_akp_sakarya_gas_idea_2
+}
+"""
+ai = 10
+name_en = "Sakarya Phase Two"
+desc_en = "In October 2026 the floating production platform Osman Gazi leaves Filyos for the field. The gas will be processed at sea, and daily output should double to about twenty million cubic metres."
+name_tr = "Sakarya Faz 2"
+desc_tr = "Ekim 2026'da yüzer üretim platformu Osman Gazi, Filyos'tan sahaya doğru yola çıkıyor. Gaz artık denizde işlenecek, günlük üretimin iki katına, yaklaşık yirmi milyon metreküpe çıkması bekleniyor."

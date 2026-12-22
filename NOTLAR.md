@@ -224,6 +224,14 @@ Ayrıntılı değişiklik notları Steam'deki **Change Notes** sekmesinde (açı
   `TUR_has_s400` bayrağı Rusya S-400 satınca (TurkeyForeign.17.a) konur; 768 ve 780 buna bakar. 775 İran savaşına,
   776 MD'nin `HORMUZ_BLOCKED` bayrağına bağlıdır, tarihe değil. 305, 457 ve 653 numaralı olayların tarihi düzeltildi
   (457 eski tarihte hiç çıkamıyordu, çünkü beklediği bayrak daha sonra konuyordu). Oyunda denenmedi.
+  Üçüncü tur: notun kalan 45 konusu, olaylar `Turkey.784`-`823`, odaklar `TUR_akp_steel_dome`, `_development_road`, `_armenia_trade`,
+  `_somalia_drilling`, `_sakarya_phase2`, `_family_decade`. 813 (C-130), 817 (okul güvenliği) ve 823 (Aliağa) gerçek acı olaylardır:
+  metinlerinde kişi, şirket adı yok, öyle kalsın.
+  Muhalefet iktidarı: `TUR_power_monthly` (`common/scripted_effects/TUR_power.txt`) iktidar partisi değişince `TUR_power.1`'i, sonra
+  yaklaşık dört ayda bir havuzdan sıradaki olayı gönderir. Havuzun sırası dosyadaki `else_if` sırasıdır. Yeni tarihli olay bir partiye ait
+  değilse AKP koşulu yerine `TUR_elected_government = yes` yaz (`common/scripted_triggers/TUR_government_triggers.txt`); hem olayda hem
+  dağıtıcıda aynı olmalı. Atatürk yolu bu koşulun dışındadır.
+  Seçim karnesi: `TUR_report_card_election`, `on_new_term_election` içinden; eski sayılar `TUR_card_old_*` değişkenlerinde. Oyunda denenmedi.
 
 ## Kalıcı dersler (tekrar düşme!)
 

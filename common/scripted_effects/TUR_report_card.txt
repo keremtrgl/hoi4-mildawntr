@@ -1,0 +1,68 @@
+# The report card before a general election: how the country has changed since the last vote. Event: events/TUR_report_card_events.txt,
+# trend and comment lines: common/scripted_localisation/TUR_report_card.txt.
+
+# The numbers the next card compares with.
+TUR_report_card_store = {
+	set_variable = { TUR_card_old_inflation = inflation_rate_var }
+	set_variable = { TUR_card_old_debt = debt_ratio }
+	set_variable = { TUR_card_old_income = gdp_per_capita }
+	set_variable = { TUR_card_old_stability = stability }
+	set_country_flag = TUR_card_stored
+}
+
+# Runs every month from on_monthly_TUR: the first numbers, for the first election of the game (or of an older save).
+TUR_report_card_monthly = {
+	if = {
+		limit = { NOT = { has_country_flag = TUR_card_stored } }
+		TUR_report_card_store = yes
+	}
+}
+
+# Runs from on_new_term_election, two weeks before Millennium Dawn counts the votes.
+TUR_report_card_election = {
+	if = {
+		limit = {
+			is_ai = no
+			has_country_flag = TUR_card_stored
+			NOT = { has_country_flag = TUR_report_card_silenced }
+			NOT = { has_country_flag = TUR_report_card_wait }
+		}
+		set_country_flag = { flag = TUR_report_card_wait value = 1 days = 60 }
+		# One point for every number that got better and one for peace: 0-5
+		set_variable = { TUR_card_score = 0 }
+		set_variable = { TUR_card_new_inflation = inflation_rate_var }
+		set_variable = { TUR_card_change_inflation = TUR_card_new_inflation }
+		subtract_from_variable = { TUR_card_change_inflation = TUR_card_old_inflation }
+		if = {
+			limit = { check_variable = { TUR_card_change_inflation < -0.005 } }
+			add_to_variable = { TUR_card_score = 1 }
+		}
+		set_variable = { TUR_card_new_debt = debt_ratio }
+		set_variable = { TUR_card_change_debt = TUR_card_new_debt }
+		subtract_from_variable = { TUR_card_change_debt = TUR_card_old_debt }
+		if = {
+			limit = { check_variable = { TUR_card_change_debt < -0.02 } }
+			add_to_variable = { TUR_card_score = 1 }
+		}
+		set_variable = { TUR_card_new_income = gdp_per_capita }
+		set_variable = { TUR_card_change_income = TUR_card_new_income }
+		subtract_from_variable = { TUR_card_change_income = TUR_card_old_income }
+		if = {
+			limit = { check_variable = { TUR_card_change_income > 0.1 } }
+			add_to_variable = { TUR_card_score = 1 }
+		}
+		set_variable = { TUR_card_new_stability = stability }
+		set_variable = { TUR_card_change_stability = TUR_card_new_stability }
+		subtract_from_variable = { TUR_card_change_stability = TUR_card_old_stability }
+		if = {
+			limit = { check_variable = { TUR_card_change_stability > 0.02 } }
+			add_to_variable = { TUR_card_score = 1 }
+		}
+		if = {
+			limit = { has_war = no }
+			add_to_variable = { TUR_card_score = 1 }
+		}
+		country_event = TUR_report_card.1
+	}
+	else = { TUR_report_card_store = yes }
+}

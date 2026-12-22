@@ -1,0 +1,87 @@
+# Lines of the report card (TUR_report_card.1): a trend for each number, peace or war, and a comment on the mark.
+
+defined_text = {
+	name = TUR_card_trend_inflation
+	text = {
+		trigger = { check_variable = { TUR_card_change_inflation < -0.005 } }
+		localization_key = TUR_card_better
+	}
+	text = {
+		trigger = { check_variable = { TUR_card_change_inflation > 0.005 } }
+		localization_key = TUR_card_worse
+	}
+	text = { localization_key = TUR_card_same }
+}
+
+defined_text = {
+	name = TUR_card_trend_debt
+	text = {
+		trigger = { check_variable = { TUR_card_change_debt < -0.02 } }
+		localization_key = TUR_card_better
+	}
+	text = {
+		trigger = { check_variable = { TUR_card_change_debt > 0.02 } }
+		localization_key = TUR_card_worse
+	}
+	text = { localization_key = TUR_card_same }
+}
+
+defined_text = {
+	name = TUR_card_trend_income
+	text = {
+		trigger = { check_variable = { TUR_card_change_income > 0.1 } }
+		localization_key = TUR_card_better
+	}
+	text = {
+		trigger = { check_variable = { TUR_card_change_income < -0.1 } }
+		localization_key = TUR_card_worse
+	}
+	text = { localization_key = TUR_card_same }
+}
+
+defined_text = {
+	name = TUR_card_trend_stability
+	text = {
+		trigger = { check_variable = { TUR_card_change_stability > 0.02 } }
+		localization_key = TUR_card_better
+	}
+	text = {
+		trigger = { check_variable = { TUR_card_change_stability < -0.02 } }
+		localization_key = TUR_card_worse
+	}
+	text = { localization_key = TUR_card_same }
+}
+
+defined_text = {
+	name = TUR_card_peace
+	text = {
+		trigger = { has_war = yes }
+		localization_key = TUR_card_at_war
+	}
+	text = { localization_key = TUR_card_at_peace }
+}
+
+defined_text = {
+	name = TUR_card_comment
+	text = {
+		trigger = { check_variable = { TUR_card_score > 4 } }
+		localization_key = TUR_card_comment_5
+	}
+	text = {
+		trigger = { check_variable = { TUR_card_score > 3 } }
+		localization_key = TUR_card_comment_4
+	}
+	text = {
+		trigger = { check_variable = { TUR_card_score > 2 } }
+		localization_key = TUR_card_comment_3
+	}
+	text = {
+		trigger = { check_variable = { TUR_card_score > 1 } }
+		localization_key = TUR_card_comment_2
+	}
+	text = {
+		trigger = { check_variable = { TUR_card_score > 0 } }
+		localization_key = TUR_card_comment_1
+	}
+	text = { localization_key = TUR_card_comment_0 }
+}

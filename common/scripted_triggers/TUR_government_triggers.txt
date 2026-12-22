@@ -1,0 +1,26 @@
+# Governments that came to power through the ballot box, for dated events that do not belong to one party.
+TUR_elected_government = {
+	OR = {
+		check_variable = { ruling_party = 1 }
+		check_variable = { ruling_party = 2 }
+		check_variable = { ruling_party = 3 }
+		check_variable = { ruling_party = 12 }
+		check_variable = { ruling_party = 13 }
+		check_variable = { ruling_party = 16 }
+		check_variable = { ruling_party = 20 }
+	}
+	NOT = { has_country_flag = ATA_FOCUS_LOCATION }
+}
+
+# The same without the AKP: TUR_power events (common/scripted_effects/TUR_power.txt).
+TUR_elected_opposition_government = {
+	TUR_elected_government = yes
+	NOT = { check_variable = { ruling_party = 12 } }
+	has_elections = yes
+	has_civil_war = no
+	NOT = {
+		has_government = fascism
+		has_global_flag = TUR_MAFIATIC_TR
+		has_capitulated = yes
+	}
+}

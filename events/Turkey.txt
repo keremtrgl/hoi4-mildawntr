@@ -4148,7 +4148,7 @@ country_event = {
 
     trigger = {
          tag = TUR
-neutrality_neutral_muslim_brotherhood_are_in_power = yes
+TUR_elected_government = yes
 		 NOT = {
 		 has_government = fascism
 		 has_global_flag = TUR_MAFIATIC_TR
@@ -10833,7 +10833,7 @@ country_event = {
 
     trigger = {
          tag = TUR
-		 	neutrality_neutral_muslim_brotherhood_are_in_power = yes
+		 	TUR_elected_government = yes
 		  AND = {
              date > 2021.7.8
              date < 2021.8.8
@@ -13520,11 +13520,10 @@ country_event = {
              date > 2021.12.5
              date < 2022.1.5
          }
-neutrality_neutral_muslim_brotherhood_are_in_power = yes
+TUR_elected_government = yes
 		 NOT = {
 		 has_government = fascism
 		 has_global_flag = TUR_MAFIATIC_TR
-         has_global_flag = ERDOGAN_NOT_ACHIEVED
 		 has_capitulated = yes
 		 } 
     }
@@ -14706,11 +14705,10 @@ country_event = {
              date > 2022.4.7
              date < 2022.5.7
          }
-neutrality_neutral_muslim_brotherhood_are_in_power = yes
+TUR_elected_government = yes
 		 NOT = {
 		 has_government = fascism
 		 has_capitulated = yes
-		 has_global_flag = ERDOGAN_NOT_ACHIEVED
 		 } 
     }
 
@@ -14814,7 +14812,7 @@ country_event = {
              date > 2021.8.26
              date < 2021.9.26
 		  }
-neutrality_neutral_muslim_brotherhood_are_in_power = yes
+TUR_elected_government = yes
 		 NOT = {
 		 has_government = fascism
 		 has_capitulated = yes
@@ -15004,7 +15002,7 @@ country_event = {
 
     trigger = {
          tag = TUR
-neutrality_neutral_muslim_brotherhood_are_in_power = yes
+TUR_elected_government = yes
 		  AND = {
              date > 2022.7.15
              date < 2022.8.15
@@ -15012,7 +15010,6 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		 NOT = {
 		 has_government = fascism
 		 has_capitulated = yes
-		 has_global_flag = ERDOGAN_NOT_ACHIEVED
 		 } 
     }
 
@@ -15040,7 +15037,7 @@ country_event = {
 
     trigger = {
          tag = TUR
-neutrality_neutral_muslim_brotherhood_are_in_power = yes
+TUR_elected_government = yes
 		  AND = {
              date > 2022.7.20
              date < 2022.8.20
@@ -15051,7 +15048,6 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		 NOT = {
 		 has_government = fascism
 		 has_capitulated = yes
-		 has_global_flag = ERDOGAN_NOT_ACHIEVED
 		 } 
     }
 
@@ -15378,7 +15374,7 @@ country_event = {
 
     trigger = {
          tag = TUR
-neutrality_neutral_muslim_brotherhood_are_in_power = yes
+TUR_elected_government = yes
 		  AND = {
              date > 2022.7.31
              date < 2022.8.31
@@ -15386,7 +15382,6 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		 NOT = {
 		 has_government = fascism
 		 has_capitulated = yes
-		 has_global_flag = ERDOGAN_NOT_ACHIEVED
 		 } 
     }
 
@@ -15599,7 +15594,7 @@ country_event = {
 
     trigger = {
          tag = TUR
-neutrality_neutral_muslim_brotherhood_are_in_power = yes
+TUR_elected_government = yes
 		  AND = {
              date > 2022.12.30
              date < 2023.1.30
@@ -15607,7 +15602,6 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		 NOT = {
 		 has_government = fascism
 		 has_global_flag = TUR_MAFIATIC_TR
-         has_global_flag = ERDOGAN_NOT_ACHIEVED
 		 has_capitulated = yes
 		 } 
     }
@@ -15834,7 +15828,7 @@ country_event = {
 
     trigger = {
          tag = TUR
-neutrality_neutral_muslim_brotherhood_are_in_power = yes
+TUR_elected_government = yes
 		  AND = {
              date > 2023.2.1
              date < 2023.3.1
@@ -15842,7 +15836,6 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		 NOT = {
 		 has_government = fascism
 		 has_global_flag = TUR_MAFIATIC_TR
-         has_global_flag = ERDOGAN_NOT_ACHIEVED
 		 has_capitulated = yes
 		 } 
     } 
@@ -17220,11 +17213,10 @@ country_event = {
              date > 2023.3.14
              date < 2023.4.14
          }
-neutrality_neutral_muslim_brotherhood_are_in_power = yes
+TUR_elected_government = yes
 		 NOT = {
 		 has_government = fascism
 		 has_global_flag = TUR_MAFIATIC_TR
-         has_global_flag = ERDOGAN_NOT_ACHIEVED
 		 has_capitulated = yes
 		 } 
     }
@@ -17235,15 +17227,24 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		name = Turkey.484.a
 		ai_chance = { factor = 1}
 
-    custom_effect_tooltip = TUR_AKP_small_start1
+    if = {
+			limit = { neutrality_neutral_muslim_brotherhood_are_in_power = yes }
+			custom_effect_tooltip = TUR_AKP_small_start1
 			hidden_effect = {
 				add_to_variable = { party_pop_array^12 = 0.01 }
 				recalculate_party = yes
 			}
-						add_popularity = {
-							ideology = neutrality
-							popularity = 0.02
-						}	
+			add_popularity = {
+				ideology = neutrality
+				popularity = 0.02
+			}
+		}
+		else = {
+			set_temp_variable = { party_index = ruling_party }
+			set_temp_variable = { party_popularity_increase = 0.01 }
+			set_temp_variable = { temp_outlook_increase = 0.01 }
+			change_relative_party_popularity = yes
+		}	
 			add_stability = 0.03
 			add_political_power = 50
   }  }
@@ -17266,11 +17267,10 @@ country_event = {
              date > 2023.3.18
              date < 2023.4.18
          }
-neutrality_neutral_muslim_brotherhood_are_in_power = yes
+TUR_elected_government = yes
 		 NOT = {
 		 has_government = fascism
 		 has_global_flag = TUR_MAFIATIC_TR
-         has_global_flag = ERDOGAN_NOT_ACHIEVED
 		 has_capitulated = yes
 		 } 
     }
@@ -17281,15 +17281,24 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		name = Turkey.485.a
 		ai_chance = { factor = 1}
 
-    custom_effect_tooltip = TUR_AKP_small_start1
+    if = {
+			limit = { neutrality_neutral_muslim_brotherhood_are_in_power = yes }
+			custom_effect_tooltip = TUR_AKP_small_start1
 			hidden_effect = {
 				add_to_variable = { party_pop_array^12 = 0.01 }
 				recalculate_party = yes
 			}
-						add_popularity = {
-							ideology = neutrality
-							popularity = 0.02
-						}	
+			add_popularity = {
+				ideology = neutrality
+				popularity = 0.02
+			}
+		}
+		else = {
+			set_temp_variable = { party_index = ruling_party }
+			set_temp_variable = { party_popularity_increase = 0.01 }
+			set_temp_variable = { temp_outlook_increase = 0.01 }
+			change_relative_party_popularity = yes
+		}	
 			add_stability = 0.03
 			add_political_power = 50
   }  }
@@ -17312,11 +17321,10 @@ country_event = {
              date > 2023.3.19
              date < 2023.4.19
          }
-neutrality_neutral_muslim_brotherhood_are_in_power = yes
+TUR_elected_government = yes
 		 NOT = {
 		 has_government = fascism
 		 has_global_flag = TUR_MAFIATIC_TR
-         has_global_flag = ERDOGAN_NOT_ACHIEVED
 		 has_capitulated = yes
 		 } 
     }
@@ -17327,15 +17335,24 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		name = Turkey.486.a
 		ai_chance = { factor = 1}
 
-    custom_effect_tooltip = TUR_AKP_small_start1
+    if = {
+			limit = { neutrality_neutral_muslim_brotherhood_are_in_power = yes }
+			custom_effect_tooltip = TUR_AKP_small_start1
 			hidden_effect = {
 				add_to_variable = { party_pop_array^12 = 0.01 }
 				recalculate_party = yes
 			}
-						add_popularity = {
-							ideology = neutrality
-							popularity = 0.01
-						}	
+			add_popularity = {
+				ideology = neutrality
+				popularity = 0.01
+			}
+		}
+		else = {
+			set_temp_variable = { party_index = ruling_party }
+			set_temp_variable = { party_popularity_increase = 0.01 }
+			set_temp_variable = { temp_outlook_increase = 0.01 }
+			change_relative_party_popularity = yes
+		}	
 			add_stability = 0.03
 			add_political_power = 50
   }  }
@@ -17358,11 +17375,10 @@ country_event = {
              date > 2023.4.9
              date < 2023.5.9
          }
-neutrality_neutral_muslim_brotherhood_are_in_power = yes
+TUR_elected_government = yes
 		 NOT = {
 		 has_government = fascism
 		 has_global_flag = TUR_MAFIATIC_TR
-         has_global_flag = ERDOGAN_NOT_ACHIEVED
 		 has_capitulated = yes
 		 } 
     }
@@ -17373,15 +17389,24 @@ neutrality_neutral_muslim_brotherhood_are_in_power = yes
 		name = Turkey.487.a
 		ai_chance = { factor = 1}
 
-    custom_effect_tooltip = TUR_AKP_small_start1
+    if = {
+			limit = { neutrality_neutral_muslim_brotherhood_are_in_power = yes }
+			custom_effect_tooltip = TUR_AKP_small_start1
 			hidden_effect = {
 				add_to_variable = { party_pop_array^12 = 0.01 }
 				recalculate_party = yes
 			}
-						add_popularity = {
-							ideology = neutrality
-							popularity = 0.01
-						}	
+			add_popularity = {
+				ideology = neutrality
+				popularity = 0.01
+			}
+		}
+		else = {
+			set_temp_variable = { party_index = ruling_party }
+			set_temp_variable = { party_popularity_increase = 0.01 }
+			set_temp_variable = { temp_outlook_increase = 0.01 }
+			change_relative_party_popularity = yes
+		}	
 			add_stability = 0.03
 			add_political_power = 50
   }  }
@@ -19372,11 +19397,10 @@ country_event = {
              date > 2019.8.7
              date < 2019.9.7
          }
-neutrality_neutral_muslim_brotherhood_are_in_power = yes
+TUR_elected_government = yes
 		 NOT = {
 		 has_government = fascism
 		 has_global_flag = TUR_MAFIATIC_TR
-         has_global_flag = ERDOGAN_NOT_ACHIEVED
 		 has_capitulated = yes
 		 } 
     }
@@ -19764,11 +19788,10 @@ country_event = {
              date > 2023.3.16
              date < 2023.4.16
          }
-neutrality_neutral_muslim_brotherhood_are_in_power = yes
+TUR_elected_government = yes
 		 NOT = {
 		 has_government = fascism
 		 has_global_flag = TUR_MAFIATIC_TR
-         has_global_flag = ERDOGAN_NOT_ACHIEVED
 		 has_capitulated = yes
 		 } 
     }
@@ -22512,11 +22535,10 @@ country_event = {
              date > 2023.3.24
              date < 2023.4.24
          }
-neutrality_neutral_muslim_brotherhood_are_in_power = yes
+TUR_elected_government = yes
 		 NOT = {
 		 has_government = fascism
 		 has_global_flag = TUR_MAFIATIC_TR
-         has_global_flag = ERDOGAN_NOT_ACHIEVED
 		 has_capitulated = yes
 		 } 
     }
@@ -23560,11 +23582,10 @@ country_event = {
              date > 2024.2.24
              date < 2024.3.24
          }
-neutrality_neutral_muslim_brotherhood_are_in_power = yes
+TUR_elected_government = yes
 		 NOT = {
 		 has_government = fascism
 		 has_global_flag = TUR_MAFIATIC_TR
-         has_global_flag = ERDOGAN_NOT_ACHIEVED
 		 has_capitulated = yes
 		 } 
     }
@@ -23896,11 +23917,10 @@ country_event = {
              date > 2025.1.10
              date < 2025.2.10
          }
-neutrality_neutral_muslim_brotherhood_are_in_power = yes
+TUR_elected_government = yes
 		 NOT = {
 		 has_government = fascism
 		 has_global_flag = TUR_MAFIATIC_TR
-         has_global_flag = ERDOGAN_NOT_ACHIEVED
 		 has_capitulated = yes
 		 } 
     }
@@ -24744,11 +24764,11 @@ country_event = {
              date > 2024.5.1
              date < 2024.6.1
          }
-neutrality_neutral_muslim_brotherhood_are_in_power = yes
+TUR_elected_government = yes
+		NOT = { check_variable = { ruling_party = 1 } }
 		 NOT = {
 		 has_government = fascism
 		 has_global_flag = TUR_MAFIATIC_TR
-         has_global_flag = ERDOGAN_NOT_ACHIEVED
 		 has_capitulated = yes
 		 } 
     }
@@ -27826,11 +27846,10 @@ country_event = {
 			date > 2022.4.17
 			date < 2022.5.17
 		}
-		neutrality_neutral_muslim_brotherhood_are_in_power = yes
+		TUR_elected_government = yes
 		NOT = {
 			has_government = fascism
 			has_global_flag = TUR_MAFIATIC_TR
-			has_global_flag = ERDOGAN_NOT_ACHIEVED
 			has_capitulated = yes
 		}
 	}
@@ -27951,11 +27970,10 @@ country_event = {
 			date > 2022.7.22
 			date < 2022.8.22
 		}
-		neutrality_neutral_muslim_brotherhood_are_in_power = yes
+		TUR_elected_government = yes
 		NOT = {
 			has_government = fascism
 			has_global_flag = TUR_MAFIATIC_TR
-			has_global_flag = ERDOGAN_NOT_ACHIEVED
 			has_capitulated = yes
 		}
 		country_exists = SOV
@@ -28553,7 +28571,12 @@ country_event = {
 	option = {
 		name = Turkey.776.c
 		ai_chance = { factor = 5 }
-		trigger = { has_idea = TUR_akp_sakarya_gas_idea }
+		trigger = {
+			OR = {
+				has_idea = TUR_akp_sakarya_gas_idea
+				has_idea = TUR_akp_sakarya_gas_idea_2
+			}
+		}
 
 		set_temp_variable = { treasury_change = -4 }
 		modify_treasury_effect = yes
@@ -28906,5 +28929,1733 @@ country_event = {
 
 		add_war_support = 0.02
 		add_stability = -0.02
+	}
+}
+
+# ---- 2020-2026, third round: the rest of tools/plans/2020-2026-arastirma.md ----
+
+# February 2020: the Van avalanches
+country_event = {
+	id = Turkey.784
+	is_triggered_only = yes
+	title = Turkey.784.title
+	desc = Turkey.784.desc
+	picture = GFX_avar_snow
+	fire_only_once = yes
+
+	trigger = {
+		tag = TUR
+		date > 2020.2.3
+		date < 2020.3.5
+		NOT = { has_capitulated = yes }
+	}
+
+	immediate = { set_country_flag = TUR_evf_Turkey_784 }
+
+	option = {
+		name = Turkey.784.a
+		ai_chance = { factor = 1 }
+
+		add_stability = -0.02
+		set_temp_variable = { treasury_change = -0.025 }
+		modify_treasury_effect = yes
+	}
+}
+
+# August 2020: the Oruç Reis standoff
+country_event = {
+	id = Turkey.785
+	is_triggered_only = yes
+	title = Turkey.785.title
+	desc = Turkey.785.desc
+	picture = GFX_turkish_greek_naval_enemy
+	fire_only_once = yes
+
+	trigger = {
+		tag = TUR
+		date > 2020.8.11
+		date < 2020.9.13
+		country_exists = GRE
+		NOT = { has_war_with = GRE }
+		TUR_elected_government = yes
+		NOT = {
+			has_government = fascism
+			has_global_flag = TUR_MAFIATIC_TR
+			has_capitulated = yes
+		}
+	}
+
+	immediate = { set_country_flag = TUR_evf_Turkey_785 }
+
+	option = {
+		name = Turkey.785.a
+		ai_chance = { factor = 2 }
+
+		navy_experience = 5
+		if = {
+			limit = { has_completed_focus = TUR_akp_blue_homeland }
+			add_war_support = 0.03
+		}
+		else = { add_war_support = 0.02 }
+		if = {
+			limit = { country_exists = GRE }
+			GRE = { add_opinion_modifier = { target = ROOT modifier = diplomatic_insults } }
+		}
+	}
+
+	option = {
+		name = Turkey.785.b
+		ai_chance = { factor = 1 }
+
+		add_political_power = 50
+		add_war_support = -0.01
+		if = {
+			limit = { country_exists = GRE }
+			GRE = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+		}
+	}
+}
+
+# October 2020: the beach of Varosha opens
+country_event = {
+	id = Turkey.786
+	is_triggered_only = yes
+	title = Turkey.786.title
+	desc = Turkey.786.desc
+	picture = GFX_idf_cyprus
+	fire_only_once = yes
+
+	trigger = {
+		tag = TUR
+		date > 2020.10.7
+		date < 2020.11.9
+		country_exists = CYP
+		neutrality_neutral_muslim_brotherhood_are_in_power = yes
+		NOT = {
+			has_government = fascism
+			has_global_flag = TUR_MAFIATIC_TR
+			has_global_flag = ERDOGAN_NOT_ACHIEVED
+			has_capitulated = yes
+		}
+	}
+
+	immediate = { set_country_flag = TUR_evf_Turkey_786 }
+
+	option = {
+		name = Turkey.786.a
+		ai_chance = { factor = 1 }
+
+		add_war_support = 0.02
+		add_political_power = 25
+		if = {
+			limit = { country_exists = CYP }
+			CYP = { add_opinion_modifier = { target = ROOT modifier = diplomatic_insults } }
+		}
+		if = {
+			limit = { country_exists = GRE }
+			GRE = { add_opinion_modifier = { target = ROOT modifier = diplomatic_insults } }
+		}
+	}
+}
+
+# October 2020: the boycott of French goods
+country_event = {
+	id = Turkey.787
+	is_triggered_only = yes
+	title = Turkey.787.title
+	desc = Turkey.787.desc
+	picture = GFX_armenia_france
+	fire_only_once = yes
+
+	trigger = {
+		tag = TUR
+		date > 2020.10.25
+		date < 2020.11.27
+		country_exists = FRA
+		NOT = { has_war_with = FRA }
+		neutrality_neutral_muslim_brotherhood_are_in_power = yes
+		NOT = {
+			has_government = fascism
+			has_global_flag = TUR_MAFIATIC_TR
+			has_global_flag = ERDOGAN_NOT_ACHIEVED
+			has_capitulated = yes
+		}
+	}
+
+	immediate = { set_country_flag = TUR_evf_Turkey_787 }
+
+	option = {
+		name = Turkey.787.a
+		ai_chance = { factor = 1 }
+
+		set_temp_variable = { party_index = 12 }
+		set_temp_variable = { party_popularity_increase = 0.01 }
+		set_temp_variable = { temp_outlook_increase = 0.01 }
+		change_relative_party_popularity = yes
+		add_stability = -0.01
+		if = {
+			limit = { country_exists = FRA }
+			FRA = { add_opinion_modifier = { target = ROOT modifier = diplomatic_insults } }
+		}
+	}
+
+	option = {
+		name = Turkey.787.b
+		ai_chance = { factor = 1 }
+
+		add_political_power = 25
+	}
+}
+
+# February 2021: Gara
+country_event = {
+	id = Turkey.788
+	is_triggered_only = yes
+	title = Turkey.788.title
+	desc = Turkey.788.desc
+	picture = GFX_sehit
+	fire_only_once = yes
+
+	trigger = {
+		tag = TUR
+		date > 2021.2.13
+		date < 2021.3.15
+		has_country_flag = TUR_pkk_campaign_started
+		NOT = { has_country_flag = TUR_PKK_tamed }
+		NOT = { has_capitulated = yes }
+	}
+
+	immediate = { set_country_flag = TUR_evf_Turkey_788 }
+
+	option = {
+		name = Turkey.788.a
+		ai_chance = { factor = 1 }
+
+		add_war_support = 0.03
+		add_stability = -0.02
+		if = {
+			limit = { NOT = { has_country_flag = TUR_PKK_tamed } }
+			custom_effect_tooltip = TUR_2020s_pkk_aggro_up5_tt
+			add_to_variable = { TUR_PKK_aggro = 5 }
+			TUR_pkk_clamp_strength = yes
+		}
+	}
+}
+
+# March 2021: the central bank governor is replaced overnight
+country_event = {
+	id = Turkey.789
+	is_triggered_only = yes
+	title = Turkey.789.title
+	desc = Turkey.789.desc
+	picture = GFX_turkish_national_bank
+	fire_only_once = yes
+
+	trigger = {
+		tag = TUR
+		date > 2021.3.19
+		date < 2021.4.21
+		NOT = { has_idea = TUR_akp_simsek_idea }
+		neutrality_neutral_muslim_brotherhood_are_in_power = yes
+		NOT = {
+			has_government = fascism
+			has_global_flag = TUR_MAFIATIC_TR
+			has_global_flag = ERDOGAN_NOT_ACHIEVED
+			has_capitulated = yes
+		}
+	}
+
+	immediate = { set_country_flag = TUR_evf_Turkey_789 }
+
+	option = {
+		name = Turkey.789.a
+		ai_chance = { factor = 2 }
+
+		set_temp_variable = { treasury_change = -10 }
+		modify_treasury_effect = yes
+		add_political_power = 50
+	}
+
+	option = {
+		name = Turkey.789.b
+		ai_chance = { factor = 1 }
+
+		add_political_power = -75
+		add_stability = 0.01
+	}
+}
+
+# April 2021: the full lockdown
+country_event = {
+	id = Turkey.790
+	is_triggered_only = yes
+	title = Turkey.790.title
+	desc = Turkey.790.desc
+	picture = GFX_covid_lockdown
+	fire_only_once = yes
+
+	trigger = {
+		tag = TUR
+		date > 2021.4.25
+		date < 2021.5.27
+		has_global_flag = GREEN_LIGHT_COVID_IN_TURKEY
+		NOT = { has_capitulated = yes }
+	}
+
+	immediate = { set_country_flag = TUR_evf_Turkey_790 }
+
+	option = {
+		name = Turkey.790.a
+		ai_chance = { factor = 2 }
+
+		add_stability = 0.02
+		set_temp_variable = { treasury_change = -2 }
+		modify_treasury_effect = yes
+	}
+
+	option = {
+		name = Turkey.790.b
+		ai_chance = { factor = 1 }
+
+		add_stability = -0.02
+		add_political_power = 25
+	}
+}
+
+# October 2021: ten ambassadors
+country_event = {
+	id = Turkey.791
+	is_triggered_only = yes
+	title = Turkey.791.title
+	desc = Turkey.791.desc
+	picture = GFX_european_union_portal
+	fire_only_once = yes
+
+	trigger = {
+		tag = TUR
+		date > 2021.10.22
+		date < 2021.11.24
+		has_idea = NATO_member
+		country_exists = USA
+		country_exists = GER
+		country_exists = FRA
+		NOT = { has_war_with = USA }
+		NOT = { has_war_with = GER }
+		NOT = { has_war_with = FRA }
+		neutrality_neutral_muslim_brotherhood_are_in_power = yes
+		NOT = {
+			has_government = fascism
+			has_global_flag = TUR_MAFIATIC_TR
+			has_global_flag = ERDOGAN_NOT_ACHIEVED
+			has_capitulated = yes
+		}
+	}
+
+	immediate = { set_country_flag = TUR_evf_Turkey_791 }
+
+	option = {
+		name = Turkey.791.a
+		ai_chance = { factor = 1 }
+
+		add_war_support = 0.03
+		set_temp_variable = { treasury_change = -10 }
+		modify_treasury_effect = yes
+		if = {
+			limit = { country_exists = USA }
+			USA = { add_opinion_modifier = { target = ROOT modifier = diplomatic_insults } }
+		}
+		if = {
+			limit = { country_exists = GER }
+			GER = { add_opinion_modifier = { target = ROOT modifier = diplomatic_insults } }
+		}
+		if = {
+			limit = { country_exists = FRA }
+			FRA = { add_opinion_modifier = { target = ROOT modifier = diplomatic_insults } }
+		}
+	}
+
+	option = {
+		name = Turkey.791.b
+		ai_chance = { factor = 3 }
+
+		add_political_power = 25
+		add_war_support = -0.01
+	}
+}
+
+# November 2021: the UAE fund
+country_event = {
+	id = Turkey.792
+	is_triggered_only = yes
+	title = Turkey.792.title
+	desc = Turkey.792.desc
+	picture = GFX_finance_istanbul
+	fire_only_once = yes
+
+	trigger = {
+		tag = TUR
+		date > 2021.11.23
+		date < 2021.12.25
+		has_completed_focus = TUR_akp_normalization
+		country_exists = UAE
+		NOT = { has_war_with = UAE }
+		neutrality_neutral_muslim_brotherhood_are_in_power = yes
+		NOT = {
+			has_government = fascism
+			has_global_flag = TUR_MAFIATIC_TR
+			has_global_flag = ERDOGAN_NOT_ACHIEVED
+			has_capitulated = yes
+		}
+	}
+
+	immediate = { set_country_flag = TUR_evf_Turkey_792 }
+
+	option = {
+		name = Turkey.792.a
+		ai_chance = { factor = 1 }
+
+		set_temp_variable = { treasury_change = 5 }
+		modify_treasury_effect = yes
+		if = {
+			limit = { country_exists = UAE }
+			UAE = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+			add_opinion_modifier = { target = UAE modifier = new_embassies }
+		}
+	}
+}
+
+# March 2022: the Israeli president in Ankara
+country_event = {
+	id = Turkey.793
+	is_triggered_only = yes
+	title = Turkey.793.title
+	desc = Turkey.793.desc
+	picture = GFX_turkish_israeli_political_deal
+	fire_only_once = yes
+
+	trigger = {
+		tag = TUR
+		date > 2022.3.8
+		date < 2022.4.10
+		has_completed_focus = TUR_akp_normalization
+		NOT = { has_country_flag = TUR_akp_israel_rupture }
+		country_exists = ISR
+		NOT = { has_war_with = ISR }
+		neutrality_neutral_muslim_brotherhood_are_in_power = yes
+		NOT = {
+			has_government = fascism
+			has_global_flag = TUR_MAFIATIC_TR
+			has_global_flag = ERDOGAN_NOT_ACHIEVED
+			has_capitulated = yes
+		}
+	}
+
+	immediate = { set_country_flag = TUR_evf_Turkey_793 }
+
+	option = {
+		name = Turkey.793.a
+		ai_chance = { factor = 1 }
+
+		add_political_power = 25
+		if = {
+			limit = { country_exists = ISR }
+			ISR = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+			add_opinion_modifier = { target = ISR modifier = new_embassies }
+		}
+	}
+}
+
+# June 2022: a new page with Riyadh
+country_event = {
+	id = Turkey.794
+	is_triggered_only = yes
+	title = Turkey.794.title
+	desc = Turkey.794.desc
+	picture = GFX_saudi_taif
+	fire_only_once = yes
+
+	trigger = {
+		tag = TUR
+		date > 2022.6.21
+		date < 2022.7.23
+		has_completed_focus = TUR_akp_normalization
+		country_exists = SAU
+		NOT = { has_war_with = SAU }
+		neutrality_neutral_muslim_brotherhood_are_in_power = yes
+		NOT = {
+			has_government = fascism
+			has_global_flag = TUR_MAFIATIC_TR
+			has_global_flag = ERDOGAN_NOT_ACHIEVED
+			has_capitulated = yes
+		}
+	}
+
+	immediate = { set_country_flag = TUR_evf_Turkey_794 }
+
+	option = {
+		name = Turkey.794.a
+		ai_chance = { factor = 2 }
+
+		set_temp_variable = { treasury_change = 5 }
+		modify_treasury_effect = yes
+		add_stability = -0.01
+		if = {
+			limit = { country_exists = SAU }
+			SAU = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+		}
+	}
+
+	option = {
+		name = Turkey.794.b
+		ai_chance = { factor = 1 }
+
+		add_stability = 0.01
+		if = {
+			limit = { country_exists = SAU }
+			SAU = { add_opinion_modifier = { target = ROOT modifier = diplomatic_insults } }
+		}
+	}
+}
+
+# October 2022: the Amasra mine disaster
+country_event = {
+	id = Turkey.795
+	is_triggered_only = yes
+	title = Turkey.795.title
+	desc = Turkey.795.desc
+	picture = GFX_soma_mining_accident
+	fire_only_once = yes
+
+	trigger = {
+		tag = TUR
+		date > 2022.10.13
+		date < 2022.11.15
+		NOT = { has_capitulated = yes }
+	}
+
+	immediate = { set_country_flag = TUR_evf_Turkey_795 }
+
+	option = {
+		name = Turkey.795.a
+		ai_chance = { factor = 2 }
+
+		add_stability = -0.02
+		set_temp_variable = { treasury_change = -0.5 }
+		modify_treasury_effect = yes
+	}
+
+	option = {
+		name = Turkey.795.b
+		ai_chance = { factor = 1 }
+
+		add_stability = -0.04
+	}
+}
+
+# October 2022: the first Tayfun launch
+country_event = {
+	id = Turkey.796
+	is_triggered_only = yes
+	title = Turkey.796.title
+	desc = Turkey.796.desc
+	picture = GFX_rocket_explosion
+	fire_only_once = yes
+
+	trigger = {
+		tag = TUR
+		date > 2022.10.17
+		date < 2022.11.19
+		NOT = { has_capitulated = yes }
+	}
+
+	immediate = { set_country_flag = TUR_evf_Turkey_796 }
+
+	option = {
+		name = Turkey.796.a
+		ai_chance = { factor = 1 }
+
+		add_war_support = 0.02
+		if = {
+			limit = { has_completed_focus = TUR_akp_roketsan }
+			army_experience = 10
+		}
+		else = { army_experience = 5 }
+		if = {
+			limit = { country_exists = GRE }
+			GRE = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+		}
+	}
+}
+
+# November 2022: Northern Cyprus joins the Organization of Turkic States as an observer
+country_event = {
+	id = Turkey.797
+	is_triggered_only = yes
+	title = Turkey.797.title
+	desc = Turkey.797.desc
+	picture = GFX_creation_of_the_turkic_union
+	fire_only_once = yes
+
+	trigger = {
+		tag = TUR
+		date > 2022.11.10
+		date < 2022.12.12
+		country_exists = UZB
+		country_exists = KAZ
+		NOT = { has_government = fascism }
+		NOT = { has_capitulated = yes }
+	}
+
+	immediate = { set_country_flag = TUR_evf_Turkey_797 }
+
+	option = {
+		name = Turkey.797.a
+		ai_chance = { factor = 1 }
+
+		add_stability = 0.01
+		add_political_power = 25
+		if = {
+			limit = { country_exists = CYP }
+			CYP = { add_opinion_modifier = { target = ROOT modifier = diplomatic_insults } }
+		}
+	}
+}
+
+# December 2022: first contact with Damascus in Moscow
+country_event = {
+	id = Turkey.798
+	is_triggered_only = yes
+	title = Turkey.798.title
+	desc = Turkey.798.desc
+	picture = GFX_city_lost_moscow
+	fire_only_once = yes
+
+	trigger = {
+		tag = TUR
+		date > 2022.12.27
+		date < 2023.1.29
+		country_exists = SYR
+		country_exists = SOV
+		NOT = { has_war_with = SYR }
+		NOT = { has_war_with = SOV }
+		NOT = { has_country_flag = TUR_evf_Turkey_751 }
+		neutrality_neutral_muslim_brotherhood_are_in_power = yes
+		NOT = {
+			has_government = fascism
+			has_global_flag = TUR_MAFIATIC_TR
+			has_global_flag = ERDOGAN_NOT_ACHIEVED
+			has_capitulated = yes
+		}
+	}
+
+	immediate = { set_country_flag = TUR_evf_Turkey_798 }
+
+	option = {
+		name = Turkey.798.a
+		ai_chance = { factor = 1 }
+
+		add_stability = -0.01
+		if = {
+			limit = { country_exists = SYR }
+			SYR = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+		}
+		if = {
+			limit = { country_exists = SOV }
+			SOV = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+		}
+	}
+
+	option = {
+		name = Turkey.798.b
+		ai_chance = { factor = 1 }
+
+		add_political_power = 25
+		if = {
+			limit = { country_exists = SOV }
+			SOV = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+		}
+	}
+}
+
+# September 2023: the volleyball champions
+country_event = {
+	id = Turkey.799
+	is_triggered_only = yes
+	title = Turkey.799.title
+	desc = Turkey.799.desc
+	picture = GFX_the_turkish_olympics
+	fire_only_once = yes
+
+	trigger = {
+		tag = TUR
+		date > 2023.9.2
+		date < 2023.10.4
+		NOT = { has_capitulated = yes }
+	}
+
+	immediate = { set_country_flag = TUR_evf_Turkey_799 }
+
+	option = {
+		name = Turkey.799.a
+		ai_chance = { factor = 1 }
+
+		add_stability = 0.02
+		add_political_power = 15
+	}
+}
+
+# October 2023: the attack on the Interior Ministry
+country_event = {
+	id = Turkey.800
+	is_triggered_only = yes
+	title = Turkey.800.title
+	desc = Turkey.800.desc
+	picture = GFX_bank_operations
+	fire_only_once = yes
+
+	trigger = {
+		tag = TUR
+		date > 2023.9.30
+		date < 2023.11.2
+		has_country_flag = TUR_pkk_campaign_started
+		NOT = { has_country_flag = TUR_PKK_tamed }
+		NOT = { has_capitulated = yes }
+	}
+
+	immediate = { set_country_flag = TUR_evf_Turkey_800 }
+
+	option = {
+		name = Turkey.800.a
+		ai_chance = { factor = 1 }
+
+		add_war_support = 0.02
+		add_stability = -0.01
+		custom_effect_tooltip = TUR_PKK_PRESENCE_DOWN_5_TT
+		hidden_effect = {
+			if = {
+				limit = {
+					has_country_flag = TUR_pkk_campaign_started
+					NOT = { has_country_flag = TUR_PKK_tamed }
+				}
+				subtract_from_variable = { var = pkk_presence value = 5 }
+				clamp_variable = { var = pkk_presence min = 0 max = pkk_presence_max }
+			}
+		}
+	}
+}
+
+# December 2023: the Athens Declaration
+country_event = {
+	id = Turkey.801
+	is_triggered_only = yes
+	title = Turkey.801.title
+	desc = Turkey.801.desc
+	picture = GFX_turkish_greek_naval_enemy
+	fire_only_once = yes
+
+	trigger = {
+		tag = TUR
+		date > 2023.12.6
+		date < 2024.1.8
+		country_exists = GRE
+		NOT = { has_war_with = GRE }
+		TUR_elected_government = yes
+		NOT = {
+			has_government = fascism
+			has_global_flag = TUR_MAFIATIC_TR
+			has_capitulated = yes
+		}
+	}
+
+	immediate = { set_country_flag = TUR_evf_Turkey_801 }
+
+	option = {
+		name = Turkey.801.a
+		ai_chance = { factor = 2 }
+
+		add_stability = 0.01
+		add_political_power = 25
+		if = {
+			limit = { country_exists = GRE }
+			GRE = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+			add_opinion_modifier = { target = GRE modifier = new_embassies }
+		}
+	}
+
+	option = {
+		name = Turkey.801.b
+		ai_chance = { factor = 1 }
+
+		add_war_support = 0.02
+		if = {
+			limit = { country_exists = GRE }
+			GRE = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+		}
+	}
+}
+
+# January 2024: the F-16 sale is approved (answers Turkey.635)
+country_event = {
+	id = Turkey.802
+	is_triggered_only = yes
+	title = Turkey.802.title
+	desc = Turkey.802.desc
+	picture = GFX_f-35
+	fire_only_once = yes
+
+	trigger = {
+		tag = TUR
+		date > 2024.1.25
+		date < 2024.2.27
+		has_country_flag = TUR_evf_Turkey_635
+		country_exists = USA
+		NOT = { has_war_with = USA }
+		neutrality_neutral_muslim_brotherhood_are_in_power = yes
+		NOT = {
+			has_government = fascism
+			has_global_flag = TUR_MAFIATIC_TR
+			has_global_flag = ERDOGAN_NOT_ACHIEVED
+			has_capitulated = yes
+		}
+	}
+
+	immediate = { set_country_flag = TUR_evf_Turkey_802 }
+
+	option = {
+		name = Turkey.802.a
+		ai_chance = { factor = 1 }
+
+		air_experience = 25
+		set_temp_variable = { treasury_change = -10 }
+		modify_treasury_effect = yes
+		if = {
+			limit = { country_exists = USA }
+			USA = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+		}
+	}
+
+	option = {
+		name = Turkey.802.b
+		ai_chance = { factor = 1 }
+
+		air_experience = 10
+		set_temp_variable = { treasury_change = -3 }
+		modify_treasury_effect = yes
+	}
+}
+
+# May 2024: the verdict in the Kobani case
+country_event = {
+	id = Turkey.803
+	is_triggered_only = yes
+	title = Turkey.803.title
+	desc = Turkey.803.desc
+	picture = GFX_aym_from_the_inside
+	fire_only_once = yes
+
+	trigger = {
+		tag = TUR
+		date > 2024.5.15
+		date < 2024.6.17
+		neutrality_neutral_muslim_brotherhood_are_in_power = yes
+		NOT = {
+			has_government = fascism
+			has_global_flag = TUR_MAFIATIC_TR
+			has_global_flag = ERDOGAN_NOT_ACHIEVED
+			has_capitulated = yes
+		}
+	}
+
+	immediate = { set_country_flag = TUR_evf_Turkey_803 }
+
+	option = {
+		name = Turkey.803.a
+		ai_chance = { factor = 1 }
+
+		add_stability = -0.01
+		if = {
+			limit = { NOT = { has_country_flag = TUR_PKK_tamed } }
+			custom_effect_tooltip = TUR_2020s_pkk_aggro_up3_tt
+			add_to_variable = { TUR_PKK_aggro = 3 }
+			TUR_pkk_clamp_strength = yes
+		}
+	}
+}
+
+# July 2024: the stray animals law
+country_event = {
+	id = Turkey.804
+	is_triggered_only = yes
+	title = Turkey.804.title
+	desc = Turkey.804.desc
+	picture = GFX_animal_act
+	fire_only_once = yes
+
+	trigger = {
+		tag = TUR
+		date > 2024.7.29
+		date < 2024.8.31
+		TUR_elected_government = yes
+		NOT = {
+			has_government = fascism
+			has_global_flag = TUR_MAFIATIC_TR
+			has_capitulated = yes
+		}
+	}
+
+	immediate = { set_country_flag = TUR_evf_Turkey_804 }
+
+	option = {
+		name = Turkey.804.a
+		ai_chance = { factor = 2 }
+
+		add_political_power = 50
+		add_stability = -0.02
+	}
+
+	option = {
+		name = Turkey.804.b
+		ai_chance = { factor = 1 }
+
+		set_temp_variable = { treasury_change = -0.5 }
+		modify_treasury_effect = yes
+		add_political_power = -25
+		add_stability = 0.01
+	}
+}
+
+# August 2024: the oath of the swords
+country_event = {
+	id = Turkey.805
+	is_triggered_only = yes
+	title = Turkey.805.title
+	desc = Turkey.805.desc
+	picture = GFX_erdogan_mil
+	fire_only_once = yes
+
+	trigger = {
+		tag = TUR
+		date > 2024.8.29
+		date < 2024.10.1
+		neutrality_neutral_muslim_brotherhood_are_in_power = yes
+		NOT = {
+			has_government = fascism
+			has_global_flag = TUR_MAFIATIC_TR
+			has_global_flag = ERDOGAN_NOT_ACHIEVED
+			has_capitulated = yes
+		}
+	}
+
+	immediate = { set_country_flag = TUR_evf_Turkey_805 }
+
+	option = {
+		name = Turkey.805.a
+		ai_chance = { factor = 2 }
+
+		army_experience = -5
+		add_political_power = 25
+		add_war_support = -0.03
+		set_temp_variable = { party_index = 3 }
+		set_temp_variable = { party_popularity_increase = 0.01 }
+		set_temp_variable = { temp_outlook_increase = 0.01 }
+		change_relative_party_popularity = yes
+	}
+
+	option = {
+		name = Turkey.805.b
+		ai_chance = { factor = 1 }
+
+		add_war_support = 0.02
+		add_political_power = -50
+		set_temp_variable = { party_index = 12 }
+		set_temp_variable = { party_popularity_increase = -0.01 }
+		set_temp_variable = { temp_outlook_increase = -0.01 }
+		change_relative_party_popularity = yes
+	}
+}
+
+# September 2024: the BRICS application
+country_event = {
+	id = Turkey.806
+	is_triggered_only = yes
+	title = Turkey.806.title
+	desc = Turkey.806.desc
+	picture = GFX_RAJ_brics_tower
+	fire_only_once = yes
+
+	trigger = {
+		tag = TUR
+		date > 2024.9.1
+		date < 2024.10.3
+		has_idea = NATO_member
+		country_exists = SOV
+		country_exists = CHI
+		country_exists = USA
+		NOT = { has_war_with = SOV }
+		NOT = { has_war_with = CHI }
+		NOT = { has_war_with = USA }
+		neutrality_neutral_muslim_brotherhood_are_in_power = yes
+		NOT = {
+			has_government = fascism
+			has_global_flag = TUR_MAFIATIC_TR
+			has_global_flag = ERDOGAN_NOT_ACHIEVED
+			has_capitulated = yes
+		}
+	}
+
+	immediate = { set_country_flag = TUR_evf_Turkey_806 }
+
+	option = {
+		name = Turkey.806.a
+		ai_chance = { factor = 1 }
+
+		add_political_power = 25
+		if = {
+			limit = { country_exists = SOV }
+			SOV = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+		}
+		if = {
+			limit = { country_exists = CHI }
+			CHI = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+		}
+		if = {
+			limit = { country_exists = USA }
+			USA = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+		}
+	}
+
+	option = {
+		name = Turkey.806.b
+		ai_chance = { factor = 2 }
+
+		add_political_power = 50
+	}
+
+	option = {
+		name = Turkey.806.c
+		ai_chance = { factor = 1 }
+
+		add_political_power = -25
+		if = {
+			limit = { country_exists = USA }
+			USA = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+		}
+	}
+}
+
+# October 2024: the death of Fethullah Gülen
+country_event = {
+	id = Turkey.807
+	is_triggered_only = yes
+	title = Turkey.807.title
+	desc = Turkey.807.desc
+	picture = GFX_gulens_house
+	fire_only_once = yes
+
+	trigger = {
+		tag = TUR
+		date > 2024.10.19
+		date < 2024.11.21
+		NOT = { has_completed_focus = MIT_suicide_the_gulen }
+		NOT = { has_capitulated = yes }
+	}
+
+	immediate = { set_country_flag = TUR_evf_Turkey_807 }
+
+	option = {
+		name = Turkey.807.a
+		ai_chance = { factor = 1 }
+
+		add_stability = 0.01
+		add_political_power = 15
+	}
+}
+
+# December 2024: the Ankara Declaration of Somalia and Ethiopia
+country_event = {
+	id = Turkey.808
+	is_triggered_only = yes
+	title = Turkey.808.title
+	desc = Turkey.808.desc
+	picture = GFX_somalian_civil_war
+	fire_only_once = yes
+
+	trigger = {
+		tag = TUR
+		date > 2024.12.10
+		date < 2025.1.12
+		has_completed_focus = TUR_akp_turksom
+		country_exists = SOM
+		country_exists = ETH
+		SOM = { NOT = { has_war_with = ETH } }
+		NOT = { has_war_with = SOM }
+		NOT = { has_war_with = ETH }
+		neutrality_neutral_muslim_brotherhood_are_in_power = yes
+		NOT = {
+			has_government = fascism
+			has_global_flag = TUR_MAFIATIC_TR
+			has_global_flag = ERDOGAN_NOT_ACHIEVED
+			has_capitulated = yes
+		}
+	}
+
+	immediate = { set_country_flag = TUR_evf_Turkey_808 }
+
+	option = {
+		name = Turkey.808.a
+		ai_chance = { factor = 1 }
+
+		add_political_power = 50
+		if = {
+			limit = { country_exists = SOM }
+			SOM = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+		}
+		if = {
+			limit = { country_exists = ETH }
+			ETH = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+		}
+	}
+}
+
+# April 2025: the spring frost
+country_event = {
+	id = Turkey.809
+	is_triggered_only = yes
+	title = Turkey.809.title
+	desc = Turkey.809.desc
+	picture = GFX_marketplace
+	fire_only_once = yes
+
+	trigger = {
+		tag = TUR
+		date > 2025.4.12
+		date < 2025.5.14
+		NOT = { has_capitulated = yes }
+	}
+
+	immediate = { set_country_flag = TUR_evf_Turkey_809 }
+
+	option = {
+		name = Turkey.809.a
+		ai_chance = { factor = 2 }
+
+		set_temp_variable = { treasury_change = -1 }
+		modify_treasury_effect = yes
+		add_stability = 0.01
+	}
+
+	option = {
+		name = Turkey.809.b
+		ai_chance = { factor = 1 }
+
+		add_stability = -0.02
+		if = {
+			limit = { has_variable = ruling_party }
+			set_temp_variable = { party_index = ruling_party }
+			set_temp_variable = { party_popularity_increase = -0.01 }
+			set_temp_variable = { temp_outlook_increase = -0.01 }
+			change_relative_party_popularity = yes
+		}
+	}
+}
+
+# May 2025: Russia and Ukraine talk in Istanbul
+country_event = {
+	id = Turkey.810
+	is_triggered_only = yes
+	title = Turkey.810.title
+	desc = Turkey.810.desc
+	picture = GFX_istanbul_peace_meetings
+	fire_only_once = yes
+
+	trigger = {
+		tag = TUR
+		date > 2025.5.15
+		date < 2025.6.17
+		country_exists = SOV
+		country_exists = UKR
+		SOV = { has_war_with = UKR }
+		NOT = { has_war_with = SOV }
+		NOT = { has_war_with = UKR }
+		TUR_elected_government = yes
+		NOT = {
+			has_government = fascism
+			has_global_flag = TUR_MAFIATIC_TR
+			has_capitulated = yes
+		}
+	}
+
+	immediate = { set_country_flag = TUR_evf_Turkey_810 }
+
+	option = {
+		name = Turkey.810.a
+		ai_chance = { factor = 1 }
+
+		if = {
+			limit = { has_completed_focus = TUR_akp_grain_corridor }
+			add_political_power = 100
+		}
+		else = { add_political_power = 50 }
+		if = {
+			limit = { country_exists = SOV }
+			SOV = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+		}
+		if = {
+			limit = { country_exists = UKR }
+			UKR = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+		}
+	}
+}
+
+# October 2025: a new president in Northern Cyprus
+country_event = {
+	id = Turkey.811
+	is_triggered_only = yes
+	title = Turkey.811.title
+	desc = Turkey.811.desc
+	picture = GFX_announcement_about_building_palace_to_north_cyprus
+	fire_only_once = yes
+
+	trigger = {
+		tag = TUR
+		date > 2025.10.18
+		date < 2025.11.20
+		country_exists = CYP
+		neutrality_neutral_muslim_brotherhood_are_in_power = yes
+		NOT = {
+			has_government = fascism
+			has_global_flag = TUR_MAFIATIC_TR
+			has_global_flag = ERDOGAN_NOT_ACHIEVED
+			has_capitulated = yes
+		}
+	}
+
+	immediate = { set_country_flag = TUR_evf_Turkey_811 }
+
+	option = {
+		name = Turkey.811.a
+		ai_chance = { factor = 2 }
+
+		add_stability = 0.01
+		set_temp_variable = { party_index = 20 }
+		set_temp_variable = { party_popularity_increase = -0.01 }
+		set_temp_variable = { temp_outlook_increase = -0.01 }
+		change_relative_party_popularity = yes
+		if = {
+			limit = { country_exists = CYP }
+			CYP = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+		}
+		if = {
+			limit = { country_exists = GRE }
+			GRE = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+		}
+	}
+
+	option = {
+		name = Turkey.811.b
+		ai_chance = { factor = 1 }
+
+		add_war_support = 0.01
+		set_temp_variable = { party_index = 20 }
+		set_temp_variable = { party_popularity_increase = 0.01 }
+		set_temp_variable = { temp_outlook_increase = 0.01 }
+		change_relative_party_popularity = yes
+		if = {
+			limit = { country_exists = CYP }
+			CYP = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+		}
+	}
+}
+
+# October 2025: the Eurofighter deal
+country_event = {
+	id = Turkey.812
+	is_triggered_only = yes
+	title = Turkey.812.title
+	desc = Turkey.812.desc
+	picture = GFX_f-35
+	fire_only_once = yes
+
+	trigger = {
+		tag = TUR
+		date > 2025.10.26
+		date < 2025.11.28
+		country_exists = ENG
+		NOT = { has_war_with = ENG }
+		TUR_elected_government = yes
+		NOT = {
+			has_government = fascism
+			has_global_flag = TUR_MAFIATIC_TR
+			has_capitulated = yes
+		}
+	}
+
+	immediate = { set_country_flag = TUR_evf_Turkey_812 }
+
+	option = {
+		name = Turkey.812.a
+		ai_chance = { factor = 1 }
+
+		air_experience = 25
+		set_temp_variable = { treasury_change = -10 }
+		modify_treasury_effect = yes
+		if = {
+			limit = { country_exists = ENG }
+			ENG = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+		}
+	}
+
+	option = {
+		name = Turkey.812.b
+		ai_chance = { factor = 1 }
+
+		air_experience = 10
+		add_political_power = 25
+	}
+}
+
+# November 2025: the C-130 crash in Georgia
+country_event = {
+	id = Turkey.813
+	is_triggered_only = yes
+	title = Turkey.813.title
+	desc = Turkey.813.desc
+	picture = GFX_sehit
+	fire_only_once = yes
+
+	trigger = {
+		tag = TUR
+		date > 2025.11.10
+		date < 2025.12.12
+		country_exists = GEO
+		NOT = { has_war_with = GEO }
+		NOT = { has_capitulated = yes }
+	}
+
+	immediate = { set_country_flag = TUR_evf_Turkey_813 }
+
+	option = {
+		name = Turkey.813.a
+		ai_chance = { factor = 1 }
+
+		add_stability = -0.01
+		add_war_support = 0.01
+	}
+}
+
+# November 2025: tankers hit in the Black Sea
+country_event = {
+	id = Turkey.814
+	is_triggered_only = yes
+	title = Turkey.814.title
+	desc = Turkey.814.desc
+	picture = GFX_prestige_tanker
+	fire_only_once = yes
+
+	trigger = {
+		tag = TUR
+		date > 2025.11.27
+		date < 2025.12.29
+		country_exists = SOV
+		country_exists = UKR
+		SOV = { has_war_with = UKR }
+		NOT = { has_war_with = SOV }
+		NOT = { has_war_with = UKR }
+		NOT = { has_capitulated = yes }
+	}
+
+	immediate = { set_country_flag = TUR_evf_Turkey_814 }
+
+	option = {
+		name = Turkey.814.a
+		ai_chance = { factor = 1 }
+
+		navy_experience = 10
+		set_temp_variable = { treasury_change = -0.5 }
+		modify_treasury_effect = yes
+		add_war_support = 0.01
+	}
+
+	option = {
+		name = Turkey.814.b
+		ai_chance = { factor = 1 }
+
+		add_political_power = 25
+		if = {
+			limit = { country_exists = SOV }
+			SOV = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+		}
+		if = {
+			limit = { country_exists = UKR }
+			UKR = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+		}
+	}
+}
+
+# December 2025: the raid in Yalova
+country_event = {
+	id = Turkey.815
+	is_triggered_only = yes
+	title = Turkey.815.title
+	desc = Turkey.815.desc
+	picture = GFX_bank_operations
+	fire_only_once = yes
+
+	trigger = {
+		tag = TUR
+		date > 2025.12.28
+		date < 2026.1.30
+		NOT = { has_capitulated = yes }
+	}
+
+	immediate = { set_country_flag = TUR_evf_Turkey_815 }
+
+	option = {
+		name = Turkey.815.a
+		ai_chance = { factor = 1 }
+
+		add_war_support = 0.01
+		add_stability = -0.01
+		set_temp_variable = { treasury_change = -0.1 }
+		modify_treasury_effect = yes
+	}
+}
+
+# March 2026: the Halkbank case
+country_event = {
+	id = Turkey.816
+	is_triggered_only = yes
+	title = Turkey.816.title
+	desc = Turkey.816.desc
+	picture = GFX_court
+	fire_only_once = yes
+
+	trigger = {
+		tag = TUR
+		date > 2026.3.8
+		date < 2026.4.10
+		country_exists = USA
+		NOT = { has_war_with = USA }
+		TUR_elected_government = yes
+		NOT = {
+			has_government = fascism
+			has_global_flag = TUR_MAFIATIC_TR
+			has_capitulated = yes
+		}
+	}
+
+	immediate = { set_country_flag = TUR_evf_Turkey_816 }
+
+	option = {
+		name = Turkey.816.a
+		ai_chance = { factor = 1 }
+
+		set_temp_variable = { treasury_change = 3 }
+		modify_treasury_effect = yes
+		if = {
+			limit = { country_exists = USA }
+			USA = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+		}
+	}
+}
+
+# April 2026: security in schools. No place, person or detail of the attacks is named.
+country_event = {
+	id = Turkey.817
+	is_triggered_only = yes
+	title = Turkey.817.title
+	desc = Turkey.817.desc
+	picture = GFX_tbmm_100
+	fire_only_once = yes
+
+	trigger = {
+		tag = TUR
+		date > 2026.4.15
+		date < 2026.5.17
+		NOT = { has_capitulated = yes }
+	}
+
+	immediate = { set_country_flag = TUR_evf_Turkey_817 }
+
+	option = {
+		name = Turkey.817.a
+		ai_chance = { factor = 1 }
+
+		set_temp_variable = { treasury_change = -1 }
+		modify_treasury_effect = yes
+		add_stability = 0.01
+	}
+
+	option = {
+		name = Turkey.817.b
+		ai_chance = { factor = 1 }
+
+		add_political_power = -50
+		add_stability = 0.02
+	}
+}
+
+# April 2026: social media from the age of fifteen
+country_event = {
+	id = Turkey.818
+	is_triggered_only = yes
+	title = Turkey.818.title
+	desc = Turkey.818.desc
+	picture = GFX_instagram
+	fire_only_once = yes
+
+	trigger = {
+		tag = TUR
+		date > 2026.4.21
+		date < 2026.5.23
+		TUR_elected_government = yes
+		NOT = {
+			has_government = fascism
+			has_global_flag = TUR_MAFIATIC_TR
+			has_capitulated = yes
+		}
+	}
+
+	immediate = { set_country_flag = TUR_evf_Turkey_818 }
+
+	option = {
+		name = Turkey.818.a
+		ai_chance = { factor = 2 }
+
+		add_political_power = 25
+		add_stability = 0.01
+	}
+
+	option = {
+		name = Turkey.818.b
+		ai_chance = { factor = 1 }
+
+		set_temp_variable = { treasury_change = -0.5 }
+		modify_treasury_effect = yes
+		add_stability = 0.01
+	}
+}
+
+# August-September 2026: the Iraq package
+country_event = {
+	id = Turkey.819
+	is_triggered_only = yes
+	title = Turkey.819.title
+	desc = Turkey.819.desc
+	picture = GFX_generic_factory
+	fire_only_once = yes
+
+	trigger = {
+		tag = TUR
+		date > 2026.7.31
+		date < 2026.10.2
+		country_exists = IRQ
+		NOT = { has_war_with = IRQ }
+		TUR_elected_government = yes
+		NOT = {
+			has_government = fascism
+			has_global_flag = TUR_MAFIATIC_TR
+			has_capitulated = yes
+		}
+	}
+
+	immediate = { set_country_flag = TUR_evf_Turkey_819 }
+
+	option = {
+		name = Turkey.819.a
+		ai_chance = { factor = 2 }
+
+		set_temp_variable = { treasury_change = 3 }
+		modify_treasury_effect = yes
+		add_war_support = -0.01
+		if = {
+			limit = { country_exists = IRQ }
+			IRQ = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+		}
+	}
+
+	option = {
+		name = Turkey.819.b
+		ai_chance = { factor = 1 }
+
+		add_war_support = 0.01
+		set_temp_variable = { treasury_change = -3 }
+		modify_treasury_effect = yes
+		if = {
+			limit = { country_exists = IRQ }
+			IRQ = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+		}
+	}
+}
+
+# October 2026: a trustee for an opposition broadcaster. No channel or person is named.
+country_event = {
+	id = Turkey.820
+	is_triggered_only = yes
+	title = Turkey.820.title
+	desc = Turkey.820.desc
+	picture = GFX_court
+	fire_only_once = yes
+
+	trigger = {
+		tag = TUR
+		date > 2026.10.13
+		date < 2026.11.15
+		NOT = { has_completed_focus = CHP_free_press }
+		neutrality_neutral_muslim_brotherhood_are_in_power = yes
+		NOT = {
+			has_government = fascism
+			has_global_flag = TUR_MAFIATIC_TR
+			has_global_flag = ERDOGAN_NOT_ACHIEVED
+			has_capitulated = yes
+		}
+	}
+
+	immediate = { set_country_flag = TUR_evf_Turkey_820 }
+
+	option = {
+		name = Turkey.820.a
+		ai_chance = { factor = 2 }
+
+		add_political_power = 50
+		add_stability = -0.03
+		set_temp_variable = { party_index = 3 }
+		set_temp_variable = { party_popularity_increase = 0.01 }
+		set_temp_variable = { temp_outlook_increase = 0.01 }
+		change_relative_party_popularity = yes
+	}
+
+	option = {
+		name = Turkey.820.b
+		ai_chance = { factor = 1 }
+
+		add_political_power = -50
+		add_stability = 0.01
+	}
+}
+
+# October 2026: eastern Libya approves the maritime deal
+country_event = {
+	id = Turkey.821
+	is_triggered_only = yes
+	title = Turkey.821.title
+	desc = Turkey.821.desc
+	picture = GFX_turkish_greek_naval_enemy
+	fire_only_once = yes
+
+	trigger = {
+		tag = TUR
+		date > 2026.10.19
+		date < 2026.11.21
+		has_completed_focus = TUR_akp_libya
+		country_exists = LBA
+		NOT = { has_war_with = LBA }
+		LBA = { has_civil_war = no }
+		neutrality_neutral_muslim_brotherhood_are_in_power = yes
+		NOT = {
+			has_government = fascism
+			has_global_flag = TUR_MAFIATIC_TR
+			has_global_flag = ERDOGAN_NOT_ACHIEVED
+			has_capitulated = yes
+		}
+	}
+
+	immediate = { set_country_flag = TUR_evf_Turkey_821 }
+
+	option = {
+		name = Turkey.821.a
+		ai_chance = { factor = 1 }
+
+		add_war_support = 0.02
+		add_political_power = 50
+		if = {
+			limit = { country_exists = LBA }
+			LBA = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+		}
+		if = {
+			limit = { country_exists = GRE }
+			GRE = { add_opinion_modifier = { target = ROOT modifier = diplomatic_insults } }
+		}
+	}
+}
+
+# November 2026: COP31 in Antalya
+country_event = {
+	id = Turkey.822
+	is_triggered_only = yes
+	title = Turkey.822.title
+	desc = Turkey.822.desc
+	picture = GFX_UN_climate_change
+	fire_only_once = yes
+
+	trigger = {
+		tag = TUR
+		date > 2026.11.8
+		date < 2026.12.10
+		has_war = no
+		NOT = { has_capitulated = yes }
+	}
+
+	immediate = { set_country_flag = TUR_evf_Turkey_822 }
+
+	option = {
+		name = Turkey.822.a
+		ai_chance = { factor = 1 }
+
+		add_political_power = -50
+		add_stability = 0.02
+		if = {
+			limit = { country_exists = GER }
+			GER = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+		}
+		if = {
+			limit = { country_exists = FRA }
+			FRA = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+		}
+	}
+
+	option = {
+		name = Turkey.822.b
+		ai_chance = { factor = 2 }
+
+		add_political_power = 50
+		set_temp_variable = { treasury_change = -0.5 }
+		modify_treasury_effect = yes
+	}
+}
+
+# November 2026: the steelworks explosion in Aliaga. The company is not named.
+country_event = {
+	id = Turkey.823
+	is_triggered_only = yes
+	title = Turkey.823.title
+	desc = Turkey.823.desc
+	picture = GFX_fireworks_factory
+	fire_only_once = yes
+
+	trigger = {
+		tag = TUR
+		date > 2026.11.8
+		date < 2026.12.10
+		NOT = { has_capitulated = yes }
+	}
+
+	immediate = { set_country_flag = TUR_evf_Turkey_823 }
+
+	option = {
+		name = Turkey.823.a
+		ai_chance = { factor = 2 }
+
+		add_political_power = -50
+		set_temp_variable = { treasury_change = -0.5 }
+		modify_treasury_effect = yes
+		add_stability = 0.01
+	}
+
+	option = {
+		name = Turkey.823.b
+		ai_chance = { factor = 1 }
+
+		add_stability = -0.03
 	}
 }

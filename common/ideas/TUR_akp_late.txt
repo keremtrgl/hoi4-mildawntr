@@ -52,6 +52,26 @@ ideas = {
 				stability_factor = 0.01
 			}
 		}
+		TUR_akp_sakarya_gas_idea_2 = {
+			picture = generic_infrastructure
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				tax_gain_multiplier_modifier = 0.04
+				stability_factor = 0.02
+			}
+		}
+		TUR_akp_family_decade_idea = {
+			picture = family_supports
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				monthly_population = 0.05
+				consumer_goods_factor = 0.01
+			}
+		}
 		TUR_akp_caatsa_idea = {
 			picture = embargo
 			allowed = { original_tag = TUR }

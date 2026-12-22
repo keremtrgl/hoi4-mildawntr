@@ -1,0 +1,260 @@
+# Content for a government of another party than the AKP. Events: events/TUR_power_events.txt.
+# Runs every month from on_monthly_TUR. A change of the ruling party opens with TUR_power.1; after that one event of the
+# pool follows about every four months, each of them once per game.
+TUR_power_monthly = {
+	if = {
+		limit = {
+			OR = {
+				check_variable = { ruling_party = 12 }
+				has_completed_focus = TUR_AKP_victory
+			}
+			NOT = { has_country_flag = TUR_akp_has_ruled }
+		}
+		set_country_flag = TUR_akp_has_ruled
+	}
+	if = {
+		limit = { NOT = { has_variable = TUR_power_party } }
+		# first month of the game, or a save from before 2.0.3-TUR.21: nothing has changed yet
+		set_variable = { TUR_power_party = ruling_party }
+	}
+	else_if = {
+		limit = { NOT = { check_variable = { TUR_power_party = ruling_party } } }
+		set_variable = { TUR_power_party = ruling_party }
+		clr_country_flag = TUR_power_in_office
+		set_country_flag = TUR_power_in_office
+		if = {
+			limit = { TUR_elected_opposition_government = yes }
+			set_country_flag = { flag = TUR_power_wait value = 1 days = 100 }
+			country_event = TUR_power.1
+		}
+	}
+	else_if = {
+		limit = {
+			TUR_elected_opposition_government = yes
+			NOT = { has_country_flag = TUR_power_wait }
+			date > 2002.12.1
+		}
+		if = {
+			limit = {
+				NOT = { has_country_flag = TUR_power_seen_2 }
+				has_country_flag = TUR_akp_has_ruled
+				date > 2010.1.1
+			}
+			set_country_flag = TUR_power_seen_2
+			set_country_flag = { flag = TUR_power_wait value = 1 days = 120 }
+			country_event = TUR_power.2
+		}
+		else_if = {
+			limit = {
+				NOT = { has_country_flag = TUR_power_seen_14 }
+				check_variable = { ruling_party = 3 }
+				date > 2018.6.24
+				NOT = { has_completed_focus = CHP_table_governs }
+			}
+			set_country_flag = TUR_power_seen_14
+			set_country_flag = { flag = TUR_power_wait value = 1 days = 120 }
+			country_event = TUR_power.14
+		}
+		else_if = {
+			limit = {
+				NOT = { has_country_flag = TUR_power_seen_16 }
+				check_variable = { ruling_party = 1 }
+				date > 2017.10.25
+			}
+			set_country_flag = TUR_power_seen_16
+			set_country_flag = { flag = TUR_power_wait value = 1 days = 120 }
+			country_event = TUR_power.16
+		}
+		else_if = {
+			limit = {
+				NOT = { has_country_flag = TUR_power_seen_17 }
+				check_variable = { ruling_party = 20 }
+			}
+			set_country_flag = TUR_power_seen_17
+			set_country_flag = { flag = TUR_power_wait value = 1 days = 120 }
+			country_event = TUR_power.17
+		}
+		else_if = {
+			limit = {
+				NOT = { has_country_flag = TUR_power_seen_18 }
+				OR = {
+					check_variable = { ruling_party = 2 }
+					check_variable = { ruling_party = 16 }
+				}
+				date > 2002.12.1
+			}
+			set_country_flag = TUR_power_seen_18
+			set_country_flag = { flag = TUR_power_wait value = 1 days = 120 }
+			country_event = TUR_power.18
+		}
+		else_if = {
+			limit = {
+				NOT = { has_country_flag = TUR_power_seen_19 }
+				check_variable = { ruling_party = 13 }
+			}
+			set_country_flag = TUR_power_seen_19
+			set_country_flag = { flag = TUR_power_wait value = 1 days = 120 }
+			country_event = TUR_power.19
+		}
+		else_if = {
+			limit = {
+				NOT = { has_country_flag = TUR_power_seen_12 }
+				has_country_flag = TUR_akp_has_ruled
+			}
+			set_country_flag = TUR_power_seen_12
+			set_country_flag = { flag = TUR_power_wait value = 1 days = 120 }
+			country_event = TUR_power.12
+		}
+		else_if = {
+			limit = {
+				NOT = { has_country_flag = TUR_power_seen_5 }
+				NOT = { has_completed_focus = CHP_grant_central_banks_independence }
+				date > 2003.1.1
+			}
+			set_country_flag = TUR_power_seen_5
+			set_country_flag = { flag = TUR_power_wait value = 1 days = 120 }
+			country_event = TUR_power.5
+		}
+		else_if = {
+			limit = {
+				NOT = { has_country_flag = TUR_power_seen_3 }
+				NOT = { has_completed_focus = CHP_leave_the_palace }
+				date > 2014.10.30
+				has_country_flag = TUR_akp_has_ruled
+			}
+			set_country_flag = TUR_power_seen_3
+			set_country_flag = { flag = TUR_power_wait value = 1 days = 120 }
+			country_event = TUR_power.3
+		}
+		else_if = {
+			limit = {
+				NOT = { has_country_flag = TUR_power_seen_6 }
+				OR = {
+					has_idea = syrian_immigration
+					has_idea = syrian_immigration_acted
+				}
+				NOT = { has_completed_focus = CHP_refugee_return }
+				country_exists = SYR
+				NOT = { has_war_with = SYR }
+			}
+			set_country_flag = TUR_power_seen_6
+			set_country_flag = { flag = TUR_power_wait value = 1 days = 120 }
+			country_event = TUR_power.6
+		}
+		else_if = {
+			limit = {
+				NOT = { has_country_flag = TUR_power_seen_15 }
+				check_variable = { ruling_party = 3 }
+				date > 2003.1.1
+			}
+			set_country_flag = TUR_power_seen_15
+			set_country_flag = { flag = TUR_power_wait value = 1 days = 120 }
+			country_event = TUR_power.15
+		}
+		else_if = {
+			limit = {
+				NOT = { has_country_flag = TUR_power_seen_4 }
+				has_country_flag = TUR_akp_has_ruled
+				date > 2016.9.1
+				has_global_flag = coup_attempt_tur
+			}
+			set_country_flag = TUR_power_seen_4
+			set_country_flag = { flag = TUR_power_wait value = 1 days = 120 }
+			country_event = TUR_power.4
+		}
+		else_if = {
+			limit = {
+				NOT = { has_country_flag = TUR_power_seen_8 }
+				OR = {
+					has_idea = TUR_akp_presidential_system_idea
+					has_idea = TUR_akp_new_turkey_idea
+					AND = {
+						date > 2018.7.9
+						has_country_flag = TUR_akp_has_ruled
+					}
+				}
+				NOT = { has_idea = CHP_strong_parliament_idea }
+				NOT = { has_completed_focus = CHP_restore_prime_minister }
+				NOT = { has_completed_focus = CHP_strengthened_parliament }
+			}
+			set_country_flag = TUR_power_seen_8
+			set_country_flag = { flag = TUR_power_wait value = 1 days = 120 }
+			country_event = TUR_power.8
+		}
+		else_if = {
+			limit = {
+				NOT = { has_country_flag = TUR_power_seen_10 }
+				OR = {
+					has_idea = TUR_akp_ppp_guarantees
+					AND = {
+						date > 2018.1.1
+						has_country_flag = TUR_akp_has_ruled
+					}
+				}
+			}
+			set_country_flag = TUR_power_seen_10
+			set_country_flag = { flag = TUR_power_wait value = 1 days = 120 }
+			country_event = TUR_power.10
+		}
+		else_if = {
+			limit = {
+				NOT = { has_country_flag = TUR_power_seen_11 }
+				has_country_flag = TUR_has_s400
+				has_idea = NATO_member
+				country_exists = USA
+				country_exists = SOV
+				NOT = { has_war_with = USA }
+				NOT = { has_war_with = SOV }
+				NOT = { has_country_flag = TUR_evf_Turkey_780 }
+			}
+			set_country_flag = TUR_power_seen_11
+			set_country_flag = { flag = TUR_power_wait value = 1 days = 120 }
+			country_event = TUR_power.11
+		}
+		else_if = {
+			limit = {
+				NOT = { has_country_flag = TUR_power_seen_7 }
+				date > 2005.10.3
+				NOT = { has_idea = EU_member }
+				NOT = { has_completed_focus = CHP_visa_free_europe }
+				NOT = { has_global_flag = GAME_RULE_eu_disabled }
+				country_exists = GER
+				country_exists = FRA
+				NOT = { has_war_with = GER }
+				NOT = { has_war_with = FRA }
+			}
+			set_country_flag = TUR_power_seen_7
+			set_country_flag = { flag = TUR_power_wait value = 1 days = 120 }
+			country_event = TUR_power.7
+		}
+		else_if = {
+			limit = {
+				NOT = { has_country_flag = TUR_power_seen_9 }
+				has_country_flag = TUR_akp_has_ruled
+				date > 2019.12.10
+				NOT = { has_completed_focus = CHP_free_political_prisoners }
+			}
+			set_country_flag = TUR_power_seen_9
+			set_country_flag = { flag = TUR_power_wait value = 1 days = 120 }
+			country_event = TUR_power.9
+		}
+		else_if = {
+			limit = {
+				NOT = { has_country_flag = TUR_power_seen_13 }
+				NOT = { has_completed_focus = CHP_free_press }
+			}
+			set_country_flag = TUR_power_seen_13
+			set_country_flag = { flag = TUR_power_wait value = 1 days = 120 }
+			country_event = TUR_power.13
+		}
+		else_if = {
+			limit = {
+				NOT = { has_country_flag = TUR_power_seen_20 }
+				has_country_flag = { flag = TUR_power_in_office days > 730 }
+			}
+			set_country_flag = TUR_power_seen_20
+			set_country_flag = { flag = TUR_power_wait value = 1 days = 120 }
+			country_event = TUR_power.20
+		}
+	}
+}

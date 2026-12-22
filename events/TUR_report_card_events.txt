@@ -1,0 +1,67 @@
+add_namespace = TUR_report_card
+
+# The report card. Sent to the player by TUR_report_card_election (common/scripted_effects/TUR_report_card.txt) when a
+# general election is called. The last option stops it for good.
+country_event = {
+	id = TUR_report_card.1
+	title = TUR_report_card.1.t
+	desc = TUR_report_card.1.d
+	picture = GFX_questioning_the_election_security
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_report_card.1.a
+		trigger = { check_variable = { TUR_card_score > 2 } }
+		log = "[GetDateText]: [This.GetName]: TUR_report_card.1.a executed"
+		ai_chance = { base = 2 }
+		set_temp_variable = { party_index = ruling_party }
+		set_temp_variable = { party_popularity_increase = 0.03 }
+		set_temp_variable = { temp_outlook_increase = 0.03 }
+		change_relative_party_popularity = yes
+		hidden_effect = { TUR_report_card_store = yes }
+	}
+
+	option = {
+		name = TUR_report_card.1.b
+		log = "[GetDateText]: [This.GetName]: TUR_report_card.1.b executed"
+		ai_chance = { base = 1 }
+		set_temp_variable = { treasury_change = -5 }
+		modify_treasury_effect = yes
+		set_temp_variable = { party_index = ruling_party }
+		set_temp_variable = { party_popularity_increase = 0.02 }
+		set_temp_variable = { temp_outlook_increase = 0.02 }
+		change_relative_party_popularity = yes
+		hidden_effect = { TUR_report_card_store = yes }
+	}
+
+	option = {
+		name = TUR_report_card.1.c
+		log = "[GetDateText]: [This.GetName]: TUR_report_card.1.c executed"
+		ai_chance = { base = 1 }
+		add_war_support = 0.02
+		add_stability = -0.02
+		set_temp_variable = { party_index = ruling_party }
+		set_temp_variable = { party_popularity_increase = 0.01 }
+		set_temp_variable = { temp_outlook_increase = 0.01 }
+		change_relative_party_popularity = yes
+		hidden_effect = { TUR_report_card_store = yes }
+	}
+
+	option = {
+		name = TUR_report_card.1.d
+		log = "[GetDateText]: [This.GetName]: TUR_report_card.1.d executed"
+		ai_chance = { base = 1 }
+		add_stability = 0.02
+		add_political_power = -25
+		hidden_effect = { TUR_report_card_store = yes }
+	}
+
+	option = {
+		name = TUR_report_card.1.e
+		log = "[GetDateText]: [This.GetName]: TUR_report_card.1.e executed"
+		ai_chance = { base = 0 }
+		custom_effect_tooltip = TUR_report_card_silence_tt
+		hidden_effect = { set_country_flag = TUR_report_card_silenced }
+		hidden_effect = { TUR_report_card_store = yes }
+	}
+}

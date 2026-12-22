@@ -341,3 +341,29 @@ name_en = "Accept Istanbul's Verdict"
 desc_en = "We annulled the March vote and lost the rerun by eight hundred thousand. Whoever wins Istanbul wins Turkey, the president once said. We will congratulate the winner and learn the lesson."
 name_tr = "İstanbul'un Kararına Saygı"
 desc_tr = "Mart seçimini iptal ettirdik ve yenilenen seçimi sekiz yüz bin oyla kaybettik. Cumhurbaşkanı bir zamanlar İstanbul'u kazanan Türkiye'yi kazanır demişti. Kazananı kutlayıp dersimizi alacağız."
+
+[[focus]]
+id = "TUR_akp_family_decade"
+x = 52
+y = 26
+cost = "medium"
+prerequisites = [["TUR_akp_diyanet"]]
+icon = "family"
+filters = ["FOCUS_FILTER_STABILITY"]
+available = """
+date > 2026.1.1
+"""
+reward = """
+add_timed_idea = { idea = TUR_akp_family_decade_idea days = 1095 }
+set_temp_variable = { treasury_change = -3 }
+modify_treasury_effect = yes
+set_temp_variable = { party_index = 12 }
+set_temp_variable = { party_popularity_increase = 0.01 }
+set_temp_variable = { temp_outlook_increase = 0.01 }
+change_relative_party_popularity = yes
+"""
+ai = 10
+name_en = "The Decade of the Family"
+desc_en = "For nine years fewer children have been born than the country needs to keep its size. The government declares 2026 to 2035 the Decade of Family and Population, with loans for newlyweds and money for every birth."
+name_tr = "Aile ve Nüfus On Yılı"
+desc_tr = "Doğurganlık dokuz yıldır yenilenme eşiğinin altında. Hükümet 2026-2035 arasını Aile ve Nüfus On Yılı ilan ediyor: yeni evlilere kredi, her doğuma destek."

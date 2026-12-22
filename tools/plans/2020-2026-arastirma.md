@@ -1,6 +1,6 @@
 # 2020-2026 araştırması: modda ne var, ne eklenebilir
 
-22 Aralık 2026. Bu dosya yalnızca nottur; modda hiçbir şey değiştirilmedi.
+22 Aralık 2026. Bu dosya nottur. Güncelleme: ilk 15 konu ve kalan 45 konu aynı gün moda eklendi (`Turkey.768`-`823`, 10 odak).
 
 ## 1. Kısa özet
 

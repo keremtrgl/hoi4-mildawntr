@@ -617,3 +617,123 @@ name_en = "One Syria, One Army"
 desc_en = "In January 2026 the Kurdish-led SDF agrees to join the Syrian army and state. Ankara has asked for this for years: only one army south of the border."
 name_tr = "Tek Suriye, Tek Ordu"
 desc_tr = "Ocak 2026'da SDG, Suriye ordusuna ve devletine katılmayı kabul ediyor. Ankara yıllardır bunu istiyordu: sınırın güneyinde tek bir ordu."
+
+[[focus]]
+id = "TUR_akp_armenia_trade"
+x = 2
+y = 24
+cost = "medium"
+prerequisites = [["TUR_akp_armenia_protocols"]]
+icon = "Trade_with_the_east"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
+available = """
+date > 2026.5.13
+country_exists = ARM
+country_exists = AZE
+NOT = { has_war_with = ARM }
+NOT = { has_war_with = AZE }
+ARM = { NOT = { has_war_with = AZE } }
+"""
+reward = """
+add_stability = 0.01
+add_political_power = 50
+163 = {
+	add_building_construction = {
+		type = infrastructure
+		level = 1
+		instant_build = yes
+	}
+}
+if = {
+	limit = { country_exists = ARM }
+	ARM = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+	add_opinion_modifier = { target = ARM modifier = new_embassies }
+}
+if = {
+	limit = { country_exists = AZE }
+	AZE = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+}
+"""
+ai = 10
+name_en = "The Door Opens a Crack"
+desc_en = "In May 2026 Turkey lifts the ban on direct trade with Armenia, seventeen years after the Zurich protocols. The gate at Alican is still closed. First come the goods, then the gate, and last of all the memories."
+name_tr = "Kapı Aralanıyor"
+desc_tr = "Mayıs 2026'da, Zürih protokollerinden on yedi yıl sonra, Türkiye Ermenistan'la doğrudan ticaretin önündeki engeli kaldırıyor. Alican kapısı hâlâ kapalı. Önce ticaret, sonra kapı, en son hafıza."
+
+[[focus]]
+id = "TUR_akp_somalia_drilling"
+x = 2
+y = 37
+cost = "medium"
+prerequisites = [["TUR_akp_turksom"]]
+icon = "oil_production2"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY", "FOCUS_FILTER_TURKISH_ECONOMY"]
+available = """
+date > 2026.4.9
+country_exists = SOM
+NOT = { has_war_with = SOM }
+"""
+reward = """
+set_temp_variable = { treasury_change = -3 }
+modify_treasury_effect = yes
+if = {
+	limit = { country_exists = SOM }
+	SOM = { add_opinion_modifier = { target = ROOT modifier = military_cooperation } }
+}
+random_list = {
+	50 = {
+		set_temp_variable = { treasury_change = 8 }
+		modify_treasury_effect = yes
+		add_stability = 0.02
+	}
+	50 = { navy_experience = 10 }
+}
+"""
+ai = 10
+name_en = "Curad-1"
+desc_en = "In April 2026 the drillship Çagri Bey arrives off Mogadishu for the first deep-sea well Turkey has ever drilled abroad. The sea there is about three and a half kilometres deep. Nobody knows yet whether there is oil under it."
+name_tr = "Curad-1"
+desc_tr = "Nisan 2026'da Çağrı Bey sondaj gemisi, Türkiye'nin yurt dışındaki ilk derin deniz kuyusu için Mogadişu açıklarına varıyor. Orada deniz yaklaşık üç buçuk kilometre derin. Altında petrol olup olmadığını henüz kimse bilmiyor."
+
+[[focus]]
+id = "TUR_akp_development_road"
+x = 2
+y = 40
+cost = "medium"
+prerequisites = [["TUR_akp_gaza_trade_halt"]]
+icon = "infrastructure_investments"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY", "FOCUS_FILTER_TURKISH_ECONOMY"]
+available = """
+date > 2024.4.22
+country_exists = IRQ
+NOT = { has_war_with = IRQ }
+"""
+reward = """
+set_temp_variable = { treasury_change = -5 }
+modify_treasury_effect = yes
+162 = {
+	add_building_construction = {
+		type = infrastructure
+		level = 1
+		instant_build = yes
+	}
+}
+if = {
+	limit = { country_exists = IRQ }
+	IRQ = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+	add_opinion_modifier = { target = IRQ modifier = new_embassies }
+}
+if = {
+	limit = { country_exists = QAT }
+	QAT = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+}
+if = {
+	limit = { country_exists = UAE }
+	UAE = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+}
+"""
+ai = 10
+name_en = "The Development Road"
+desc_en = "In April 2024 Turkey, Iraq, Qatar and the UAE agree to build a road and a railway of 1200 kilometres from the port of Faw near Basra to the Turkish border. When Suez is blocked, Europe should think of us."
+name_tr = "Kalkınma Yolu"
+desc_tr = "Nisan 2024'te Türkiye, Irak, Katar ve BAE, Basra yakınındaki Faw limanından Türkiye sınırına uzanan 1.200 kilometrelik kara ve demiryolu için anlaşıyor. Süveyş kapandığında Avrupa'nın aklına biz geleceğiz."

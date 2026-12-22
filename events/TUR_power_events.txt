@@ -1,0 +1,854 @@
+add_namespace = TUR_power
+
+# A government of another party after, or instead of, the AKP: CHP, IYI/DSP, MHP, ANAP, the liberals or the Genç Party.
+# TUR_power_monthly (common/scripted_effects/TUR_power.txt) sends them one at a time, about every four months.
+
+# A new elected government takes over (sent by TUR_power_monthly when the ruling party changes)
+country_event = {
+	id = TUR_power.1
+	title = TUR_power.1.t
+	desc = TUR_power.1.d
+	picture = GFX_tbmm
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_power.1.a
+		log = "[GetDateText]: [This.GetName]: TUR_power.1.a executed"
+		ai_chance = { base = 1 }
+		add_stability = 0.02
+		set_temp_variable = { party_index = ruling_party }
+		set_temp_variable = { party_popularity_increase = 0.01 }
+		set_temp_variable = { temp_outlook_increase = 0.01 }
+		change_relative_party_popularity = yes
+		set_temp_variable = { treasury_change = -2 }
+		modify_treasury_effect = yes
+	}
+
+	option = {
+		name = TUR_power.1.b
+		log = "[GetDateText]: [This.GetName]: TUR_power.1.b executed"
+		ai_chance = { base = 1 }
+		decrease_corruption = yes
+		add_political_power = -50
+	}
+
+	option = {
+		name = TUR_power.1.c
+		log = "[GetDateText]: [This.GetName]: TUR_power.1.c executed"
+		ai_chance = { base = 1 }
+		add_political_power = 100
+		add_stability = -0.01
+	}
+}
+
+# The books of the state
+country_event = {
+	id = TUR_power.2
+	title = TUR_power.2.t
+	desc = TUR_power.2.d
+	picture = GFX_turkish_national_bank
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_power.2.a
+		log = "[GetDateText]: [This.GetName]: TUR_power.2.a executed"
+		ai_chance = { base = 1 }
+		set_temp_variable = { party_index = ruling_party }
+		set_temp_variable = { party_popularity_increase = 0.01 }
+		set_temp_variable = { temp_outlook_increase = 0.01 }
+		change_relative_party_popularity = yes
+		set_temp_variable = { party_index = 12 }
+		set_temp_variable = { party_popularity_increase = -0.01 }
+		set_temp_variable = { temp_outlook_increase = -0.01 }
+		change_relative_party_popularity = yes
+		set_temp_variable = { treasury_change = -3 }
+		modify_treasury_effect = yes
+	}
+
+	option = {
+		name = TUR_power.2.b
+		log = "[GetDateText]: [This.GetName]: TUR_power.2.b executed"
+		ai_chance = { base = 1 }
+		add_political_power = -25
+		add_stability = 0.01
+	}
+}
+
+# The presidential complex
+country_event = {
+	id = TUR_power.3
+	title = TUR_power.3.t
+	desc = TUR_power.3.d
+	picture = GFX_erdogan_palace
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_power.3.a
+		log = "[GetDateText]: [This.GetName]: TUR_power.3.a executed"
+		ai_chance = { base = 2 }
+		add_stability = 0.02
+		set_temp_variable = { treasury_change = -1 }
+		modify_treasury_effect = yes
+	}
+
+	option = {
+		name = TUR_power.3.b
+		log = "[GetDateText]: [This.GetName]: TUR_power.3.b executed"
+		ai_chance = { base = 1 }
+		set_temp_variable = { treasury_change = 2 }
+		modify_treasury_effect = yes
+		set_temp_variable = { party_index = ruling_party }
+		set_temp_variable = { party_popularity_increase = 0.01 }
+		set_temp_variable = { temp_outlook_increase = 0.01 }
+		change_relative_party_popularity = yes
+	}
+
+	option = {
+		name = TUR_power.3.c
+		log = "[GetDateText]: [This.GetName]: TUR_power.3.c executed"
+		ai_chance = { base = 1 }
+		add_political_power = 50
+		set_temp_variable = { party_index = ruling_party }
+		set_temp_variable = { party_popularity_increase = -0.01 }
+		set_temp_variable = { temp_outlook_increase = -0.01 }
+		change_relative_party_popularity = yes
+	}
+}
+
+# People dismissed by emergency decree after 15 July
+country_event = {
+	id = TUR_power.4
+	title = TUR_power.4.t
+	desc = TUR_power.4.d
+	picture = GFX_resmi_gazete
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_power.4.a
+		log = "[GetDateText]: [This.GetName]: TUR_power.4.a executed"
+		ai_chance = { base = 2 }
+		add_stability = 0.02
+		add_political_power = -50
+		set_temp_variable = { treasury_change = -1 }
+		modify_treasury_effect = yes
+	}
+
+	option = {
+		name = TUR_power.4.b
+		log = "[GetDateText]: [This.GetName]: TUR_power.4.b executed"
+		ai_chance = { base = 1 }
+		add_stability = -0.01
+		set_temp_variable = { party_index = ruling_party }
+		set_temp_variable = { party_popularity_increase = 0.02 }
+		set_temp_variable = { temp_outlook_increase = 0.02 }
+		change_relative_party_popularity = yes
+		set_temp_variable = { treasury_change = -3 }
+		modify_treasury_effect = yes
+	}
+
+	option = {
+		name = TUR_power.4.c
+		log = "[GetDateText]: [This.GetName]: TUR_power.4.c executed"
+		ai_chance = { base = 1 }
+		add_political_power = 25
+		set_temp_variable = { party_index = ruling_party }
+		set_temp_variable = { party_popularity_increase = -0.01 }
+		set_temp_variable = { temp_outlook_increase = -0.01 }
+		change_relative_party_popularity = yes
+	}
+}
+
+# The independence of the central bank
+country_event = {
+	id = TUR_power.5
+	title = TUR_power.5.t
+	desc = TUR_power.5.d
+	picture = GFX_turkish_national_bank
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_power.5.a
+		log = "[GetDateText]: [This.GetName]: TUR_power.5.a executed"
+		ai_chance = { base = 2 }
+		set_temp_variable = { treasury_change = 5 }
+		modify_treasury_effect = yes
+		set_temp_variable = { party_index = ruling_party }
+		set_temp_variable = { party_popularity_increase = -0.01 }
+		set_temp_variable = { temp_outlook_increase = -0.01 }
+		change_relative_party_popularity = yes
+	}
+
+	option = {
+		name = TUR_power.5.b
+		log = "[GetDateText]: [This.GetName]: TUR_power.5.b executed"
+		ai_chance = { base = 1 }
+		set_temp_variable = { treasury_change = -5 }
+		modify_treasury_effect = yes
+		set_temp_variable = { party_index = ruling_party }
+		set_temp_variable = { party_popularity_increase = 0.02 }
+		set_temp_variable = { temp_outlook_increase = 0.02 }
+		change_relative_party_popularity = yes
+		add_stability = -0.01
+	}
+}
+
+# Syrian refugees under a new government
+country_event = {
+	id = TUR_power.6
+	title = TUR_power.6.t
+	desc = TUR_power.6.d
+	picture = GFX_refugees_turkey
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_power.6.a
+		log = "[GetDateText]: [This.GetName]: TUR_power.6.a executed"
+		ai_chance = { base = 2 }
+		if = {
+			limit = { has_idea = syrian_immigration }
+			swap_ideas = {
+				remove_idea = syrian_immigration
+				add_idea = syrian_immigration_acted
+			}
+		}
+		set_temp_variable = { treasury_change = -3 }
+		modify_treasury_effect = yes
+		add_political_power = -50
+		if = {
+			limit = { country_exists = SYR }
+			SYR = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+		}
+	}
+
+	option = {
+		name = TUR_power.6.b
+		log = "[GetDateText]: [This.GetName]: TUR_power.6.b executed"
+		ai_chance = { base = 1 }
+		set_temp_variable = { treasury_change = -2 }
+		modify_treasury_effect = yes
+		add_stability = 0.01
+		set_temp_variable = { modify_europeanism = 0.02 }
+		europeanism_change = yes
+		if = {
+			limit = { country_exists = GER }
+			GER = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+		}
+	}
+
+	option = {
+		name = TUR_power.6.c
+		log = "[GetDateText]: [This.GetName]: TUR_power.6.c executed"
+		ai_chance = { base = 1 }
+		add_war_support = 0.02
+		if = {
+			limit = { country_exists = GER }
+			GER = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+		}
+	}
+}
+
+# The accession talks
+country_event = {
+	id = TUR_power.7
+	title = TUR_power.7.t
+	desc = TUR_power.7.d
+	picture = GFX_european_union_flag
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_power.7.a
+		log = "[GetDateText]: [This.GetName]: TUR_power.7.a executed"
+		ai_chance = { base = 1 }
+		set_temp_variable = { modify_europeanism = 0.03 }
+		europeanism_change = yes
+		add_political_power = -50
+		if = {
+			limit = { country_exists = GER }
+			GER = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+		}
+		if = {
+			limit = { country_exists = FRA }
+			FRA = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+		}
+	}
+
+	option = {
+		name = TUR_power.7.b
+		log = "[GetDateText]: [This.GetName]: TUR_power.7.b executed"
+		ai_chance = { base = 1 }
+		set_temp_variable = { treasury_change = 4 }
+		modify_treasury_effect = yes
+		add_political_power = -25
+	}
+
+	option = {
+		name = TUR_power.7.c
+		log = "[GetDateText]: [This.GetName]: TUR_power.7.c executed"
+		ai_chance = { base = 1 }
+		add_war_support = 0.02
+		add_political_power = 25
+		if = {
+			limit = { country_exists = GER }
+			GER = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+		}
+		if = {
+			limit = { country_exists = FRA }
+			FRA = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+		}
+	}
+}
+
+# Back to a parliamentary system: the vote follows 45 days later
+country_event = {
+	id = TUR_power.8
+	title = TUR_power.8.t
+	desc = TUR_power.8.d
+	picture = GFX_tbmm
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_power.8.a
+		log = "[GetDateText]: [This.GetName]: TUR_power.8.a executed"
+		ai_chance = { base = 2 }
+		add_political_power = -50
+		custom_effect_tooltip = TUR_power_vote_tt
+		hidden_effect = {
+			random_list = {
+				65 = { country_event = { id = TUR_power.21 days = 45 } }
+				35 = { country_event = { id = TUR_power.22 days = 45 } }
+			}
+		}
+	}
+
+	option = {
+		name = TUR_power.8.b
+		log = "[GetDateText]: [This.GetName]: TUR_power.8.b executed"
+		ai_chance = { base = 1 }
+		add_political_power = 100
+		add_stability = -0.03
+		set_temp_variable = { party_index = ruling_party }
+		set_temp_variable = { party_popularity_increase = -0.02 }
+		set_temp_variable = { temp_outlook_increase = -0.02 }
+		change_relative_party_popularity = yes
+	}
+}
+
+# Rulings of the European Court of Human Rights. No case or person is named.
+country_event = {
+	id = TUR_power.9
+	title = TUR_power.9.t
+	desc = TUR_power.9.d
+	picture = GFX_court
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_power.9.a
+		log = "[GetDateText]: [This.GetName]: TUR_power.9.a executed"
+		ai_chance = { base = 2 }
+		add_stability = 0.01
+		add_political_power = -25
+		set_temp_variable = { modify_europeanism = 0.02 }
+		europeanism_change = yes
+		if = {
+			limit = { country_exists = FRA }
+			FRA = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+		}
+		if = {
+			limit = { country_exists = GER }
+			GER = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+		}
+	}
+
+	option = {
+		name = TUR_power.9.b
+		log = "[GetDateText]: [This.GetName]: TUR_power.9.b executed"
+		ai_chance = { base = 1 }
+		add_political_power = 25
+		add_stability = -0.01
+		if = {
+			limit = { country_exists = FRA }
+			FRA = { add_opinion_modifier = { target = ROOT modifier = note_of_protest } }
+		}
+	}
+}
+
+# Guaranteed payments for bridges, motorways and city hospitals
+country_event = {
+	id = TUR_power.10
+	title = TUR_power.10.t
+	desc = TUR_power.10.d
+	picture = GFX_finance_istanbul
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_power.10.a
+		log = "[GetDateText]: [This.GetName]: TUR_power.10.a executed"
+		ai_chance = { base = 2 }
+		if = {
+			limit = { has_idea = TUR_akp_ppp_guarantees }
+			remove_ideas = TUR_akp_ppp_guarantees
+		}
+		add_political_power = -75
+		set_temp_variable = { treasury_change = -3 }
+		modify_treasury_effect = yes
+	}
+
+	option = {
+		name = TUR_power.10.b
+		log = "[GetDateText]: [This.GetName]: TUR_power.10.b executed"
+		ai_chance = { base = 1 }
+		if = {
+			limit = { has_idea = TUR_akp_ppp_guarantees }
+			remove_ideas = TUR_akp_ppp_guarantees
+		}
+		set_temp_variable = { treasury_change = -15 }
+		modify_treasury_effect = yes
+		set_temp_variable = { party_index = ruling_party }
+		set_temp_variable = { party_popularity_increase = 0.02 }
+		set_temp_variable = { temp_outlook_increase = 0.02 }
+		change_relative_party_popularity = yes
+	}
+
+	option = {
+		name = TUR_power.10.c
+		log = "[GetDateText]: [This.GetName]: TUR_power.10.c executed"
+		ai_chance = { base = 1 }
+		set_temp_variable = { treasury_change = -1 }
+		modify_treasury_effect = yes
+		set_temp_variable = { party_index = ruling_party }
+		set_temp_variable = { party_popularity_increase = -0.02 }
+		set_temp_variable = { temp_outlook_increase = -0.02 }
+		change_relative_party_popularity = yes
+	}
+}
+
+# The S-400 batteries
+country_event = {
+	id = TUR_power.11
+	title = TUR_power.11.t
+	desc = TUR_power.11.d
+	picture = GFX_s400_equipment
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_power.11.a
+		log = "[GetDateText]: [This.GetName]: TUR_power.11.a executed"
+		ai_chance = { base = 1 }
+		hidden_effect = { clr_country_flag = TUR_has_s400 }
+		if = {
+			limit = { has_idea = TUR_akp_caatsa_idea }
+			remove_ideas = TUR_akp_caatsa_idea
+		}
+		if = {
+			limit = { country_exists = USA }
+			USA = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+		}
+		if = {
+			limit = { country_exists = SOV }
+			SOV = { add_opinion_modifier = { target = ROOT modifier = diplomatic_insults } }
+		}
+		add_war_support = -0.01
+	}
+
+	option = {
+		name = TUR_power.11.b
+		log = "[GetDateText]: [This.GetName]: TUR_power.11.b executed"
+		ai_chance = { base = 2 }
+		add_political_power = 25
+	}
+
+	option = {
+		name = TUR_power.11.c
+		log = "[GetDateText]: [This.GetName]: TUR_power.11.c executed"
+		ai_chance = { base = 1 }
+		add_war_support = 0.03
+		if = {
+			limit = { country_exists = USA }
+			USA = { add_opinion_modifier = { target = ROOT modifier = diplomatic_insults } }
+		}
+		if = {
+			limit = { country_exists = SOV }
+			SOV = { add_opinion_modifier = { target = ROOT modifier = new_embassies } }
+		}
+	}
+}
+
+# The AKP in opposition
+country_event = {
+	id = TUR_power.12
+	title = TUR_power.12.t
+	desc = TUR_power.12.d
+	picture = GFX_akp_inside_elections
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_power.12.a
+		log = "[GetDateText]: [This.GetName]: TUR_power.12.a executed"
+		ai_chance = { base = 2 }
+		add_stability = 0.02
+		add_political_power = -25
+	}
+
+	option = {
+		name = TUR_power.12.b
+		log = "[GetDateText]: [This.GetName]: TUR_power.12.b executed"
+		ai_chance = { base = 1 }
+		set_temp_variable = { party_index = 12 }
+		set_temp_variable = { party_popularity_increase = -0.02 }
+		set_temp_variable = { temp_outlook_increase = -0.02 }
+		change_relative_party_popularity = yes
+		add_stability = -0.02
+	}
+
+	option = {
+		name = TUR_power.12.c
+		log = "[GetDateText]: [This.GetName]: TUR_power.12.c executed"
+		ai_chance = { base = 1 }
+		add_political_power = 25
+		set_temp_variable = { party_index = 12 }
+		set_temp_variable = { party_popularity_increase = 0.01 }
+		set_temp_variable = { temp_outlook_increase = 0.01 }
+		change_relative_party_popularity = yes
+	}
+}
+
+# State television
+country_event = {
+	id = TUR_power.13
+	title = TUR_power.13.t
+	desc = TUR_power.13.d
+	picture = GFX_akp_chp_fight_in_internet
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_power.13.a
+		log = "[GetDateText]: [This.GetName]: TUR_power.13.a executed"
+		ai_chance = { base = 2 }
+		add_stability = 0.01
+		add_political_power = -50
+		set_temp_variable = { modify_europeanism = 0.01 }
+		europeanism_change = yes
+	}
+
+	option = {
+		name = TUR_power.13.b
+		log = "[GetDateText]: [This.GetName]: TUR_power.13.b executed"
+		ai_chance = { base = 1 }
+		set_temp_variable = { party_index = ruling_party }
+		set_temp_variable = { party_popularity_increase = 0.02 }
+		set_temp_variable = { temp_outlook_increase = 0.02 }
+		change_relative_party_popularity = yes
+		add_stability = -0.02
+	}
+}
+
+# CHP: the partners of the alliance want ministries
+country_event = {
+	id = TUR_power.14
+	title = TUR_power.14.t
+	desc = TUR_power.14.d
+	picture = GFX_altili_masa
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_power.14.a
+		log = "[GetDateText]: [This.GetName]: TUR_power.14.a executed"
+		ai_chance = { base = 2 }
+		add_stability = 0.03
+		add_political_power = -50
+		set_temp_variable = { party_index = 1 }
+		set_temp_variable = { party_popularity_increase = 0.01 }
+		set_temp_variable = { temp_outlook_increase = 0.01 }
+		change_relative_party_popularity = yes
+	}
+
+	option = {
+		name = TUR_power.14.b
+		log = "[GetDateText]: [This.GetName]: TUR_power.14.b executed"
+		ai_chance = { base = 1 }
+		add_political_power = 75
+		add_stability = -0.02
+		set_temp_variable = { party_index = 1 }
+		set_temp_variable = { party_popularity_increase = -0.01 }
+		set_temp_variable = { temp_outlook_increase = -0.01 }
+		change_relative_party_popularity = yes
+	}
+}
+
+# CHP: the unions and the minimum wage
+country_event = {
+	id = TUR_power.15
+	title = TUR_power.15.t
+	desc = TUR_power.15.d
+	picture = GFX_unions
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_power.15.a
+		log = "[GetDateText]: [This.GetName]: TUR_power.15.a executed"
+		ai_chance = { base = 1 }
+		set_temp_variable = { treasury_change = -5 }
+		modify_treasury_effect = yes
+		set_temp_variable = { party_index = ruling_party }
+		set_temp_variable = { party_popularity_increase = 0.02 }
+		set_temp_variable = { temp_outlook_increase = 0.02 }
+		change_relative_party_popularity = yes
+		add_stability = 0.01
+	}
+
+	option = {
+		name = TUR_power.15.b
+		log = "[GetDateText]: [This.GetName]: TUR_power.15.b executed"
+		ai_chance = { base = 1 }
+		set_temp_variable = { treasury_change = 2 }
+		modify_treasury_effect = yes
+		set_temp_variable = { party_index = ruling_party }
+		set_temp_variable = { party_popularity_increase = -0.01 }
+		set_temp_variable = { temp_outlook_increase = -0.01 }
+		change_relative_party_popularity = yes
+	}
+}
+
+# IYI Party in power
+country_event = {
+	id = TUR_power.16
+	title = TUR_power.16.t
+	desc = TUR_power.16.d
+	picture = GFX_iyi_party_rise
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_power.16.a
+		log = "[GetDateText]: [This.GetName]: TUR_power.16.a executed"
+		ai_chance = { base = 1 }
+		set_temp_variable = { party_index = 3 }
+		set_temp_variable = { party_popularity_increase = 0.01 }
+		set_temp_variable = { temp_outlook_increase = 0.01 }
+		change_relative_party_popularity = yes
+		add_stability = 0.02
+	}
+
+	option = {
+		name = TUR_power.16.b
+		log = "[GetDateText]: [This.GetName]: TUR_power.16.b executed"
+		ai_chance = { base = 1 }
+		set_temp_variable = { party_index = 20 }
+		set_temp_variable = { party_popularity_increase = 0.01 }
+		set_temp_variable = { temp_outlook_increase = 0.01 }
+		change_relative_party_popularity = yes
+		add_war_support = 0.02
+	}
+
+	option = {
+		name = TUR_power.16.c
+		log = "[GetDateText]: [This.GetName]: TUR_power.16.c executed"
+		ai_chance = { base = 1 }
+		set_temp_variable = { party_index = ruling_party }
+		set_temp_variable = { party_popularity_increase = 0.02 }
+		set_temp_variable = { temp_outlook_increase = 0.02 }
+		change_relative_party_popularity = yes
+		add_political_power = -50
+	}
+}
+
+# MHP in power: party cadres and the civil service
+country_event = {
+	id = TUR_power.17
+	title = TUR_power.17.t
+	desc = TUR_power.17.d
+	picture = GFX_mhp
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_power.17.a
+		log = "[GetDateText]: [This.GetName]: TUR_power.17.a executed"
+		ai_chance = { base = 2 }
+		add_stability = 0.02
+		set_temp_variable = { party_index = ruling_party }
+		set_temp_variable = { party_popularity_increase = -0.01 }
+		set_temp_variable = { temp_outlook_increase = -0.01 }
+		change_relative_party_popularity = yes
+	}
+
+	option = {
+		name = TUR_power.17.b
+		log = "[GetDateText]: [This.GetName]: TUR_power.17.b executed"
+		ai_chance = { base = 1 }
+		add_political_power = 75
+		add_stability = -0.02
+		set_temp_variable = { party_index = ruling_party }
+		set_temp_variable = { party_popularity_increase = 0.01 }
+		set_temp_variable = { temp_outlook_increase = 0.01 }
+		change_relative_party_popularity = yes
+	}
+}
+
+# Liberals or ANAP in power: privatisation
+country_event = {
+	id = TUR_power.18
+	title = TUR_power.18.t
+	desc = TUR_power.18.d
+	picture = GFX_finance_istanbul
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_power.18.a
+		log = "[GetDateText]: [This.GetName]: TUR_power.18.a executed"
+		ai_chance = { base = 1 }
+		set_temp_variable = { treasury_change = 8 }
+		modify_treasury_effect = yes
+		add_stability = -0.02
+	}
+
+	option = {
+		name = TUR_power.18.b
+		log = "[GetDateText]: [This.GetName]: TUR_power.18.b executed"
+		ai_chance = { base = 2 }
+		set_temp_variable = { treasury_change = 2 }
+		modify_treasury_effect = yes
+		add_political_power = -25
+		set_temp_variable = { party_index = ruling_party }
+		set_temp_variable = { party_popularity_increase = 0.01 }
+		set_temp_variable = { temp_outlook_increase = 0.01 }
+		change_relative_party_popularity = yes
+	}
+}
+
+# Genç Party in power: cheap diesel
+country_event = {
+	id = TUR_power.19
+	title = TUR_power.19.t
+	desc = TUR_power.19.d
+	picture = GFX_gencparti_propaganda
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_power.19.a
+		log = "[GetDateText]: [This.GetName]: TUR_power.19.a executed"
+		ai_chance = { base = 1 }
+		set_temp_variable = { treasury_change = -8 }
+		modify_treasury_effect = yes
+		set_temp_variable = { party_index = ruling_party }
+		set_temp_variable = { party_popularity_increase = 0.03 }
+		set_temp_variable = { temp_outlook_increase = 0.03 }
+		change_relative_party_popularity = yes
+	}
+
+	option = {
+		name = TUR_power.19.b
+		log = "[GetDateText]: [This.GetName]: TUR_power.19.b executed"
+		ai_chance = { base = 1 }
+		set_temp_variable = { party_index = ruling_party }
+		set_temp_variable = { party_popularity_increase = -0.03 }
+		set_temp_variable = { temp_outlook_increase = -0.03 }
+		change_relative_party_popularity = yes
+		set_temp_variable = { treasury_change = 2 }
+		modify_treasury_effect = yes
+	}
+}
+
+# Two years in office
+country_event = {
+	id = TUR_power.20
+	title = TUR_power.20.t
+	desc = TUR_power.20.d
+	picture = GFX_marketplace
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_power.20.a
+		log = "[GetDateText]: [This.GetName]: TUR_power.20.a executed"
+		ai_chance = { base = 1 }
+		add_political_power = -50
+		add_stability = 0.02
+		set_temp_variable = { party_index = ruling_party }
+		set_temp_variable = { party_popularity_increase = 0.01 }
+		set_temp_variable = { temp_outlook_increase = 0.01 }
+		change_relative_party_popularity = yes
+	}
+
+	option = {
+		name = TUR_power.20.b
+		log = "[GetDateText]: [This.GetName]: TUR_power.20.b executed"
+		ai_chance = { base = 1 }
+		set_temp_variable = { treasury_change = -5 }
+		modify_treasury_effect = yes
+		set_temp_variable = { party_index = ruling_party }
+		set_temp_variable = { party_popularity_increase = 0.02 }
+		set_temp_variable = { temp_outlook_increase = 0.02 }
+		change_relative_party_popularity = yes
+	}
+
+	option = {
+		name = TUR_power.20.c
+		log = "[GetDateText]: [This.GetName]: TUR_power.20.c executed"
+		ai_chance = { base = 1 }
+		add_political_power = 50
+		set_temp_variable = { party_index = ruling_party }
+		set_temp_variable = { party_popularity_increase = -0.01 }
+		set_temp_variable = { temp_outlook_increase = -0.01 }
+		change_relative_party_popularity = yes
+	}
+}
+
+# The parliamentary system passes (from TUR_power.8)
+country_event = {
+	id = TUR_power.21
+	title = TUR_power.21.t
+	desc = TUR_power.21.d
+	picture = GFX_tbmm
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_power.21.a
+		log = "[GetDateText]: [This.GetName]: TUR_power.21.a executed"
+		ai_chance = { base = 1 }
+		if = {
+			limit = { has_idea = TUR_akp_presidential_system_idea }
+			remove_ideas = TUR_akp_presidential_system_idea
+		}
+		if = {
+			limit = { has_idea = TUR_akp_new_turkey_idea }
+			remove_ideas = TUR_akp_new_turkey_idea
+		}
+		if = {
+			limit = { NOT = { has_idea = CHP_strong_parliament_idea } }
+			add_ideas = CHP_strong_parliament_idea
+		}
+		set_temp_variable = { party_index = ruling_party }
+		set_temp_variable = { party_popularity_increase = 0.01 }
+		set_temp_variable = { temp_outlook_increase = 0.01 }
+		change_relative_party_popularity = yes
+	}
+}
+
+# The parliamentary system fails (from TUR_power.8)
+country_event = {
+	id = TUR_power.22
+	title = TUR_power.22.t
+	desc = TUR_power.22.d
+	picture = GFX_fightings_in_tbmm
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_power.22.a
+		log = "[GetDateText]: [This.GetName]: TUR_power.22.a executed"
+		ai_chance = { base = 1 }
+		set_temp_variable = { party_index = ruling_party }
+		set_temp_variable = { party_popularity_increase = 0.01 }
+		set_temp_variable = { temp_outlook_increase = 0.01 }
+		change_relative_party_popularity = yes
+		add_stability = -0.01
+	}
+
+	option = {
+		name = TUR_power.22.b
+		log = "[GetDateText]: [This.GetName]: TUR_power.22.b executed"
+		ai_chance = { base = 1 }
+		add_political_power = 50
+		set_temp_variable = { party_index = ruling_party }
+		set_temp_variable = { party_popularity_increase = -0.01 }
+		set_temp_variable = { temp_outlook_increase = -0.01 }
+		change_relative_party_popularity = yes
+	}
+}
