@@ -1,0 +1,16 @@
+# The austerity year of the debt report (events/TUR_economy_advisor_events.txt). Timed: 365 days.
+ideas = {
+	country = {
+		TUR_debt_austerity = {
+			picture = low_debts_program
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				interest_rate_multiplier_modifier = -2
+				stability_factor = -0.05
+				production_speed_buildings_factor = -0.05
+			}
+		}
+	}
+}

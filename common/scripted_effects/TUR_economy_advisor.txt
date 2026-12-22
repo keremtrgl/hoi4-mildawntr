@@ -1,0 +1,30 @@
+# The economy advisor: one report about a growing debt and the ways out of it that are open right now.
+# Event: events/TUR_economy_advisor_events.txt. Lines of the report: common/scripted_localisation/TUR_economy_advisor.txt.
+
+# Runs every month from on_monthly_TUR. Millennium Dawn's Turkey starts with a debt of about 37% of its GDP, so 75% means
+# that it has doubled. 15% interest is where Millennium Dawn's own penalties start.
+TUR_economy_advisor_monthly = {
+	if = {
+		limit = {
+			is_ai = no
+			date > 2000.6.1
+			NOT = { has_country_flag = TUR_economy_advisor_wait }
+			NOT = { has_country_flag = TUR_economy_advisor_silenced }
+			NOT = { has_active_mission = debt_default_main_mission }
+			check_variable = { debt > 0 }
+			check_variable = { potential_income > 0 }
+		}
+		set_temp_variable = { TUR_double_interest = { value = debt_rate multiply = 2 } }
+		if = {
+			limit = {
+				OR = {
+					check_variable = { debt_ratio > 0.75 }
+					check_variable = { interest_rate > 15 }
+					check_variable = { TUR_double_interest > potential_income }
+				}
+			}
+			set_country_flag = { flag = TUR_economy_advisor_wait value = 1 days = 1095 }
+			country_event = TUR_economy_advisor.1
+		}
+	}
+}

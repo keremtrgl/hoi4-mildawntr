@@ -1,0 +1,84 @@
+# Lines of the debt report (TUR_economy_advisor.1). A line shows only while that way out is open.
+
+defined_text = {
+	name = TUR_advisor_collapse
+	text = {
+		trigger = {
+			has_active_mission = bankruptcy_incoming_collapse
+		}
+		localization_key = TUR_advisor_collapse_line
+	}
+	text = { localization_key = "" }
+}
+
+defined_text = {
+	name = TUR_advisor_emergency
+	text = {
+		trigger = {
+			check_variable = { interest_rate > 10 }
+		}
+		localization_key = TUR_advisor_emergency_line
+	}
+	text = { localization_key = "" }
+}
+
+defined_text = {
+	name = TUR_advisor_default
+	text = {
+		trigger = {
+			check_variable = { interest_rate > 15 }
+		}
+		localization_key = TUR_advisor_default_line
+	}
+	text = { localization_key = "" }
+}
+
+defined_text = {
+	name = TUR_advisor_recovery
+	text = {
+		trigger = {
+			# same spirits as the decision TUR_crisis_recovery_programme (common/decisions/TMSF.txt)
+			date > 2002.6.1
+			OR = {
+				has_idea = turkish_2001_crisis
+				has_idea = reformed_2001_crisis
+				has_idea = reforms_for_2001_crisis
+				has_idea = reformss_for_2001_crisis
+				has_idea = economic_failing
+				has_idea = economic_failing_2
+				has_idea = turkish_IMF_reformation_2
+			}
+		}
+		localization_key = TUR_advisor_recovery_line
+	}
+	text = { localization_key = "" }
+}
+
+defined_text = {
+	name = TUR_advisor_brsa
+	text = {
+		trigger = {
+			date < 2004.1.1
+		}
+		localization_key = TUR_advisor_brsa_line
+	}
+	text = { localization_key = "" }
+}
+
+# The focus of the current tree that writes off debt
+defined_text = {
+	name = TUR_advisor_focus
+	text = {
+		trigger = { has_focus_tree = MD_TUR_DEM NOT = { has_completed_focus = TUR_economic_retreat } }
+		localization_key = TUR_advisor_focus_TUR_economic_retreat
+	}
+	text = {
+		trigger = { has_focus_tree = MD_TUR_AK2007 NOT = { has_completed_focus = PKA_pay_off_our_debts } }
+		localization_key = TUR_advisor_focus_PKA_pay_off_our_debts
+	}
+	text = {
+		trigger = { has_focus_tree = MD_TUR_HEPAR NOT = { has_completed_focus = HEPAR_minimize_debt } }
+		localization_key = TUR_advisor_focus_HEPAR_minimize_debt
+	}
+	text = { localization_key = "" }
+}

@@ -1,0 +1,35 @@
+add_namespace = TUR_economy_advisor
+
+# The debt report. Sent by TUR_economy_advisor_monthly (common/scripted_effects/TUR_economy_advisor.txt), at most once
+# every three years; the last option stops it for good.
+country_event = {
+	id = TUR_economy_advisor.1
+	title = TUR_economy_advisor.1.t
+	desc = TUR_economy_advisor.1.d
+	picture = GFX_ZTU_lira_falling
+	is_triggered_only = yes
+
+	# A year of austerity
+	option = {
+		name = TUR_economy_advisor.1.a
+		log = "[GetDateText]: [This.GetName]: TUR_economy_advisor.1.a executed"
+		ai_chance = { base = 1 }
+		add_political_power = -50
+		add_timed_idea = { idea = TUR_debt_austerity days = 365 }
+	}
+
+	option = {
+		name = TUR_economy_advisor.1.b
+		log = "[GetDateText]: [This.GetName]: TUR_economy_advisor.1.b executed"
+		ai_chance = { base = 1 }
+		custom_effect_tooltip = TUR_economy_advisor_wait_tt
+	}
+
+	option = {
+		name = TUR_economy_advisor.1.c
+		log = "[GetDateText]: [This.GetName]: TUR_economy_advisor.1.c executed"
+		ai_chance = { base = 0 }
+		custom_effect_tooltip = TUR_economy_advisor_silence_tt
+		hidden_effect = { set_country_flag = TUR_economy_advisor_silenced }
+	}
+}
