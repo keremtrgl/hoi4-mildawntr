@@ -441,3 +441,26 @@ name_en = "The National Solidarity Commission"
 desc_en = "In August 2025 Parliament forms the National Solidarity, Brotherhood and Democracy Commission to write the laws for returning fighters and for the day after the war."
 name_tr = "Millî Dayanışma Komisyonu"
 desc_tr = "Ağustos 2025'te Meclis, dönen militanlar ve savaşın ertesi günü için yasaları hazırlayacak Millî Dayanışma, Kardeşlik ve Demokrasi Komisyonu'nu kuruyor."
+
+[[focus]]
+id = "TUR_akp_framework_law"
+x = 56
+y = 37
+cost = "medium"
+prerequisites = [["TUR_akp_peace_commission"]]
+icon = "parliament_box"
+filters = ["FOCUS_FILTER_POLITICAL", "FOCUS_FILTER_STABILITY"]
+available = """
+date > 2026.8.9
+"""
+reward = """
+add_stability = 0.04
+add_political_power = 50
+set_temp_variable = { party_index = 20 } set_temp_variable = { party_popularity_increase = 0.01 } set_temp_variable = { temp_outlook_increase = 0.01 } change_relative_party_popularity = yes
+country_event = { id = Turkey.783 days = 60 }
+"""
+ai = 10
+name_en = "The Framework Law"
+desc_en = "In August 2026 Parliament passes the law on the return of PKK members who lay down their arms, with more than 460 votes. It only takes effect once the National Security Council confirms that the weapons are gone."
+name_tr = "Çerçeve Yasa"
+desc_tr = "Ağustos 2026'da Meclis, silah bırakan PKK üyelerinin dönüşünü düzenleyen yasayı 460'tan fazla oyla kabul ediyor. Yasa ancak Milli Güvenlik Kurulu silahların bırakıldığını teyit edince uygulanacak."

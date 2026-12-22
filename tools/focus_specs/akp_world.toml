@@ -263,7 +263,13 @@ available = """
 date > 2020.12.13
 """
 reward = """
-add_timed_idea = { idea = TUR_akp_caatsa_idea days = 730 }
+if = {
+	limit = {
+		NOT = { has_country_flag = TUR_evf_Turkey_768 }
+		NOT = { has_idea = TUR_akp_caatsa_idea }
+	}
+	add_timed_idea = { idea = TUR_akp_caatsa_idea days = 730 }
+}
 add_war_support = 0.02
 """
 ai = 10
@@ -509,3 +515,105 @@ name_en = "Syria After Assad"
 desc_en = "In December 2024 the regime falls in eleven days and Assad flees to Moscow. Ankara has a friendly government in Damascus at last, and the refugees begin to go home."
 name_tr = "Esad Sonrası Suriye"
 desc_tr = "Aralık 2024'te rejim on bir günde çöküyor ve Esad Moskova'ya kaçıyor. Ankara'nın sonunda Şam'da dost bir hükümeti var; mülteciler de evlerine dönmeye başlıyor."
+
+[[focus]]
+id = "TUR_akp_mecca_pact"
+x = 5
+y = 36
+cost = "large"
+prerequisites = [["TUR_akp_qatar"]]
+icon = "military_mission"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY", "FOCUS_FILTER_WAR_SUPPORT"]
+available = """
+date > 2026.8.6
+country_exists = SAU
+country_exists = PAK
+NOT = { has_war_with = SAU }
+NOT = { has_war_with = PAK }
+SAU = { NOT = { has_war_with = PAK } }
+"""
+reward = """
+add_war_support = 0.03
+add_political_power = 50
+if = {
+	limit = { country_exists = SAU }
+	SAU = { add_opinion_modifier = { target = ROOT modifier = military_cooperation } }
+	add_opinion_modifier = { target = SAU modifier = military_cooperation }
+}
+if = {
+	limit = { country_exists = PAK }
+	PAK = { add_opinion_modifier = { target = ROOT modifier = military_cooperation } }
+	add_opinion_modifier = { target = PAK modifier = military_cooperation }
+}
+hidden_effect = { news_event = Turkey_news.53 }
+if = {
+	limit = { country_exists = QAT NOT = { has_war_with = QAT } }
+	country_event = { id = Turkey.782 days = 30 }
+}
+"""
+ai = 10
+name_en = "The Mecca Pact"
+desc_en = "In August 2026 Turkey, Saudi Arabia and Pakistan sign a joint defence agreement: an attack on one is an attack on all three. For a NATO member it is a second umbrella."
+name_tr = "Mekke Paktı"
+desc_tr = "Ağustos 2026'da Türkiye, Suudi Arabistan ve Pakistan ortak savunma anlaşması imzalıyor: birine saldırı üçüne birden saldırıdır. NATO üyesi bir ülke için bu ikinci bir şemsiye."
+
+[[focus]]
+id = "TUR_akp_ankara_summit"
+x = 11
+y = 39
+cost = "medium"
+prerequisites = [["TUR_akp_nordic_nato"]]
+icon = "nato"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
+available = """
+has_idea = NATO_member
+date > 2026.7.6
+"""
+reward = """
+add_political_power = 100
+add_stability = 0.02
+set_temp_variable = { treasury_change = -0.5 }
+modify_treasury_effect = yes
+hidden_effect = { news_event = Turkey_news.52 }
+country_event = { id = Turkey.781 days = 1 }
+"""
+ai = 10
+name_en = "The Ankara Summit"
+desc_en = "On 7 and 8 July 2026 the leaders of thirty-two allies meet in Ankara. Ukraine is on the table, and the F-35 is in the corridor."
+name_tr = "NATO Ankara Zirvesi"
+desc_tr = "7-8 Temmuz 2026'da otuz iki müttefikin liderleri Ankara'da buluşuyor. Masada Ukrayna var, koridorda F-35."
+
+[[focus]]
+id = "TUR_akp_syria_integration"
+x = 14
+y = 39
+cost = "medium"
+prerequisites = [["TUR_akp_post_assad_syria"]]
+icon = "align_to_syrian_rebels"
+filters = ["FOCUS_FILTER_FOREIGN_POLICY"]
+available = """
+date > 2026.1.30
+country_exists = SYR
+NOT = { has_war_with = SYR }
+NOT = { country_exists = ROJ }
+"""
+reward = """
+add_war_support = 0.03
+add_political_power = 50
+if = {
+	limit = { NOT = { has_country_flag = TUR_PKK_tamed } }
+	custom_effect_tooltip = TUR_akp_pkk_aggro_10_tt
+	add_to_variable = { TUR_PKK_aggro = -10 }
+	TUR_pkk_clamp_strength = yes
+}
+if = {
+	limit = { country_exists = SYR }
+	SYR = { add_opinion_modifier = { target = ROOT modifier = military_cooperation } }
+	add_opinion_modifier = { target = SYR modifier = military_cooperation }
+}
+"""
+ai = 10
+name_en = "One Syria, One Army"
+desc_en = "In January 2026 the Kurdish-led SDF agrees to join the Syrian army and state. Ankara has asked for this for years: only one army south of the border."
+name_tr = "Tek Suriye, Tek Ordu"
+desc_tr = "Ocak 2026'da SDG, Suriye ordusuna ve devletine katılmayı kabul ediyor. Ankara yıllardır bunu istiyordu: sınırın güneyinde tek bir ordu."

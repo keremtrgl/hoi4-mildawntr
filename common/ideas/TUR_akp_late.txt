@@ -62,5 +62,44 @@ ideas = {
 				research_speed_factor = -0.02
 			}
 		}
+		TUR_eyt_idea = {
+			picture = blr_pensions_reform_govern
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				tax_gain_multiplier_modifier = -0.04
+			}
+		}
+		TUR_hormuz_shock_idea = {
+			picture = generic_oil
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			cancel = { NOT = { has_global_flag = HORMUZ_BLOCKED } }
+			removal_cost = -1
+			modifier = {
+				tax_gain_multiplier_modifier = -0.02
+				stability_factor = -0.03
+			}
+		}
+		TUR_hormuz_bill_idea = {
+			picture = generic_oil
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			cancel = { NOT = { has_global_flag = HORMUZ_BLOCKED } }
+			removal_cost = -1
+			modifier = {
+				tax_gain_multiplier_modifier = -0.02
+			}
+		}
+		TUR_fund_crisis_idea = {
+			picture = turkey_collapse_of_econ
+			allowed = { original_tag = TUR }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				tax_gain_multiplier_modifier = -0.04
+			}
+		}
 	}
 }

@@ -218,6 +218,12 @@ Ayrıntılı değişiklik notları Steam'deki **Change Notes** sekmesinde (açı
   borç GSYH'nin %75'ini, faiz %15'i ya da haftalık faiz gelirin yarısını geçince yalnızca oyuncuya gelir; o an açık olan
   çıkış yollarını listeler (satırlar `common/scripted_localisation/TUR_economy_advisor.txt`). En çok üç yılda bir, kapatılabilir.
   Denemek için konsol: `event TUR_economy_advisor.1`. Metinde tek başına `$` kullanma, `$anahtar$` ile karışır.
+  2020-2026 ikinci tur (`tools/plans/2020-2026-arastirma.md`, ilk 15 konu): olaylar `Turkey.768`-`783`, haberler
+  `Turkey_news.52`-`53`, metinleri `TUR_2020s_events_l_english.yml` (TR paketinde `zz_TR_` önekiyle), ruhlar
+  `TUR_akp_late.txt`, odaklar `TUR_akp_ankara_summit`, `_mecca_pact`, `_syria_integration`, `_framework_law`.
+  `TUR_has_s400` bayrağı Rusya S-400 satınca (TurkeyForeign.17.a) konur; 768 ve 780 buna bakar. 775 İran savaşına,
+  776 MD'nin `HORMUZ_BLOCKED` bayrağına bağlıdır, tarihe değil. 305, 457 ve 653 numaralı olayların tarihi düzeltildi
+  (457 eski tarihte hiç çıkamıyordu, çünkü beklediği bayrak daha sonra konuyordu). Oyunda denenmedi.
 
 ## Kalıcı dersler (tekrar düşme!)
 

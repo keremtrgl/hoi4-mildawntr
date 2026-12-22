@@ -4036,8 +4036,8 @@ TUR_dispatch_polled_events = {
 			NOT = { has_country_flag = TUR_evf_Turkey_305 }
 			tag = TUR
 			AND = {
-			date > 2021.4.13
-			date < 2021.5.13
+			date > 2020.4.11
+			date < 2020.5.12
 			}
 			neutrality_neutral_muslim_brotherhood_are_in_power = yes
 			NOT = {
@@ -6275,8 +6275,8 @@ TUR_dispatch_polled_events = {
 			neutrality_neutral_muslim_brotherhood_are_in_power = yes
 			has_global_flag = ERDOGAN_WANNA_SIGN_NATO
 			AND = {
-			date > 2022.1.26
-			date < 2022.2.26
+			date > 2023.1.20
+			date < 2023.2.21
 			}
 			NOT = {
 			has_government = fascism
@@ -9744,8 +9744,8 @@ TUR_dispatch_polled_events = {
 			NOT = { has_country_flag = TUR_evf_Turkey_653 }
 			tag = TUR
 			AND = {
-			date > 2024.2.21
-			date < 2024.3.21
+			date > 2024.4.11
+			date < 2024.5.12
 			}
 		}
 		country_event = Turkey.653
@@ -10822,6 +10822,213 @@ TUR_dispatch_polled_events = {
 			}
 		}
 		country_event = Turkey.724
+	}
+	if = {  # Turkey.768  (Turkey.txt)
+		limit = {
+			NOT = { has_country_flag = TUR_evf_Turkey_768 }
+			tag = TUR
+			date > 2020.12.13
+			date < 2021.1.14
+			neutrality_neutral_muslim_brotherhood_are_in_power = yes
+			OR = {
+				has_country_flag = TUR_has_s400
+				has_completed_focus = TUR_akp_f35_removal
+			}
+			country_exists = USA
+			NOT = { has_war_with = USA }
+			NOT = { has_idea = TUR_akp_caatsa_idea }
+			NOT = { has_completed_focus = TUR_akp_caatsa }
+			NOT = {
+				has_government = fascism
+				has_global_flag = TUR_MAFIATIC_TR
+				has_global_flag = ERDOGAN_NOT_ACHIEVED
+				has_capitulated = yes
+			}
+		}
+		country_event = Turkey.768
+	}
+	if = {  # Turkey.769  (Turkey.txt)
+		limit = {
+			NOT = { has_country_flag = TUR_evf_Turkey_769 }
+			tag = TUR
+			date > 2021.3.16
+			date < 2021.4.17
+			neutrality_neutral_muslim_brotherhood_are_in_power = yes
+			NOT = { has_completed_focus = AU_disband_kurdish_parties }
+			NOT = {
+				has_government = fascism
+				has_global_flag = TUR_MAFIATIC_TR
+				has_global_flag = ERDOGAN_NOT_ACHIEVED
+				has_capitulated = yes
+			}
+		}
+		country_event = Turkey.769
+	}
+	if = {  # Turkey.770  (Turkey.txt)
+		limit = {
+			NOT = { has_country_flag = TUR_evf_Turkey_770 }
+			tag = TUR
+			date > 2022.11.2
+			date < 2022.12.3
+			neutrality_neutral_muslim_brotherhood_are_in_power = yes
+			NOT = { has_idea = TUR_akp_simsek_idea }
+			NOT = {
+				has_government = fascism
+				has_global_flag = TUR_MAFIATIC_TR
+				has_global_flag = ERDOGAN_NOT_ACHIEVED
+				has_capitulated = yes
+			}
+		}
+		country_event = Turkey.770
+	}
+	if = {  # Turkey.771  (Turkey.txt)
+		limit = {
+			NOT = { has_country_flag = TUR_evf_Turkey_771 }
+			tag = TUR
+			date > 2023.3.2
+			date < 2023.4.3
+			neutrality_neutral_muslim_brotherhood_are_in_power = yes
+			NOT = {
+				has_government = fascism
+				has_global_flag = TUR_MAFIATIC_TR
+				has_global_flag = ERDOGAN_NOT_ACHIEVED
+				has_capitulated = yes
+			}
+		}
+		country_event = Turkey.771
+	}
+	if = {  # Turkey.772  (Turkey.txt)
+		limit = {
+			NOT = { has_country_flag = TUR_evf_Turkey_772 }
+			tag = TUR
+			date > 2024.2.20
+			date < 2024.3.21
+			NOT = { has_capitulated = yes }
+		}
+		country_event = Turkey.772
+	}
+	if = {  # Turkey.773  (Turkey.txt)
+		limit = {
+			NOT = { has_country_flag = TUR_evf_Turkey_773 }
+			tag = TUR
+			date > 2025.7.25
+			date < 2025.8.26
+			has_country_flag = TUR_evf_Turkey_772
+			country_exists = IND
+			NOT = { has_war_with = IND }
+			NOT = { has_capitulated = yes }
+		}
+		country_event = Turkey.773
+	}
+	if = {  # Turkey.774  (Turkey.txt)
+		limit = {
+			NOT = { has_country_flag = TUR_evf_Turkey_774 }
+			tag = TUR
+			date > 2024.10.23
+			date < 2024.11.23
+			NOT = { has_country_flag = TUR_PKK_tamed }
+			NOT = { has_capitulated = yes }
+		}
+		country_event = Turkey.774
+	}
+	if = {  # Turkey.775  (Turkey.txt)
+		limit = {
+			NOT = { has_country_flag = TUR_evf_Turkey_775 }
+			tag = TUR
+			date > 2012.1.1
+			has_idea = NATO_member
+			country_exists = PER
+			PER = {
+				OR = {
+					has_war_with = USA
+					has_war_with = ISR
+				}
+			}
+			NOT = { has_war_with = PER }
+			158 = { is_controlled_by = TUR }
+			NOT = { has_capitulated = yes }
+		}
+		country_event = Turkey.775
+	}
+	if = {  # Turkey.776  (Turkey.txt)
+		limit = {
+			NOT = { has_country_flag = TUR_evf_Turkey_776 }
+			tag = TUR
+			has_global_flag = HORMUZ_BLOCKED
+			NOT = { has_capitulated = yes }
+		}
+		country_event = Turkey.776
+	}
+	if = {  # Turkey.777  (Turkey.txt)
+		limit = {
+			NOT = { has_country_flag = TUR_evf_Turkey_777 }
+			tag = TUR
+			date > 2026.5.20
+			date < 2026.6.21
+			neutrality_neutral_muslim_brotherhood_are_in_power = yes
+			has_country_flag = TUR_evf_Turkey_629
+			NOT = { has_completed_focus = CHP_nullity_case }
+			NOT = {
+				has_government = fascism
+				has_global_flag = TUR_MAFIATIC_TR
+				has_global_flag = ERDOGAN_NOT_ACHIEVED
+				has_capitulated = yes
+			}
+		}
+		country_event = Turkey.777
+	}
+	if = {  # Turkey.778  (Turkey.txt)
+		limit = {
+			NOT = { has_country_flag = TUR_evf_Turkey_778 }
+			tag = TUR
+			date > 2026.7.23
+			date < 2026.8.24
+			neutrality_neutral_muslim_brotherhood_are_in_power = yes
+			has_country_flag = TUR_evf_Turkey_777
+			NOT = { has_completed_focus = CHP_found_new_party }
+			NOT = {
+				has_government = fascism
+				has_global_flag = TUR_MAFIATIC_TR
+				has_global_flag = ERDOGAN_NOT_ACHIEVED
+				has_capitulated = yes
+			}
+		}
+		country_event = Turkey.778
+	}
+	if = {  # Turkey.779  (Turkey.txt)
+		limit = {
+			NOT = { has_country_flag = TUR_evf_Turkey_779 }
+			tag = TUR
+			date > 2026.9.16
+			date < 2026.10.17
+			NOT = { has_capitulated = yes }
+		}
+		country_event = Turkey.779
+	}
+	if = {  # Turkey.780  (Turkey.txt)
+		limit = {
+			NOT = { has_country_flag = TUR_evf_Turkey_780 }
+			tag = TUR
+			date > 2026.12.13
+			date < 2027.2.14
+			neutrality_neutral_muslim_brotherhood_are_in_power = yes
+			has_country_flag = TUR_evf_Turkey_724
+			has_idea = NATO_member
+			OR = {
+				has_country_flag = TUR_has_s400
+				has_completed_focus = TUR_akp_f35_removal
+			}
+			country_exists = USA
+			NOT = { has_war_with = USA }
+			NOT = { has_idea = f-35_plan }
+			NOT = {
+				has_government = fascism
+				has_global_flag = TUR_MAFIATIC_TR
+				has_global_flag = ERDOGAN_NOT_ACHIEVED
+				has_capitulated = yes
+			}
+		}
+		country_event = Turkey.780
 	}
 	if = {  # Turkey.725  (Turkey.txt)
 		limit = {
